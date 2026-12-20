@@ -4,13 +4,13 @@
 
 BengalOS boots into Phosh through the Samsung bootloader, U-Boot and systemd-boot. This port targets the A52 4G. The A52 5G and A52s use different hardware. **No ready-to-flash release is available.** The historical partition scripts can erase user data.
 
-## Hardware support · 19 December 2026
+## Hardware support · 20 December 2026
 
-These results come from one development phone. The last confirmed default was n10 on 13 December. Some tests used earlier builds as indicated. Working features may require downstream patches, firmware or system extensions.
+The development phone booted n10 twice through U-Boot 2027.01-rc4, including an unattended restart. The n10 kernel logged a FastRPC locking warning both before and after the U-Boot update. Earlier tests below used several builds. Some features require downstream patches, firmware or system extensions.
 
 | Component | Status | Evidence and limitations |
 | --- | --- | --- |
-| Boot and storage | Working | Phosh, UFS and inline encryption. microSD still needs a card test. |
+| Boot and storage | Working | The new U-Boot build started n10 from UFS. Earlier tests covered Phosh and inline encryption. microSD still needs a card test. |
 | Display and touch | Working | 1080 × 2400 at 60 Hz, backlight control and touch. 90 Hz remains experimental. |
 | GPU | Partial | Adreno 618 acceleration. Recoverable GPU faults followed resume in 6 of 10 n10 stress runs. |
 | Wi-Fi, Bluetooth and NFC | Partial | 5 GHz Wi-Fi associated. Bluetooth controller and NFC reader detected. Headset testing remains open. |
@@ -27,10 +27,12 @@ These results come from one development phone. The last confirmed default was n1
 ## Source and builds
 
 - [Linux n10](https://github.com/miromraz/linux/tree/3fd252ea85cc9fdb126367d64ae740c40f4e0c78) corresponds to the recorded kernel `7.3.0-rc5-sm7125-n10`. The phone ran BengalOS `0.26.0925.2` with additional kernel modules, audio, camera and sensor support.
-- [U-Boot review build](https://github.com/miromraz/u-boot/tree/3f7d88c0085df7bd1a81b0f8d4a8047f06d08798) cross-compiles with the [Qualcomm instructions](https://github.com/miromraz/mobile-linux/blob/main/verification/README.md#qualcomm). It has yet to boot on the phone. The working installation uses an earlier bootloader.
+- The [public U-Boot review build](https://github.com/miromraz/u-boot/tree/3f7d88c0085df7bd1a81b0f8d4a8047f06d08798) cross-compiles with the [Qualcomm instructions](https://github.com/miromraz/mobile-linux/blob/main/verification/README.md#qualcomm). The handset test used a later development build.
 - [OBS package history](https://github.com/miromraz/bengalos-device-packaging) identifies two older packages. `linux-sm7125` is based on 6.14.7. `linux-sm7125-mainline` predates the n10 fixes.
 
 ## Installation and recovery
+
+On 20 December the phone entered Samsung Download Mode using the volume buttons and a direct USB cable. Odin read the partition table and restarted the phone. A separate boot-only update preserved the existing DTBO and n10 kernel. The USB device number changed several times before the transfer. Check the connection again if that happens. Restoring a damaged installation from backup remains untested.
 
 For now, use this repository for source review and development. A reproducible installation needs a matching system image, modules and extensions, firmware from the device, a verified partition map and tested restore instructions. The historical scripts assume a custom partition layout. Never run them against an unidentified disk or flash the raw review binary.
 
