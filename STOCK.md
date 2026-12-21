@@ -28,6 +28,7 @@ The stock column uses [Samsung’s A52 specifications](https://news.samsung.com/
 
 | Function | Stock reference | Linux evidence | Comparison |
 | --- | --- | --- | --- |
+| FastRPC audio heap | Samsung A525FXXSCFYF1 base boot tree specifies a reusable 8 MiB pool. The vendor init configuration defines an audio listener. | The review6 FastRPC audio node has no such pool. | Base tree comparison on 21 Dec 2026. Stock overlays could not be merged. The effect on audio is unknown. |
 | Efficiency CPUs | The stock energy model lists ten frequencies from 300 to 1804.8 MHz. | n10 exposed the same ten values for CPUs 0–5. | **Matching table.** No throughput or energy comparison. |
 | Performance CPUs | Fourteen modeled points up to 2400 MHz. | n10 exposed thirteen from 652.8 to 2323.2 MHz. | A model entry does not prove stock actually ran this unit at 2400 MHz. |
 | Memory bandwidth | Vendor tables link CPU frequency and cache bandwidth requests. | The earlier Linux review found no equivalent per-frequency request. | Implementation gap. The real workload cost is unknown. |
