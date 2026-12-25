@@ -6,7 +6,7 @@ The **SM-A525F** (Galaxy A52 4G, `a52q`, Snapdragon 720G) boots BengalOS into Ph
 
 ## Hardware support · 25 December 2026
 
-The default is `7.4.0-sm7125-a52q-review27` with libcamera a52q13 and BengalOS `0.26.0925.2` plus extensions. The [December system](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q) `0.26.1225.2` is installed in the inactive slot. All three files matched the build after installation. Its camera plugins loaded in isolation. The one-time boot menu passed tests in QEMU. The December system still needs a handset boot and live capture test.
+The default is `7.4.0-sm7125-a52q-review27` with libcamera a52q13 and BengalOS `0.26.0925.2` plus extensions. The [December system](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q) `0.26.1225.2` is installed in the inactive slot. The A52 restored the earlier spare system and then reinstalled the December build. All three files matched after each write. Its camera plugins loaded in isolation. The one-time boot menu passed tests in QEMU. The December system still needs a handset boot and live capture test.
 
 [All hardware tests](FEATURES.md) · [Five cameras](#cameras) · [SM7125](FEATURES.md#processor-and-buses) · [Stock Android](STOCK.md) · [Status key](FEATURES.md#stage-definitions)
 
