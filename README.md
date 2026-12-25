@@ -19,7 +19,7 @@ The default is `7.4.0-sm7125-a52q-review27` with libcamera a52q13 and BengalOS `
 | 90 Hz display | ![Working] | review27 measured 90 Hz. Switching modes remains untested. |
 | Adreno 618 | ![Worked earlier] | Rendered pixels matched before and after one wake on review6. |
 | Repeated GPU wakes | ![Worked earlier] | review6 had no faults after three wakes. The old fault was caused by the test harness. |
-| H.264 and HEVC | ![Worked earlier] | On review6, Venus encoded and decoded 1080p30. All 60 frames per codec matched software decoding. |
+| H.264 and HEVC | ![Partial] | On review27 both encoded 1080p30. H.264 missed the 2 Mbit/s target. Hardware decoding matched software on review6. |
 | Wi-Fi and USB networking | ![Working] | Both connected after the 25 December reboot. Losing the Wi-Fi gateway no longer triggers a reboot. |
 | Compute DSP | ![Fault] | Repeated process creation can stall the processor. Recovery reset the phone on review26. |
 | USB host | ![Fault] | The host controller disappeared in earlier OTG tests. review8 includes a fix that still needs a device test. |
@@ -34,7 +34,7 @@ The default is `7.4.0-sm7125-a52q-review27` with libcamera a52q13 and BengalOS `
 
 ## Cameras
 
-**Stock camera coverage is 5 of 20 points (25%).** This counts demonstrated shooting functions. It does not measure image quality.
+**Stock camera coverage is 6 of 20 points (30%).** This counts demonstrated shooting functions. It does not measure image quality.
 
 One of ten boots on 25 December lost all five cameras when the macro sensor timed out. The [driver change](https://github.com/miromraz/bengalos-device-packaging/blob/main/a52q/kernel/probe.patch) retries a timed-out identification read once. The phone booted with both updated modules and found all five cameras. Only a simulated timeout has exercised the retry.
 
@@ -48,9 +48,11 @@ One of ten boots on 25 December lost all five cameras when the macro sensor time
 
 On 25 December a one-time review28 boot captured 240 front camera frames at 60.06 fps and 1,920 raw main camera frames at 240.59 fps without gaps or errors. The main camera failed at 60 fps with processing enabled. After correcting the test’s camera switch selection, the ultrawide delivered 120 frames at 30.02 fps from its 4000 × 2256 mode. The phone returned to review27.
 
+On 25 December the [command-line recorder](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#record-a-short-rear-camera-clip) saved five-second rear-camera MP4s on review27 at 1080p and 4K. Both decoded with microphone audio. The tracks ended within 3 ms of each other. A physical sync test and recording in Snapshot remain open.
+
 ### Stock camera checklist
 
-Each row counts once. One point requires the full function on the default setup. A partial phone result or an earlier success earns half. Failed, untested and offline-only functions score zero. **Ten half points, no full points.**
+Each row counts once. One point requires the full function on the default setup. A partial phone result or an earlier success earns half. Failed, untested and offline-only functions score zero. **Twelve half points, no full points.**
 
 [Samsung’s SM-A525F specifications](https://www.samsung.com/sa_en/business/smartphones/galaxy-a/galaxy-a52-sm-a525fzkhmea/) and [FoneArena’s camera tests](https://www.fonearena.com/blog/337315/samsung-galaxy-a52-review-good-mid-range-samsung-phone.html) describe the stock modes.
 
@@ -71,8 +73,8 @@ Each row counts once. One point requires the full function on the default setup.
 | Night mode | 0.5 | Optional six- and twelve-frame merges ran. The scene was too dark to judge noise or brightness. |
 | Panorama | 0 | No stitched sweep. |
 | Single Take | 0 | No multi-output capture from one recording. |
-| Rear 1080p with sound | 0 | No synchronized camera and microphone file. |
-| 4K30 video | 0 | No camera-to-file test at 3840 × 2160. |
+| Rear 1080p with sound | 0.5 | A five-second MP4 decoded with microphone audio. Physical lip sync needs a visible and audible cue. |
+| 4K30 video | 0.5 | The rear camera recorded 150 frames at 3840 × 2160 with AAC audio. Longer clips and image quality remain unverified. |
 | Super Steady | 0 | No stabilized ultrawide recording. |
 | Slow motion | 0.5 | review28 captured 1,920 raw frames at 240.59 fps. A processed recording and slow playback remain open. |
 | Hyperlapse | 0 | No stabilized time-lapse output. |
@@ -86,7 +88,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Hardware front end (IFE) | review27 handled the viewfinder. The optional IPE preview loses metering statistics after several starts and stays off. |
 | Bayer processor and image processing engine (BPS, IPE) | The ultrawide output and all ten multi-frame processing steps matched Android byte for byte with identical inputs. Live scenes still need a comparison. |
 | Noise reduction, sharpening and tone mapping | No isolated comparison of moving detail, shadow noise or highlight clipping. |
-| Video codec | Venus passed H.264 and HEVC at 1080p30 using test data. A separate 4K decode trial says nothing about recording at 4K. |
+| Video codec | Venus encoded H.264 from the rear camera at 1080p and 4K. The HEVC encoder test used synthetic input. |
 
 The [stock comparison](STOCK.md#cameras) covers two reported limits of Samsung’s app. The reviewed Pro mode lacked RAW export, and backlit pictures lost detail. Linux offers direct raw access. Whether it handles that backlit scene better is still unknown.
 

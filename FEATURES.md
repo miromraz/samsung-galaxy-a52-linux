@@ -53,7 +53,8 @@ On 25 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with l
 | Adreno 618 rendering | ![Worked earlier] | review6 | OpenGL ES 3.2 rendered exact flat colors and gradients offscreen before and after one wake. The pixel check was not repeated on review8. |
 | Turnip Vulkan | ![Detected] | review6 | Vulkan 1.3 enumerated. The pixel comparison used OpenGL ES. |
 | GPU after wake | ![Worked earlier] | review6 | No faults in 24 load slots after three suspend-to-idle cycles. The earlier post-wake fault was a test-harness artifact: it followed a debugfs GPU state read during load, with or without sleep. Suspends were 18–20 s. Not rerun on review8. |
-| Venus encoding | ![Worked earlier] | review6 | H.264 and HEVC encoded at 1080p30. This was a codec test independent of the camera. |
+| Venus encoding | ![Working] | review27 · 25 Dec | GStreamer encoded all 600 frames in each of eight synthetic 1080p30 clips using H.264 or HEVC. |
+| Encoder rate control | ![Partial] | review27 · 25 Dec | Seven of eight clips settled within 15% of target after five seconds. H.264 at a constant 2 Mbit/s delivered 1.55 Mbit/s. |
 | Venus decoding | ![Worked earlier] | review6 | All 60 decoded frames per codec matched software output for H.264 and HEVC. |
 | Video across sleep | ![Worked earlier] | n9 | With a session open, 1,800 frame checks matched across 20 seconds of suspend-to-idle. |
 
@@ -104,7 +105,8 @@ One of ten a52q13 boots lost the entire camera graph after a macro sensor timeou
 | Main high-speed raw | ![Trial only] | review28 · 25 Dec | 1,920 frames at 2000 × 1128 and 240.59 fps. No missing or flagged frames. Single-interface processing was correctly refused at this rate. |
 | Main 1080p60 | ![Fault] | review28 · 25 Dec | The 3328 × 1872 sensor mode hit a VFE0 fault during processing. After queue cleanup the 4624 × 3468 mode delivered 120 frames at 29.99 fps. |
 | Ultrawide 16:9 | ![Trial only] | review28 · 25 Dec | The test initially bypassed the camera switch. Selecting its ultrawide input produced 120 frames at 1920 × 1080 from the 4000 × 2256 mode at 30.02 fps. All 120 statistics buffers arrived. |
-| Camera video with audio | ![Unverified] | review6 | The 1080p30 Venus checks used codec inputs. They did not demonstrate a synchronized camera and microphone recording. |
+| Rear 1080p with audio | ![Partial] | review27 / a52q13 · 25 Dec | The installed command-line recorder saved 151 H.264 frames at 30.13 fps and 235 AAC packets. The five-second MP4 decoded. The tracks ended 1 ms apart. Physical lip sync and Snapshot recording remain open. |
+| Rear 4K with audio | ![Partial] | review27 / a52q13 · 25 Dec | The same recorder saved 150 frames at 3840 × 2160 and 29.99 fps with 234 AAC packets. Both tracks decoded and ended 3 ms apart. Longer recordings, stabilization and picture quality need testing. |
 
 ## Sound and cellular
 
