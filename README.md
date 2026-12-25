@@ -53,6 +53,8 @@ On 25 December the [command-line recorder](https://github.com/miromraz/bengalos-
 
 The separate [A52 Video app](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#a52-video) is installed for the current user. Choose 1080p or 4K, open the camera, then tap **Record**. Hold the phone upright and tap **Stop and save** before switching apps. The live preview and save controls ran on the handset in a headless session. Physical touch, orientation and switching apps still need testing.
 
+A52 Video offers Auto and five approximate white-balance presets on the tested phone. Choosing one restarts the preview. The main camera reported the selected gains in preview and during a short 1080p recording. The private sensor profile is required for these choices.
+
 ### Stock camera checklist
 
 Each row counts once. One point requires the full function on the default setup. A partial phone result or an earlier success earns half. Failed, untested and offline-only functions score zero. **Twelve half points, no full points.**
@@ -69,7 +71,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Live preview | 0.5 | A 600-frame run passed. Repeated starts with the optional hardware preview can still break capture. |
 | Autofocus | 0.5 | Phase data reached 595 of 596 focus decisions in one test. Focus on a real subject needs a sharpness check. |
 | Optical stabilization | 0.5 | The controller responded. No measured reduction in blur. |
-| Automatic exposure and white balance | 0.5 | Exposure commands matched frame history. Daylight color and repeatable convergence remain open. |
+| Automatic exposure and white balance | 0.5 | Exposure commands matched frame history. All five manual white-balance presets reached frame metadata. Daylight color and repeatable convergence remain open. |
 | Portrait mode | 0 | A depth mask and a finished blurred-background photo. |
 | Flash | 0 | None of three synchronization attempts lit the frame. |
 | HDR | 0 | No demonstrated merge with retained highlight and shadow detail. |
