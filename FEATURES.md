@@ -18,14 +18,14 @@ On 25 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with l
 | --- | --- | --- | --- |
 | Boot chain | ![Working] | review27 | Samsung loader → U-Boot → systemd-boot → Linux → Phosh. Boot confirmed on 25 December. |
 | CPU cores | ![Worked earlier] | review6 | All eight cores came online during the default boot. |
-| Module integrity | ![Worked earlier] | review6 | All 815 module hashes matched the installed set. The check covered file integrity only. |
-| BengalOS upgrade | ![Partial] | 25 Dec | The installed base is 0.26.0925.2. The 0.26.1210.2 trial passed 63 comparisons. Newer 0.0.7 packages built separately. |
+| Module integrity | ![Working] | review27 · 25 Dec | All 819 installed review27 modules matched the December image by SHA-256. This checks file contents only. |
+| BengalOS upgrade | ![Partial] | 25 Dec | The installed base is 0.26.0925.2. The 0.26.1210.2 trial passed 63 comparisons. The private 0.26.1225.2 image passed offline checks, including all 819 kernel modules. Its 216 MiB boot image exceeds the 92 MiB free. No boot trial yet. |
 | Download Mode | ![Worked earlier] | 20 Dec | Volume keys and a direct cable reached Download Mode. Odin read the partition table and restarted the handset. Full restore remains open. |
 | Kernel rollback | ![Partial] | review27 | After one-time review28 boots on 25 December the phone returned to review27 with both updated sensor drivers. review26 remains selectable. Recovery from a kernel hang remains unverified. |
 | UFS read and write | ![Worked earlier] | review6 | After an 8 MiB write and sync, a direct read returned the same digest. |
 | microSD | ![Blocked] | No card | Card insertion, mounting, reads, writes and removal need a physical card. |
 | Inline encryption | ![Worked earlier] | n10 | The UFS inline crypto engine was exercised separately from the general crypto engine. |
-| System integrity | ![Fault] | review6 | The read-only system image matched the recorded hash over 570,104 blocks. A conflicting boot policy leaves ongoing dm-verity checks inactive. Extensions were outside the comparison. |
+| System integrity | ![Fault] | review6 · offline 25 Dec | On review6 the image matched 570,104 blocks, with runtime dm-verity inactive. The 0.26.1225.2 hash tree verified offline but the boot arguments still allow an unprotected `/usr`. Neither check covers extensions. |
 | Kernel panic recovery | ![Offline only] | QEMU | The simulated machine returned to n10. Automatic fallback from a panic on the handset remains unverified. |
 
 ## Screen and controls
@@ -88,6 +88,7 @@ One of ten a52q13 boots lost the entire camera graph after a macro sensor timeou
 | --- | --- | --- | --- |
 | Short frame capture | ![Working] | review27 / a52q13 | Five sensors delivered frames. All five also registered after the sensor update. |
 | Software ISP | ![Worked earlier] | review8 | libcamera streamed all five sensors at 640 × 480 through raw capture and the GPU software ISP. Only buffer delivery was checked, not color or sharpness. |
+| Camera app upgrade | ![Offline only] | 25 Dec | The installer now checks compatibility before removing the previous app. Simulated upgrades and rollbacks passed on three camera bundles. The new image uses Snapshot 51 and libcamera 0.8. The app expects 50 and 0.7. |
 | Hardware preview | ![Partial] | review27 / a52q13 | 600 frames at 1920 × 1088 and 150 at 3840 × 2176 ran at 29.99 fps. These were streams, not recordings. |
 | Bayer and image processing | ![Working] | review27 | Hardware BPS and IPE processed stills. The ultrawide result matched the reference with the same input. |
 | Image front end comparison | ![Trial only] | 28–29 Oct | In one stable-light comparison against Android, luma differed by 1.1%. Two other attempts had changing light. Lens position and motion were not fully controlled. |
@@ -201,7 +202,7 @@ One of ten a52q13 boots lost the entire camera graph after a macro sensor timeou
 | CPU frequency scaling | ![Partial] | n10 / review6 | All eight cores came online on review6. Hardware frequency scaling worked on n10 and needs a separate review6 check. |
 | Peripheral DMA | ![Unverified] | — | No isolated transfer and error recovery result for the GPI engine. |
 | Audio DSP | ![Partial] | review8 | The audio processor was running after wake. A PM clock locking warning persists. |
-| Compute DSP | ![Fault] | review26 / review27 | Repeated short processes can hang the DSP. Stopping a hung DSP reset the phone on review26. Recovery remains open. |
+| Compute DSP | ![Fault] | review26 / review27 | Repeated short processes can hang the DSP. Stopping a hung DSP reset the phone on review26. A proposed domain mapping compiled separately on 25 Dec. Recovery remains untested with that change. |
 | FastRPC | ![Partial] | 25 Dec | Basic calls passed earlier. Repeated process creation and recovery remain under investigation. |
 | Hardware random source | ![Worked earlier] | review6 | The kernel returned 32 bytes from the hardware source. Statistical quality was outside the check. |
 | General crypto engine | ![Unavailable] | n10 | n10 lacked a working QCE path. Storage encryption uses a separate engine. No review6 QCE result. |
