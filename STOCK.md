@@ -1,6 +1,6 @@
 # Galaxy A52 4G · stock Android compared with Linux
 
-**SM-A525F · 22 December 2026** · [Linux results by feature](FEATURES.md) · [Device guide](README.md)
+**SM-A525F · 25 December 2026** · [Linux results by feature](FEATURES.md) · [Device guide](README.md)
 
 Linux can read raw frames from four sensors. Samsung’s app takes 64 MP photos, a mode the Linux driver has yet to deliver. Image quality and power consumption still need matched tests.
 
@@ -8,7 +8,7 @@ Linux can read raw frames from four sensors. Samsung’s app takes 64 MP photos,
 
 [Five sensors and the 20-function checklist](README.md#cameras)
 
-The stock column uses [Samsung’s A52 specifications](https://news.samsung.com/in/samsung-launches-galaxy-a52-and-galaxy-a72-in-india-makes-exciting-innovations-accessible-to-all) and the cited app review. The [Linux camera log summary](FEATURES.md#cameras) separates the installed review8 kernel from experiments.
+The stock column uses [Samsung’s A52 specifications](https://news.samsung.com/in/samsung-launches-galaxy-a52-and-galaxy-a72-in-india-makes-exciting-innovations-accessible-to-all) and the cited app review. The [Linux camera log summary](FEATURES.md#cameras) separates the installed review27 kernel from experiments.
 
 | Function | Stock Android | Linux | Comparison |
 | --- | --- | --- | --- |
@@ -19,9 +19,9 @@ The stock column uses [Samsung’s A52 specifications](https://news.samsung.com/
 | Depth | 5 MP sensor used for portrait separation. | Separate stream tested for 9,600 frames. | Direct access is useful for development. Portrait separation has no Linux result. |
 | Front | 32 MP stills. | A development build returned 6528 × 4896 Bayer data. | **Nominal sensor resolution reached** in a trial. The processed color-bar image had a small crop. Daylight quality remains open. |
 | Stabilization | Samsung lists OIS on the main camera. | The controller responded in a trial. No measured blur reduction. | Functional stabilization is established only on the stock side. |
-| Video | Samsung advertises 4K Video Snap. | Venus encoded 1080p30 using test inputs. | No equivalent end-to-end camera recording result. Codec output alone cannot establish 4K capture. |
+| Video | Samsung advertises 4K Video Snap. | review27 streamed 150 frames at 3840 × 2176 and 29.99 fps. | No synchronized 4K camera recording with sound. |
 | Same scene, front-end output | Android preview used as the reference on 28–29 October. | In the one stable-light run, luma differed by 1.1%. Two other runs had light drift of up to 5%. | **Close on one scene.** The gap cannot be attributed to either system. Lens position and the slight image shift were not fully controlled. |
-| Processing identical inputs | Two Android preview outputs at 1440 × 1080. | The experimental hardware replay matched every visible output byte in both cases. | **Exact for those inputs.** This bypassed live exposure and focusing. |
+| Processing identical inputs | Android reference pictures and processing settings. | review27 matched the ultrawide output and all ten stages of a multi-frame photo byte for byte. | Confirms processing on the same inputs. Live image quality is still ungraded. |
 | Backlit scenes | The same review reported weak backlit results and loss of detail when cropping. | The main still test was too dark to grade. | **Reported stock weakness.** A paired backlit scene is needed before claiming an improvement. |
 
 ## SoC and board
@@ -32,7 +32,7 @@ The stock column uses [Samsung’s A52 specifications](https://news.samsung.com/
 | Efficiency CPUs | The stock energy model lists ten frequencies from 300 to 1804.8 MHz. | n10 exposed the same ten values for CPUs 0–5. | **Matching table.** No throughput or energy comparison. |
 | Performance CPUs | Fourteen modeled points up to 2400 MHz. | n10 exposed thirteen from 652.8 to 2323.2 MHz. | A model entry does not prove stock actually ran this unit at 2400 MHz. |
 | Memory bandwidth | Vendor tables link CPU frequency and cache bandwidth requests. | The earlier Linux review found no equivalent per-frequency request. | Implementation gap. The real workload cost is unknown. |
-| Display | Samsung offers 90 Hz. | review8 measured 89.99–90.04 Hz. | **Refresh rate matched** in a short measurement. Mode switching, long sessions and power were not compared. |
+| Display | Samsung offers 90 Hz. | review27 measured 90 Hz. | Short measurement only. Switching modes and prolonged use remain open. |
 | Charging | Samsung rates the phone for up to 25 W. | An earlier direct-charging run peaked at 15.7 W. | A rating and a session peak are different measurements. Compare the same adapter, battery range, temperature and meter. |
 | USB-C source advertisement | The [Samsung-derived driver](https://github.com/LineageOS/android_kernel_samsung_sm7125/blob/927608463640a9867c95bc05d44cfab3f24e4fe1/drivers/usb/typec/sm/sm5714/sm5714_typec.c#L1518-L1546) can preserve the previous setting’s high bit when selecting an intermediate current. | The port’s TCPM driver updates both selection bits together. | **Linux avoids that code path.** This is a source comparison. No erroneous advertisement was measured on retail firmware. |
 | Wake with graphics | No matching stock stress run. | No faults in 24 load slots after three wakes on review6. Earlier faults followed a debugging read by the test harness. | No Linux wake fault reproduced. Relative reliability remains unknown. |

@@ -4,9 +4,9 @@
 
 [Device guide](README.md) · [Stock comparison](STOCK.md) · [Camera tests](#cameras) · [SoC tests](#processor-and-buses)
 
-On 22 December 2026, `7.4.0-sm7125-a52q-review8` (Linux 7.4) became the default. It started Phosh and captured 40 frames across five sensors. The test counted buffers. It did not grade photographs or measure long sessions.
+On 25 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with libcamera a52q13. Both revised camera drivers loaded, all five sensors registered and no system services failed.
 
-**review8** refers to that installed default. **review6** (`7.4.0-sm7125-a52q-review6`) was the default from 21 December, and **n10** (`7.3.0-rc5-sm7125-n10`) before it. Both remain as fallbacks. Passes not repeated on review8 are marked Worked earlier. The n9 and n10 checks date to 13 December. [October results](BRINGUP-2026-10.md) describe an earlier system. The A52 5G and A52s are outside this list.
+**review27** is the default, with **review26** as the immediate fallback. Older review6 and n10 entries remain in the menu. [October results](BRINGUP-2026-10.md) describe an earlier system. The A52 5G and A52s use different hardware.
 
 [How to read the results](#stage-definitions) · **Working** means the operation passed on the installed setup.
 
@@ -16,12 +16,12 @@ On 22 December 2026, `7.4.0-sm7125-a52q-review8` (Linux 7.4) became the default.
 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
-| Boot chain | ![Working] | review8 | Samsung loader → U-Boot → systemd-boot → unified kernel image. Normal userspace reached Phosh. |
+| Boot chain | ![Working] | review27 | Samsung loader → U-Boot → systemd-boot → Linux → Phosh. Boot confirmed on 25 December. |
 | CPU cores | ![Worked earlier] | review6 | All eight cores came online during the default boot. |
 | Module integrity | ![Worked earlier] | review6 | All 815 module hashes matched the installed set. The check covered file integrity only. |
-| BengalOS upgrade | ![Partial] | n10 → review8 | Phosh starts on review8 with the 0.26.0925.2 base plus extensions. A newer userspace has no confirmed deployment. |
+| BengalOS upgrade | ![Partial] | 25 Dec | The installed base is 0.26.0925.2. The 0.26.1210.2 trial passed 63 comparisons. Newer 0.0.7 packages built separately. |
 | Download Mode | ![Worked earlier] | 20 Dec | Volume keys and a direct cable reached Download Mode. Odin read the partition table and restarted the handset. Full restore remains open. |
-| Kernel rollback | ![Partial] | review8 / trial | review6 and n10 remain selectable in systemd-boot. On an earlier trial, one diagnostic return reset unexpectedly before the next n10 start succeeded. Automatic recovery after permanent failure remains open. |
+| Kernel rollback | ![Partial] | review27 | review26 remains selectable. The 25 December sensor trial used a one-boot extension. Recovery from a kernel hang remains unverified. |
 | UFS read and write | ![Worked earlier] | review6 | After an 8 MiB write and sync, a direct read returned the same digest. |
 | microSD | ![Blocked] | No card | Card insertion, mounting, reads, writes and removal need a physical card. |
 | Inline encryption | ![Worked earlier] | n10 | The UFS inline crypto engine was exercised separately from the general crypto engine. |
@@ -32,15 +32,15 @@ On 22 December 2026, `7.4.0-sm7125-a52q-review8` (Linux 7.4) became the default.
 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
-| Physical panel | ![Partial] | n10 / review8 | The display connector came up and Phosh ran on review8. Nobody graded the visible image or touch response on this build. |
+| Physical panel | ![Partial] | review27 | Phosh started and the panel ran at 90 Hz. No visual inspection on this boot. |
 | 60 Hz output | ![Worked earlier] | n10 | The DSI panel ran at 1080 × 2400. Switching between refresh modes was not run on review8. |
-| 90 Hz mode | ![Working] | review8 | The panel ran at 89.99–90.04 Hz over twelve 5-second windows at 1080 × 2400. Mode switching and long sessions were not tested. |
+| 90 Hz mode | ![Working] | review27 | The boot check measured 90 Hz. review8 measured 89.99–90.04 Hz at 1080 × 2400. |
 | Backlight | ![Worked earlier] | n10 | Brightness control responded. Persistence across a cold start remains open. |
 | Touch input | ![Worked earlier] | Earlier | The STMFTS controller delivered input. Touch accuracy after a 7.4 wake remains open. |
 | Side keys | ![Worked earlier] | Earlier / 20 Dec | Power and volume events worked. The volume keys also entered the bootloader recovery path on 20 December. |
 | Cover switch | ![Detected] | n10 | The Hall sensor appeared as a lid input. Physical cover events, automatic locking and wake remain unverified. |
 | Haptics | ![Detected] | n10 | Linux registered a vibration input device. Physical feedback was not confirmed in the latest checks. |
-| Fingerprint | ![Unavailable] | review8 | The kernel side is present: the GW9558 power driver probes and the secure environment interface appears. No trusted application is loaded. Enrollment and verification do not work. |
+| Fingerprint | ![Partial] | review16 trial | Enrollment tools passed preliminary checks. Enrollment, verification and unlock with a real finger remain open. |
 
 ## Graphics and codecs
 
@@ -57,7 +57,7 @@ On 22 December 2026, `7.4.0-sm7125-a52q-review8` (Linux 7.4) became the default.
 
 ### Sensor modes
 
-The 22 December review8 test requested 640 × 480 from each sensor twice. Every run returned four nonempty buffers. Higher resolutions below come from separate experiments. No comparison of live scenes was made during the 7.4 tests.
+One of ten a52q13 boots lost the entire camera graph after a macro sensor timeout. The 25 December drivers retry one timeout on GC5035 and S5K3L6XX. Both bound on the next boot. Recovery was exercised with simulated bus replies.
 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
@@ -86,14 +86,15 @@ The 22 December review8 test requested 640 × 480 from each sensor twice. Every 
 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
-| Short frame capture | ![Working] | review8 | All five sensors delivered short captures through libcamera. Only buffer delivery was checked on this build. |
-| Software ISP | ![Working] | review8 | libcamera streamed all five sensors at 640 × 480 through raw capture and the GPU software ISP. Only buffer delivery was checked, not color or sharpness. |
-| Hardware preview | ![Trial only] | 23 Oct | A development path produced 2000 × 1128 NV12. This covers one crop, with no established long-session reliability. |
-| Bayer and image processing | ![Trial only] | 7 Nov | Hardware BPS and IPE stages ran on a 16 MP still path. This trial did not cover full-size 64 MP capture. |
+| Short frame capture | ![Working] | review27 / a52q13 | Five sensors delivered frames. All five also registered after the sensor update. |
+| Software ISP | ![Worked earlier] | review8 | libcamera streamed all five sensors at 640 × 480 through raw capture and the GPU software ISP. Only buffer delivery was checked, not color or sharpness. |
+| Hardware preview | ![Partial] | review27 / a52q13 | 600 frames at 1920 × 1088 and 150 at 3840 × 2176 ran at 29.99 fps. These were streams, not recordings. |
+| Bayer and image processing | ![Working] | review27 | Hardware BPS and IPE processed stills. The ultrawide result matched the reference with the same input. |
 | Image front end comparison | ![Trial only] | 28–29 Oct | In one stable-light comparison against Android, luma differed by 1.1%. Two other attempts had changing light. Lens position and motion were not fully controlled. |
-| Image processor replay | ![Trial only] | 28 Oct | Two 1440 × 1080 reference inputs produced byte-identical visible output on the experimental hardware path. This isolated processing from sensor and exposure differences. |
-| Automatic image controls | ![Partial] | Earlier trials | Preview ran with automatic control experiments. Repeatable exposure, white balance and focus against the same Android scene remain open. |
-| Hardware ISP on default | ![Unavailable] | review8 | The default does not use the hardware image front end or processors. Frames go through the software ISP. |
+| Image processor replay | ![Working] | review27 / a52q13 | Ten multi-frame processing steps and the final picture matched the Android reference byte for byte in 863 ms. |
+| Automatic image controls | ![Partial] | review27 / a52q13 | Focus used phase data in 595 of 596 decisions. Real-scene sharpness, color and exposure need a lit subject. |
+| Hardware ISP on default | ![Partial] | review27 / a52q13 | Hardware still processing works. Optional IPE preview loses statistics after several starts and can block capture until reboot. It stays off. |
+| Night and noise reduction | ![Partial] | review27 / a52q13 | Optional multi-frame merges and single-frame fallback returned pictures. Dark frames failed brightness checks. Both modes stay off. |
 | Camera video with audio | ![Unverified] | review6 | The 1080p30 Venus checks used codec inputs. They did not demonstrate a synchronized camera and microphone recording. |
 
 ## Sound and cellular
@@ -101,14 +102,15 @@ The 22 December review8 test requested 640 × 480 from each sensor twice. Every 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
 | Loudspeaker | ![Partial] | October / review6 | October playback worked. Silent playback completed on review6 despite routing and SoundWire warnings. Audible output on review6 still needs a listening check. |
-| Earpiece | ![Worked earlier] | October | Local playback worked. Automatic call routing needs a live call. |
+| Earpiece | ![Partial] | review27 | Call mode selected the earpiece and muted the lower amplifier. No live speech test. |
 | Mic2 capture | ![Worked earlier] | review6 | PipeWire returned 48,000 varying samples. Speech clarity and the other input paths remain open. |
 | Headset jack | ![Detected] | Earlier | Jack support was present. A four-pole headset recording and automatic route switching remain open. |
-| Modem processor | ![Working] | review8 | The processor was running after wake on review8. ModemManager saw the modem on review6. No SIM was present. |
+| Modem processor | ![Working] | review27 | ModemManager detected the modem and reported the SIM missing. |
 | Mobile data | ![Blocked] | No SIM | Registration, IP assignment and sustained transfer require a SIM. |
 | SMS | ![Blocked] | No SIM | Sending and receiving messages remain unverified. |
-| Voice calls | ![Blocked] | No SIM | n9 exposed a voice PCM endpoint. Call setup and two-way audio remain unverified. Do not rely on emergency calling. |
-| Voice audio endpoint | ![Detected] | n9 | Linux exposed the voice PCM interface. No live call established automatic audio routing. |
+| Voice calls | ![Blocked] | review27 | No SIM. Call setup and two-way audio remain unverified. Do not rely on emergency calls. |
+| Voice audio endpoint | ![Working] | review27 · 25 Dec | The installed helper opened one voice session for call mode and closed it on return to HiFi. PipeWire startup opened none. A separate silent test switched all three output routes. |
+| GNSS data access | ![Working] | review27 · 25 Dec | The raw GPS socket now permits root and GeoClue. Permission checks allowed GeoClue and denied an unrelated local account. |
 | GNSS position fix | ![Partial] | 1 Dec / review6 | GeoClue obtained an indoor fix in 6.2 seconds on 1 December. The review6 test saw satellites without a confirmed position fix. |
 | Satellite reception | ![Worked earlier] | review6 | The receiver delivered 280 checksum-valid sentences and saw up to 16 satellites. |
 
@@ -116,15 +118,15 @@ The 22 December review8 test requested 640 × 480 from each sensor twice. Every 
 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
-| Wi-Fi | ![Working] | review8 | Wi-Fi came back after suspend-to-idle on review8. Earlier ath10k tests associated on 5 GHz. Peak throughput remains open. |
+| Wi-Fi | ![Working] | review27 | Connected after reboot. The gateway reboot service is disabled. The replacement keeps Bluetooth powered during Wi-Fi recovery. Empty-scan recovery was simulated only. |
 | 5 GHz association | ![Worked earlier] | Earlier | The ath10k driver associated on 5 GHz. Throughput on a sufficiently fast network remains unmeasured. |
-| Bluetooth controller | ![Detected] | review6 | The controller powered up. Pairing, data transfer and reconnection remain unverified. |
+| Bluetooth controller | ![Working] | review27 | 30 power cycles completed with 30 setups and no download errors. A headset remains untested. |
 | Bluetooth pairing | ![Unverified] | — | No confirmed pairing and reconnection with a peripheral. |
 | Bluetooth LE advertising | ![Fault] | n10 | On 17 December the beacon worked while awake. Suspend disabled all advertising sets. No packets were observed during sleep. |
 | Stereo Bluetooth | ![Blocked] | No headset | Music playback and reconnection need a paired sink. |
 | Hands-free Bluetooth | ![Blocked] | No headset | Duplex headset audio and call switching need a live route. |
 | NFC reader | ![Detected] | review6 | The NFC interface appeared on review6. No tag transaction or card emulation was demonstrated. |
-| USB networking | ![Working] | review8 | The development host reached Linux over USB following wake. |
+| USB networking | ![Working] | review27 | SSH over the USB connection reached the phone after the sensor trial boot. |
 | USB host | ![Fault] | Earlier / review8 | OTG could lose the xHCI controller. review8 includes a fix that disables AutoRetry in host mode. Keyboard and storage transfers with an OTG device are still untested. |
 | USB-C roles | ![Unverified] | — | Both plug orientations, host-to-device transitions and repeated role changes remain unverified. |
 
@@ -140,15 +142,15 @@ The 22 December review8 test requested 640 × 480 from each sensor twice. Every 
 | Grip sensor | ![Partial] | n9 / review6 | SX9360 exposed raw channels on n9 and appeared on review6. Grip thresholds remain unverified. |
 | USB charging | ![Worked earlier] | Earlier | The SM5714 buck path and battery temperature input worked. The 7.4 check found a full battery. |
 | USB PD and PPS | ![Worked earlier] | November | 9 V negotiation and PCA9468 direct charging reached a measured peak of 15.7 W. Sustained power on review6 remains open. |
-| Battery level | ![Working] | review8 | The gauge reported full across a suspend cycle. A complete discharge curve remains unmeasured. |
-| Suspend-to-idle | ![Partial] | review8 | One 29.6-second cycle returned with USB networking and Wi-Fi. Repeated cycles and deep sleep remain unverified on review8. |
+| Battery level | ![Partial] | review27 | Gauge reads 100% on the charger. Discharge and standby endurance remain unmeasured. |
+| Suspend-to-idle | ![Working] | review27 | Timer wake after 39.689 seconds of a 40-second test. Automatic idle suspend remains off. |
 | Timed wake | ![Worked earlier] | review6 | The RTC woke the phone after 14.79 seconds. The sensor services were paused for this test. |
 | Sensor streaming across sleep | ![Worked earlier] | n10 | Streaming survived three suspend cycles on n10. The review6 test paused the services instead. |
-| Deep sleep | ![Unverified] | — | Full collapse of the CX power domain remains unconfirmed. |
+| Deep sleep | ![Working] | review27 | 95% deep sleep during one timed suspend with the charger connected. This does not predict overnight drain. |
 | Real-time clock | ![Partial] | review6 | Timed wake worked. Network time and a userspace offset service compensate for the raw clock epoch. |
-| Watchdog | ![Partial] | review6 | Active during the hardware checks. Recovery from a stalled kernel still needs physical evidence. |
+| Watchdog | ![Partial] | review27 | systemd reports a 30-second watchdog. A deliberate hardware hang remains untested. |
 | SoC temperature | ![Worked earlier] | n10 | TSENS reported temperatures. Throttling limits on 7.4 remain open. |
-| Board thermistors | ![Partial] | Earlier | Battery temperature was available. Other board channels and their trip points remain unverified. |
+| Board thermistors | ![Working] | review27 | The board reported AP 29.3 °C, PA 28.6 °C, Wi-Fi 31.3 °C and battery 25.0 °C. Trip thresholds were not exercised. |
 
 ## Processor and buses
 
@@ -183,7 +185,7 @@ The 22 December review8 test requested 640 × 480 from each sensor twice. Every 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
 | ADSP sensor continuity | ![Worked earlier] | n10 | Three RTC wakes produced 405, 407 and 406 gyro samples in their four-second checks. All three remote processors were running each time. |
-| Remote processors after wake | ![Working] | review8 | The modem, audio DSP and compute DSP were running after suspend-to-idle. |
+| Remote processors after wake | ![Worked earlier] | review8 | The modem, audio DSP and compute DSP were running after suspend-to-idle. |
 | Audio startup | ![Fault] | review6 / review8 | SoundWire port warnings and a clock locking warning still appear on review8. The review6 audio route error was not rechecked. Mic2 delivered data on review6. |
 | USB controller | ![Partial] | review6 / earlier | USB networking works in device mode. The separate host controller could disappear under OTG. The review8 fix awaits an OTG device test. |
 | USB-C current selection | ![Offline only] | Source review | The TCPM implementation updates the entire selection field. A vendor-derived path can retain a previous bit. See the [driver comparison](STOCK.md#soc-and-board). |
@@ -195,8 +197,8 @@ The 22 December review8 test requested 640 × 480 from each sensor twice. Every 
 | CPU frequency scaling | ![Partial] | n10 / review6 | All eight cores came online on review6. Hardware frequency scaling worked on n10 and needs a separate review6 check. |
 | Peripheral DMA | ![Unverified] | — | No isolated transfer and error recovery result for the GPI engine. |
 | Audio DSP | ![Partial] | review8 | The audio processor was running after wake. A PM clock locking warning persists. |
-| Compute DSP | ![Working] | review8 | The compute processor was running after wake and passed the FastRPC test. |
-| FastRPC | ![Working] | review8 | The compute DSP passed fastrpc_test 3 of 3 with the fixes carried to 7.4. The sample still logs a handled memory-map error. Audio DSP sessions were not retested. |
+| Compute DSP | ![Fault] | review26 / review27 | Repeated short processes can hang the DSP. Stopping a hung DSP reset the phone on review26. Recovery remains open. |
+| FastRPC | ![Partial] | 25 Dec | Basic calls passed earlier. Repeated process creation and recovery remain under investigation. |
 | Hardware random source | ![Worked earlier] | review6 | The kernel returned 32 bytes from the hardware source. Statistical quality was outside the check. |
 | General crypto engine | ![Unavailable] | n10 | n10 lacked a working QCE path. Storage encryption uses a separate engine. No review6 QCE result. |
 | Neural accelerator | ![Unavailable] | n10 | n10 exposed no NPU device. No model execution confirmed on review6. |
