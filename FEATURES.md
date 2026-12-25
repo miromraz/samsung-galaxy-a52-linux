@@ -19,7 +19,8 @@ On 25 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with l
 | Boot chain | ![Working] | review27 | Samsung loader → U-Boot → systemd-boot → Linux → Phosh. Boot confirmed on 25 December. |
 | CPU cores | ![Worked earlier] | review6 | All eight cores came online during the default boot. |
 | Module integrity | ![Working] | review27 · 25 Dec | All 819 installed review27 modules matched the December image by SHA-256. This checks file contents only. |
-| BengalOS upgrade | ![Partial] | 25 Dec | The installed base is 0.26.0925.2. The 0.26.1210.2 trial passed 63 comparisons. The private 0.26.1225.2 image passed offline checks, including all 819 kernel modules. Its 216 MiB boot image exceeds the 92 MiB free. No boot trial yet. |
+| BengalOS upgrade | ![Partial] | 25 Dec | The phone runs 0.26.0925.2. The 0.26.1210.2 trial passed 63 comparisons. All three spare system files matched their backup. The 0.26.1225.2 files are staged. Neither slot changed. Its 216 MiB boot image exceeds the 92 MiB free. |
+| One-time system selection | ![Offline only] | QEMU · 25 Dec | The menu selected the December system options once with review27 and returned to the default on restart. Cancellation, a missing entry and a missing target each selected the default twice. All eight starts used an EFI test app. The handset still needs a boot trial. |
 | Download Mode | ![Worked earlier] | 20 Dec | Volume keys and a direct cable reached Download Mode. Odin read the partition table and restarted the handset. Full restore remains open. |
 | Kernel rollback | ![Partial] | review27 | After one-time review28 boots on 25 December the phone returned to review27 with both updated sensor drivers. review26 remains selectable. Recovery from a kernel hang remains unverified. |
 | UFS read and write | ![Worked earlier] | review6 | After an 8 MiB write and sync, a direct read returned the same digest. |
@@ -88,7 +89,7 @@ One of ten a52q13 boots lost the entire camera graph after a macro sensor timeou
 | --- | --- | --- | --- |
 | Short frame capture | ![Working] | review27 / a52q13 | Five sensors delivered frames. All five also registered after the sensor update. |
 | Software ISP | ![Worked earlier] | review8 | libcamera streamed all five sensors at 640 × 480 through raw capture and the GPU software ISP. Only buffer delivery was checked, not color or sharpness. |
-| Camera app upgrade | ![Offline only] | 25 Dec | The installer now checks compatibility before removing the previous app. Simulated upgrades and rollbacks passed on three camera bundles. The new image uses Snapshot 51 and libcamera 0.8. The app expects 50 and 0.7. |
+| Camera app upgrade | ![Trial only] | 0.26.1225.2 · 25 Dec | On the A52, an isolated copy of the staged system loaded both PipeWire plugins with a temporary camera extension. The camera tool, PipeWire and GStreamer agreed on libcamera 0.7. No desktop session or live capture yet. Upgrade and rollback passed in simulations with three bundles. |
 | Hardware preview | ![Partial] | review27 / a52q13 | 600 frames at 1920 × 1088 and 150 at 3840 × 2176 ran at 29.99 fps. These were streams, not recordings. |
 | Bayer and image processing | ![Working] | review27 | Hardware BPS and IPE processed stills. The ultrawide result matched the reference with the same input. |
 | Image front end comparison | ![Trial only] | 28–29 Oct | In one stable-light comparison against Android, luma differed by 1.1%. Two other attempts had changing light. Lens position and motion were not fully controlled. |
@@ -221,7 +222,7 @@ One of ten a52q13 boots lost the entire camera graph after a macro sensor timeou
 - **Offline only** — Only a build, simulation or off-device check is available.
 - **Unverified** — The records do not establish whether the feature works. A dash means no relevant build was identified.
 
-Results from one device through 22 December 2026. Compiled with AI assistance from test records. [Source and recovery notes](README.md#installation-and-recovery)
+Results from one device through 25 December 2026. Compiled with AI assistance from test records. [Source and recovery notes](README.md#installation-and-recovery)
 
 [Working]: assets/status/working.svg
 [Partial]: assets/status/partial.svg
