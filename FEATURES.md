@@ -19,7 +19,9 @@ On 25 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with l
 | Boot chain | ![Working] | review27 | Samsung loader → U-Boot → systemd-boot → Linux → Phosh. Boot confirmed on 25 December. |
 | CPU cores | ![Worked earlier] | review6 | All eight cores came online during the default boot. |
 | Module integrity | ![Working] | review27 · 25 Dec | All 819 installed review27 modules matched the December image by SHA-256. This checks file contents only. |
-| BengalOS upgrade | ![Partial] | 25 Dec | The phone runs 0.26.0925.2. The 0.26.1210.2 trial passed 63 comparisons. All three spare system files matched their backup. The 0.26.1225.2 files are staged. Neither slot changed. Its 216 MiB boot image exceeds the 92 MiB free. |
+| BengalOS upgrade | ![Partial] | review27 · 25 Dec | The A52 runs 0.26.0925.2. The updater installed 0.26.1225.2 in the spare slot. All three files matched the build and the system mounted read-only. The active partitions and boot files retained their hashes. The spare system has yet to boot. |
+| Spare slot recovery | ![Partial] | 25 Dec | Two verified backups preserve the 0.26.1210.2 partitions. The phone accepted the restore plan. A disposable disk passed the full upgrade and restore. The earlier 0.26.1210.2 handset trial passed 63 comparisons. |
+| Partition read-only flags | ![Fault] | 0.26.1225.2 · 25 Dec | The three new partitions lack the GPT read-only flag. The filesystem mounted read-only. The corrected recipe set all three flags on disposable disk images with both updater versions. The installed slot still has the old flags. |
 | One-time system selection | ![Offline only] | QEMU · 25 Dec | The menu selected the December system options once with review27 and returned to the default on restart. Cancellation, a missing entry and a missing target each selected the default twice. All eight starts used an EFI test app. The handset still needs a boot trial. |
 | Download Mode | ![Worked earlier] | 20 Dec | Volume keys and a direct cable reached Download Mode. Odin read the partition table and restarted the handset. Full restore remains open. |
 | Kernel rollback | ![Partial] | review27 | After one-time review28 boots on 25 December the phone returned to review27 with both updated sensor drivers. review26 remains selectable. Recovery from a kernel hang remains unverified. |
@@ -89,7 +91,7 @@ One of ten a52q13 boots lost the entire camera graph after a macro sensor timeou
 | --- | --- | --- | --- |
 | Short frame capture | ![Working] | review27 / a52q13 | Five sensors delivered frames. All five also registered after the sensor update. |
 | Software ISP | ![Worked earlier] | review8 | libcamera streamed all five sensors at 640 × 480 through raw capture and the GPU software ISP. Only buffer delivery was checked, not color or sharpness. |
-| Camera app upgrade | ![Trial only] | 0.26.1225.2 · 25 Dec | On the A52, an isolated copy of the staged system loaded both PipeWire plugins with a temporary camera extension. The camera tool, PipeWire and GStreamer agreed on libcamera 0.7. No desktop session or live capture yet. Upgrade and rollback passed in simulations with three bundles. |
+| Camera app upgrade | ![Trial only] | 0.26.1225.2 · 25 Dec | In isolated mounts of both slots, only December selected the new Snapshot extension. Both plugins loaded, and the camera tool, PipeWire and GStreamer used libcamera 0.7. September kept its app and plugin. No desktop session or live capture on December yet. |
 | Hardware preview | ![Partial] | review27 / a52q13 | 600 frames at 1920 × 1088 and 150 at 3840 × 2176 ran at 29.99 fps. These were streams, not recordings. |
 | Bayer and image processing | ![Working] | review27 | Hardware BPS and IPE processed stills. The ultrawide result matched the reference with the same input. |
 | Image front end comparison | ![Trial only] | 28–29 Oct | In one stable-light comparison against Android, luma differed by 1.1%. Two other attempts had changing light. Lens position and motion were not fully controlled. |
@@ -154,7 +156,7 @@ One of ten a52q13 boots lost the entire camera graph after a macro sensor timeou
 | Sensor streaming across sleep | ![Worked earlier] | n10 | Streaming survived three suspend cycles on n10. The review6 test paused the services instead. |
 | Deep sleep | ![Working] | review27 | 95% deep sleep during one timed suspend with the charger connected. This does not predict overnight drain. |
 | Real-time clock | ![Partial] | review6 | Timed wake worked. Network time and a userspace offset service compensate for the raw clock epoch. |
-| Watchdog | ![Partial] | review27 | systemd reports a 30-second watchdog. A deliberate hardware hang remains untested. |
+| Watchdog | ![Partial] | review27 · 25 Dec | The system manager held the hardware watchdog open with a 30-second timeout during the slot update. Recovery from a deliberate hardware hang remains untested. |
 | SoC temperature | ![Worked earlier] | n10 | TSENS reported temperatures. Throttling limits on 7.4 remain open. |
 | Board thermistors | ![Working] | review27 | The board reported AP 29.3 °C, PA 28.6 °C, Wi-Fi 31.3 °C and battery 25.0 °C. Trip thresholds were not exercised. |
 
