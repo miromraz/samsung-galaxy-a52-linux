@@ -24,6 +24,7 @@ In QEMU, review27 verified the December signature and mounted the system read-on
 | Adreno 618 | ![Worked earlier] | Rendered pixels matched before and after one wake on review6. |
 | Repeated GPU wakes | ![Worked earlier] | review6 had no faults after three wakes. The old fault was caused by the test harness. |
 | A52 Video | ![Partial] | The app recorded 1080p with sound on the main, front, ultrawide and macro cameras. Main also recorded 4K. The controls ran in a headless session. |
+| Photo from 4K video | ![Working] | The app saved the selected frame as a full-size portrait JPEG. The phone test used temporary storage. |
 | H.264 and HEVC | ![Partial] | On review27 both encoded 1080p30. H.264 missed the 2 Mbit/s target. Hardware decoding matched software on review6. |
 | Wi-Fi and USB networking | ![Working] | Both connected after the 25 December reboot. Losing the Wi-Fi gateway no longer triggers a reboot. |
 | Compute DSP | ![Fault] | Repeated process creation can stall the processor. Recovery reset the phone on review26. |
@@ -57,6 +58,8 @@ On 25 December the [command-line recorder](https://github.com/miromraz/bengalos-
 
 The separate [A52 Video app](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#a52-video) is installed for the current user. Choose **Main**, **Front**, **Ultra-wide** or **Macro**, open the camera, then tap **Record**. You can change cameras during preview. All four offer 1080p. Main also offers 4K. Hold the phone upright and tap **Stop and save** before switching apps. The live preview and save controls ran on the handset in a headless session. Physical touch, orientation and switching apps still need testing.
 
+To save a full-size photo, tap **Frames from last clip** or **Open video** in [A52 Video](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#save-a-photo-from-a-video). Drag the slider, use the arrows for single frames and tap **Save photo**. The normal destination is **Pictures → A52 Video**. On 25 December UTC the phone saved frame 66 of a 98-frame 4K recording. The 2160 × 3840 JPEG matched a second decode of that frame.
+
 With a52q13wb3 on 25 December UTC, switching from Main to each of the other three cameras produced a short 1080p clip with microphone audio. All three decoded at about 30 fps. The front preview uses a mirror effect that the saved video omits. The updated command also saved a six-second front clip.
 
 On Main, A52 Video offers Auto and five approximate white-balance presets on the tested phone. Choosing one restarts the preview. The main camera reported the selected gains in preview and during a short 1080p recording. The private sensor profile is required for these choices. On 25 December, a52q13wb3 corrected a two-frame timing error on the running system. Image color and metadata followed the requested settings across 45 frames. The first reboot with this update is pending.
@@ -85,7 +88,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Panorama | 0 | No stitched sweep. |
 | Single Take | 0 | No multi-output capture from one recording. |
 | Rear 1080p with sound | 0.5 | The app saved main, ultrawide and macro MP4s with microphone audio. Physical lip sync needs a visible and audible cue. |
-| 4K30 video | 0.5 | The command saved 150 frames at 3840 × 2160 with AAC. Hiding the app saved a separate 98-frame clip. Longer clips and image quality remain unverified. |
+| 4K30 video | 0.5 | Recording with audio and full-size frame extraction passed. Longer clips and image quality remain unverified. |
 | Super Steady | 0 | Ultrawide recording works without stabilization. Super Steady remains open. |
 | Slow motion | 0.5 | review28 captured 1,920 raw frames at 240.59 fps. A processed recording and slow playback remain open. |
 | Hyperlapse | 0 | No stabilized time-lapse output. |
