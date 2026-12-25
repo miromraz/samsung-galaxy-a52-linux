@@ -159,7 +159,8 @@ One of ten a52q13 boots lost the entire camera graph after a macro sensor timeou
 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
-| Accelerometer | ![Partial] | review6 | Acceleration was reported on review6. A mount matrix warning leaves orientation mapping uncertain. |
+| Sensor discovery | ![Partial] | review27 / [56cf3cc](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#sensor-discovery) · 25 Dec UTC | The original service exposed only proximity at first and sent no update. After a restart the patched service reported all four capabilities immediately and announced availability without readings. Both system slots selected their own files in isolated mounts. Boot and wake remain unverified. |
+| Accelerometer | ![Partial] | review27 · 25 Dec UTC | After requesting readings, the client received normal orientation and vertical tilt. The firmware still reports a zero matrix. The A52 keeps a separate board correction. Physical turns and automatic rotation in Phosh remain unverified. |
 | Gyroscope | ![Partial] | n9 / review6 | The gyro appeared on review6. Earlier patched sensor software sampled around 100 Hz. A known-angle rotation remains open. |
 | Compass | ![Partial] | review6 | Field readings were available. Heading accuracy remains unverified. |
 | Ambient light | ![Partial] | review6 / review8 | The sensor streams, reading 4 raw counts and 0 lux in the dark. It has not been checked under a controlled light. Earlier builds reported nonzero light. |

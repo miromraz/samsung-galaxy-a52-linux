@@ -35,6 +35,7 @@ In QEMU, review27 verified the December signature and mounted the system read-on
 | GPS | ![Partial] | An earlier build got a fix in 6.2 seconds. Raw GPS access is now restricted to GeoClue and root. An outdoor fix remains unverified. |
 | Fast charging | ![Worked earlier] | An earlier USB PD test peaked at 15.7 W. Samsung rates the phone for up to 25 W. |
 | Suspend-to-idle | ![Working] | A timer woke the phone after 39.7 seconds, with 95% of sleep spent in deep sleep. Automatic suspend is off. |
+| Sensor discovery | ![Partial] | After a service restart the first query found all four sensors. The accelerometer reported upright. Automatic screen rotation, boot and wake still need checks. |
 | Ambient light | ![Partial] | The sensor streams but reads zero in the dark. Not checked under light. |
 | Fingerprint reader | ![Unavailable] | The enrollment tools are ready for a test with a finger. Unlocking remains unproven. |
 | System integrity | ![Fault] | The kernel verified the spare image through a temporary dm-verity mapping. The running system still boots without that protection. |
