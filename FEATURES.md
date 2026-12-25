@@ -30,7 +30,9 @@ On 25 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with l
 | microSD | ![Blocked] | No card | Card insertion, mounting, reads, writes and removal need a physical card. |
 | Inline encryption | ![Worked earlier] | n10 | The UFS inline crypto engine was exercised separately from the general crypto engine. |
 | System integrity | ![Fault] | review27 · 25 Dec | The running system uses a plain read-only system partition. The boot options still permit an unprotected `/usr`. Mutable extensions sit outside the system image. |
-| December image verification | ![Trial only] | review27 · 25 Dec | A temporary dm-verity mapping on the A52 verified all 611,298 data blocks. The digest matched the build, the system mounted read-only and the mapping closed. Boot-time enforcement remains untested. |
+| December image verification | ![Trial only] | review27 · 25 Dec | A temporary dm-verity mapping on the A52 verified all 611,298 data blocks. The digest matched the build, the system mounted read-only and the mapping closed. The phone has yet to boot with verification enabled. |
+| Release signature check | ![Offline only] | 0.26.1225.2 · 25 Dec | The original offline checker accepted a missing root signature. The corrected checker verified the release and rejected missing or malformed signatures, a different root and the wrong signer. |
+| December startup verification | ![Offline only] | review27 · 25 Dec | In QEMU the kernel reached the handoff to 0.26.1225.2 with a verified, read-only system and a synthetic Btrfs root. With the wrong certificate the VM refused the mount and rebooted. The menu returned to the default on the second start in all four simulated cases. |
 | Kernel panic recovery | ![Offline only] | QEMU | The simulated machine returned to n10. Automatic fallback from a panic on the handset remains unverified. |
 
 ## Screen and controls
