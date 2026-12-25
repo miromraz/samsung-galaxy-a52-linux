@@ -6,7 +6,7 @@ The **SM-A525F** (Galaxy A52 4G, `a52q`, Snapdragon 720G) boots BengalOS into Ph
 
 ## Hardware support · 25 December 2026
 
-The default is `7.4.0-sm7125-a52q-review27` with libcamera a52q13 and BengalOS `0.26.0925.2` plus extensions. The [December system](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q) `0.26.1225.2` is installed in the inactive slot. The A52 restored the earlier spare system and then reinstalled the December build. All three files matched after each write. Its camera plugins loaded in isolation. The one-time boot menu passed tests in QEMU. The December system still needs a handset boot and live capture test.
+The default is `7.4.0-sm7125-a52q-review27` with libcamera a52q13wb3 and BengalOS `0.26.0925.2` plus extensions. The [December system](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q) `0.26.1225.2` is installed in the inactive slot. The A52 restored the earlier spare system and then reinstalled the December build. All three files matched after each write. Its camera plugins loaded in isolation. The one-time boot menu passed tests in QEMU. The December system still needs a handset boot and live capture test.
 
 [All hardware tests](FEATURES.md) · [Five cameras](#cameras) · [SM7125](FEATURES.md#processor-and-buses) · [Stock Android](STOCK.md) · [Status key](FEATURES.md#stage-definitions)
 
@@ -53,7 +53,7 @@ On 25 December the [command-line recorder](https://github.com/miromraz/bengalos-
 
 The separate [A52 Video app](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#a52-video) is installed for the current user. Choose 1080p or 4K, open the camera, then tap **Record**. Hold the phone upright and tap **Stop and save** before switching apps. The live preview and save controls ran on the handset in a headless session. Physical touch, orientation and switching apps still need testing.
 
-A52 Video offers Auto and five approximate white-balance presets on the tested phone. Choosing one restarts the preview. The main camera reported the selected gains in preview and during a short 1080p recording. The private sensor profile is required for these choices.
+A52 Video offers Auto and five approximate white-balance presets on the tested phone. Choosing one restarts the preview. The main camera reported the selected gains in preview and during a short 1080p recording. The private sensor profile is required for these choices. On 25 December, a52q13wb3 corrected a two-frame timing error on the running system. Image color and metadata followed the requested settings across 45 frames. The first reboot with this update is pending.
 
 ### Stock camera checklist
 
@@ -71,7 +71,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Live preview | 0.5 | A 600-frame run passed. Repeated starts with the optional hardware preview can still break capture. |
 | Autofocus | 0.5 | Phase data reached 595 of 596 focus decisions in one test. Focus on a real subject needs a sharpness check. |
 | Optical stabilization | 0.5 | The controller responded. No measured reduction in blur. |
-| Automatic exposure and white balance | 0.5 | Exposure commands matched frame history. All five manual white-balance presets reached frame metadata. Daylight color and repeatable convergence remain open. |
+| Automatic exposure and white balance | 0.5 | Exposure commands matched frame history. All five manual presets and the return to Auto appeared on the requested frames. Daylight color and repeatable convergence remain open. |
 | Portrait mode | 0 | A depth mask and a finished blurred-background photo. |
 | Flash | 0 | None of three synchronization attempts lit the frame. |
 | HDR | 0 | No demonstrated merge with retained highlight and shadow detail. |

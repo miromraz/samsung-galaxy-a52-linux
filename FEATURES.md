@@ -4,7 +4,7 @@
 
 [Device guide](README.md) · [Stock comparison](STOCK.md) · [Camera tests](#cameras) · [SoC tests](#processor-and-buses)
 
-On 25 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with libcamera a52q13. Both revised camera drivers loaded, all five sensors registered and no system services failed.
+On 25 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with libcamera a52q13. Both revised camera drivers loaded, all five sensors registered and no system services failed. The phone now runs libcamera a52q13wb3 through a persistent extension on BengalOS `0.26.0925.2`. Its first reboot with this update is pending.
 
 **review27** is the default, with **review26** as the immediate fallback. Older review6 and n10 entries remain in the menu. [October results](BRINGUP-2026-10.md) describe an earlier system. The A52 5G and A52s use different hardware.
 
@@ -99,7 +99,8 @@ One of ten a52q13 boots lost the entire camera graph after a macro sensor timeou
 | Image front end comparison | ![Trial only] | 28–29 Oct | In one stable-light comparison against Android, luma differed by 1.1%. Two other attempts had changing light. Lens position and motion were not fully controlled. |
 | Image processor replay | ![Working] | review27 / a52q13 | Ten multi-frame processing steps and the final picture matched the Android reference byte for byte in 863 ms. |
 | Manual white balance | ![Partial] | review27 / a52q13 · 25 Dec | A52 Video supplies the missing main-camera gain curve privately. All five presets reached frame metadata. The 6500 K setting carried through preview and a 98-frame 1080p recording. The temperatures are approximate. Other apps still lack the curve. |
-| White balance timing | ![Fault] | review27 / a52q13 · 25 Dec | In a scripted capture, gain changes appeared in metadata two frames before the requested frame. A52 Video keeps one setting throughout a recording. The effect on the image itself needs measurement. |
+| Rear white balance timing | ![Working] | review27 / a52q13wb3 · 25 Dec | On a52q13 the image and metadata changed two frames early. After installation, all 45 frames matched the requested settings in the image, ISP acknowledgements and metadata. In a separate 98-frame stream, metadata showed 14 frames per preset and 28 on Auto. |
+| Consecutive single-frame changes | ![Trial only] | review27 / a52q13wb3 · 25 Dec | A previous trial merged adjacent requests. In an isolated session the revised pipeline delivered all ten alternating single-frame settings within a 45-frame stream. |
 | Automatic image controls | ![Partial] | review27 / a52q13 | Focus used phase data in 595 of 596 decisions. Real-scene sharpness, color and exposure need a lit subject. |
 | Hardware ISP on default | ![Partial] | review27 / a52q13 | Hardware still processing works. Optional IPE preview loses statistics after several starts and can block capture until reboot. It stays off. |
 | Night and noise reduction | ![Partial] | review27 / a52q13 | Optional multi-frame merges and single-frame fallback returned pictures. Dark frames failed brightness checks. Both modes stay off. |
