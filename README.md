@@ -34,7 +34,7 @@ The default is `7.4.0-sm7125-a52q-review27` with libcamera a52q13 and BengalOS `
 
 ## Cameras
 
-**Stock camera coverage is 4.5 of 20 points (22.5%).** This counts demonstrated shooting functions. It does not measure image quality.
+**Stock camera coverage is 5 of 20 points (25%).** This counts demonstrated shooting functions. It does not measure image quality.
 
 One of ten boots on 25 December lost all five cameras when the macro sensor timed out. The [driver change](https://github.com/miromraz/bengalos-device-packaging/blob/main/a52q/kernel/probe.patch) retries a timed-out identification read once. The phone booted with both updated modules and found all five cameras. Only a simulated timeout has exercised the retry.
 
@@ -46,9 +46,11 @@ One of ten boots on 25 December lost all five cameras when the macro sensor time
 | GalaxyCore GC5035, macro | 5 MP close-ups | The 2592 × 1944 test pattern passed. The torch test failed, leaving sharpness at 4 cm unknown. |
 | Sony IMX616 | 32 MP front | 6528 × 4896 raw. The processed pattern lost eight columns. Preview ran for 4,500 frames without gaps at about 15 fps in the dark. |
 
+On 25 December a one-time review28 boot captured 240 front camera frames at 60.06 fps and 1,920 raw main camera frames at 240.59 fps without gaps or errors. The main camera failed at 60 fps with processing enabled. The ultrawide rejected 4000 × 2256. The phone returned to review27.
+
 ### Stock camera checklist
 
-Each row counts once. One point requires the full function on the default setup. A partial phone result or an earlier success earns half. Failed, untested and offline-only functions score zero. **Nine half points, no full points.**
+Each row counts once. One point requires the full function on the default setup. A partial phone result or an earlier success earns half. Failed, untested and offline-only functions score zero. **Ten half points, no full points.**
 
 [Samsung’s SM-A525F specifications](https://www.samsung.com/sa_en/business/smartphones/galaxy-a/galaxy-a52-sm-a525fzkhmea/) and [FoneArena’s camera tests](https://www.fonearena.com/blog/337315/samsung-galaxy-a52-review-good-mid-range-samsung-phone.html) describe the stock modes.
 
@@ -72,7 +74,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Rear 1080p with sound | 0 | No synchronized camera and microphone file. |
 | 4K30 video | 0 | No camera-to-file test at 3840 × 2160. |
 | Super Steady | 0 | No stabilized ultrawide recording. |
-| Slow motion | 0 | No high-frame-rate capture and slowed playback. |
+| Slow motion | 0.5 | review28 captured 1,920 raw frames at 240.59 fps. A processed recording and slow playback remain open. |
 | Hyperlapse | 0 | No stabilized time-lapse output. |
 
 ### Image processing

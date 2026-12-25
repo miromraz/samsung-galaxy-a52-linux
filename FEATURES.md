@@ -21,7 +21,7 @@ On 25 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with l
 | Module integrity | ![Worked earlier] | review6 | All 815 module hashes matched the installed set. The check covered file integrity only. |
 | BengalOS upgrade | ![Partial] | 25 Dec | The installed base is 0.26.0925.2. The 0.26.1210.2 trial passed 63 comparisons. Newer 0.0.7 packages built separately. |
 | Download Mode | ![Worked earlier] | 20 Dec | Volume keys and a direct cable reached Download Mode. Odin read the partition table and restarted the handset. Full restore remains open. |
-| Kernel rollback | ![Partial] | review27 | review26 remains selectable. The 25 December sensor trial used a one-boot extension. Recovery from a kernel hang remains unverified. |
+| Kernel rollback | ![Partial] | review27 | After one-time review28 boots on 25 December the phone returned to review27 with both updated sensor drivers. review26 remains selectable. Recovery from a kernel hang remains unverified. |
 | UFS read and write | ![Worked earlier] | review6 | After an 8 MiB write and sync, a direct read returned the same digest. |
 | microSD | ![Blocked] | No card | Card insertion, mounting, reads, writes and removal need a physical card. |
 | Inline encryption | ![Worked earlier] | n10 | The UFS inline crypto engine was exercised separately from the general crypto engine. |
@@ -95,6 +95,10 @@ One of ten a52q13 boots lost the entire camera graph after a macro sensor timeou
 | Automatic image controls | ![Partial] | review27 / a52q13 | Focus used phase data in 595 of 596 decisions. Real-scene sharpness, color and exposure need a lit subject. |
 | Hardware ISP on default | ![Partial] | review27 / a52q13 | Hardware still processing works. Optional IPE preview loses statistics after several starts and can block capture until reboot. It stays off. |
 | Night and noise reduction | ![Partial] | review27 / a52q13 | Optional multi-frame merges and single-frame fallback returned pictures. Dark frames failed brightness checks. Both modes stay off. |
+| Front 1080p60 | ![Trial only] | review28 · 25 Dec | The 3264 × 1836 sensor mode produced 240 frames at 1920 × 1080 and 60.06 fps. All 240 statistics buffers arrived. |
+| Main high-speed raw | ![Trial only] | review28 · 25 Dec | 1,920 frames at 2000 × 1128 and 240.59 fps. No missing or flagged frames. Single-interface processing was correctly refused at this rate. |
+| Main 1080p60 | ![Fault] | review28 · 25 Dec | The 3328 × 1872 sensor mode hit a VFE0 fault during processing. After queue cleanup the 4624 × 3468 mode delivered 120 frames at 29.99 fps. |
+| Ultrawide 16:9 | ![Fault] | review28 · 25 Dec | The 4000 × 2256 test returned an invalid argument. The failing operation still needs isolation. |
 | Camera video with audio | ![Unverified] | review6 | The 1080p30 Venus checks used codec inputs. They did not demonstrate a synchronized camera and microphone recording. |
 
 ## Sound and cellular
