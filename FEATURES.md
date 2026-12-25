@@ -29,7 +29,8 @@ On 25 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with l
 | UFS read and write | ![Worked earlier] | review6 | After an 8 MiB write and sync, a direct read returned the same digest. |
 | microSD | ![Blocked] | No card | Card insertion, mounting, reads, writes and removal need a physical card. |
 | Inline encryption | ![Worked earlier] | n10 | The UFS inline crypto engine was exercised separately from the general crypto engine. |
-| System integrity | ![Fault] | review6 · offline 25 Dec | On review6 the image matched 570,104 blocks, with runtime dm-verity inactive. The 0.26.1225.2 hash tree verified offline but the boot arguments still allow an unprotected `/usr`. Neither check covers extensions. |
+| System integrity | ![Fault] | review27 · 25 Dec | The running system uses a plain read-only system partition. The boot options still permit an unprotected `/usr`. Mutable extensions sit outside the system image. |
+| December image verification | ![Trial only] | review27 · 25 Dec | A temporary dm-verity mapping on the A52 verified all 611,298 data blocks. The digest matched the build, the system mounted read-only and the mapping closed. Boot-time enforcement remains untested. |
 | Kernel panic recovery | ![Offline only] | QEMU | The simulated machine returned to n10. Automatic fallback from a panic on the handset remains unverified. |
 
 ## Screen and controls
@@ -93,7 +94,8 @@ One of ten a52q13 boots lost the entire camera graph after a macro sensor timeou
 | --- | --- | --- | --- |
 | Short frame capture | ![Working] | review27 / a52q13 | Five sensors delivered frames. All five also registered after the sensor update. |
 | Software ISP | ![Worked earlier] | review8 | libcamera streamed all five sensors at 640 × 480 through raw capture and the GPU software ISP. Only buffer delivery was checked, not color or sharpness. |
-| Camera app upgrade | ![Trial only] | 0.26.1225.2 · 25 Dec | In isolated mounts of both slots, only December selected the new Snapshot extension. Both plugins loaded, and the camera tool, PipeWire and GStreamer used libcamera 0.7. September kept its app and plugin. No desktop session or live capture on December yet. |
+| Camera app upgrade | ![Trial only] | 0.26.1225.2 · 25 Dec | The first check exposed incompatible libcamera 0.8 modules. The December extension now isolates the six signed 0.7 modules. The camera tool and the PipeWire and GStreamer plugins resolved 0.7. A December desktop session and Snapshot capture remain untested. |
+| Capture with December system files | ![Trial only] | review27 / a52q13wb3 · 25 Dec | With the spare system mounted in isolation, all five sensors delivered two frames each. White balance metadata matched the 98-frame script. A52 Video received 33 off-screen preview frames. September services remained active. |
 | Hardware preview | ![Partial] | review27 / a52q13 | 600 frames at 1920 × 1088 and 150 at 3840 × 2176 ran at 29.99 fps. These were streams, not recordings. |
 | Bayer and image processing | ![Working] | review27 | Hardware BPS and IPE processed stills. The ultrawide result matched the reference with the same input. |
 | Image front end comparison | ![Trial only] | 28–29 Oct | In one stable-light comparison against Android, luma differed by 1.1%. Two other attempts had changing light. Lens position and motion were not fully controlled. |

@@ -6,7 +6,9 @@ The **SM-A525F** (Galaxy A52 4G, `a52q`, Snapdragon 720G) boots BengalOS into Ph
 
 ## Hardware support · 25 December 2026
 
-The default is `7.4.0-sm7125-a52q-review27` with libcamera a52q13wb3 and BengalOS `0.26.0925.2` plus extensions. The [December system](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q) `0.26.1225.2` is installed in the inactive slot. The A52 restored the earlier spare system and then reinstalled the December build. All three files matched after each write. Its camera plugins loaded in isolation. The one-time boot menu passed tests in QEMU. The December system still needs a handset boot and live capture test.
+The default is `7.4.0-sm7125-a52q-review27` with libcamera a52q13wb3 and BengalOS `0.26.0925.2` plus extensions. The [December system](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q) `0.26.1225.2` is installed in the inactive slot. The A52 restored the earlier spare system and then reinstalled the December build. All three files matched after each write.
+
+With December’s system files mounted in isolation, each of the five cameras returned two frames and A52 Video received 33 preview frames. The kernel also verified the full spare image through a temporary dm-verity mapping. The one-time boot menu passed in QEMU. The December system still needs a handset boot and a verified return to September.
 
 [All hardware tests](FEATURES.md) · [Five cameras](#cameras) · [SM7125](FEATURES.md#processor-and-buses) · [Stock Android](STOCK.md) · [Status key](FEATURES.md#stage-definitions)
 
@@ -31,7 +33,7 @@ The default is `7.4.0-sm7125-a52q-review27` with libcamera a52q13wb3 and BengalO
 | Suspend-to-idle | ![Working] | A timer woke the phone after 39.7 seconds, with 95% of sleep spent in deep sleep. Automatic suspend is off. |
 | Ambient light | ![Partial] | The sensor streams but reads zero in the dark. Not checked under light. |
 | Fingerprint reader | ![Unavailable] | The enrollment tools are ready for a test with a finger. Unlocking remains unproven. |
-| System integrity | ![Fault] | The base image passed a one-time hash check. dm-verity is inactive during use. |
+| System integrity | ![Fault] | The kernel verified the spare image through a temporary dm-verity mapping. The running system still boots without that protection. |
 
 ## Cameras
 
