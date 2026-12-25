@@ -23,7 +23,7 @@ In QEMU, review27 verified the December signature and mounted the system read-on
 | 90 Hz display | ![Working] | review27 measured 90 Hz. Switching modes remains untested. |
 | Adreno 618 | ![Worked earlier] | Rendered pixels matched before and after one wake on review6. |
 | Repeated GPU wakes | ![Worked earlier] | review6 had no faults after three wakes. The old fault was caused by the test harness. |
-| A52 Video | ![Partial] | The new app saved short 1080p and 4K rear-camera clips with sound on the phone. The controls ran in a headless display session. |
+| A52 Video | ![Partial] | The app recorded 1080p with sound on the main, front, ultrawide and macro cameras. Main also recorded 4K. The controls ran in a headless session. |
 | H.264 and HEVC | ![Partial] | On review27 both encoded 1080p30. H.264 missed the 2 Mbit/s target. Hardware decoding matched software on review6. |
 | Wi-Fi and USB networking | ![Working] | Both connected after the 25 December reboot. Losing the Wi-Fi gateway no longer triggers a reboot. |
 | Compute DSP | ![Fault] | Repeated process creation can stall the processor. Recovery reset the phone on review26. |
@@ -55,9 +55,11 @@ On 25 December a one-time review28 boot captured 240 front camera frames at 60.0
 
 On 25 December the [command-line recorder](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#record-a-short-rear-camera-clip) saved five-second rear-camera MP4s on review27 at 1080p and 4K. Both decoded with microphone audio. The tracks ended within 3 ms of each other. A physical sync test and recording in Snapshot remain open.
 
-The separate [A52 Video app](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#a52-video) is installed for the current user. Choose 1080p or 4K, open the camera, then tap **Record**. Hold the phone upright and tap **Stop and save** before switching apps. The live preview and save controls ran on the handset in a headless session. Physical touch, orientation and switching apps still need testing.
+The separate [A52 Video app](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#a52-video) is installed for the current user. Choose **Main**, **Front**, **Ultra-wide** or **Macro**, open the camera, then tap **Record**. You can change cameras during preview. All four offer 1080p. Main also offers 4K. Hold the phone upright and tap **Stop and save** before switching apps. The live preview and save controls ran on the handset in a headless session. Physical touch, orientation and switching apps still need testing.
 
-A52 Video offers Auto and five approximate white-balance presets on the tested phone. Choosing one restarts the preview. The main camera reported the selected gains in preview and during a short 1080p recording. The private sensor profile is required for these choices. On 25 December, a52q13wb3 corrected a two-frame timing error on the running system. Image color and metadata followed the requested settings across 45 frames. The first reboot with this update is pending.
+With a52q13wb3 on 25 December UTC, switching from Main to each of the other three cameras produced a short 1080p clip with microphone audio. All three decoded at about 30 fps. The front preview uses a mirror effect that the saved video omits. The updated command also saved a six-second front clip.
+
+On Main, A52 Video offers Auto and five approximate white-balance presets on the tested phone. Choosing one restarts the preview. The main camera reported the selected gains in preview and during a short 1080p recording. The private sensor profile is required for these choices. On 25 December, a52q13wb3 corrected a two-frame timing error on the running system. Image color and metadata followed the requested settings across 45 frames. The first reboot with this update is pending.
 
 ### Stock camera checklist
 
@@ -72,7 +74,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Ultrawide photo | 0.5 | Scene color and exposure after the geometry test. |
 | Macro photo | 0.5 | A lit close-up with fine detail in focus. |
 | Front photo | 0.5 | A full-width, processed selfie without the test-pattern crop. |
-| Live preview | 0.5 | A 600-frame run passed. Repeated starts with the optional hardware preview can still break capture. |
+| Live preview | 0.5 | Preview switched from Main to Front, Ultra-wide and Macro. Repeated starts with the optional hardware preview can still break capture. |
 | Autofocus | 0.5 | Phase data reached 595 of 596 focus decisions in one test. Focus on a real subject needs a sharpness check. |
 | Optical stabilization | 0.5 | The controller responded. No measured reduction in blur. |
 | Automatic exposure and white balance | 0.5 | Exposure commands matched frame history. All five manual presets and the return to Auto appeared on the requested frames. Daylight color and repeatable convergence remain open. |
@@ -82,9 +84,9 @@ Each row counts once. One point requires the full function on the default setup.
 | Night mode | 0.5 | Optional six- and twelve-frame merges ran. The scene was too dark to judge noise or brightness. |
 | Panorama | 0 | No stitched sweep. |
 | Single Take | 0 | No multi-output capture from one recording. |
-| Rear 1080p with sound | 0.5 | Both the command and GTK app saved MP4s with microphone audio. Physical lip sync needs a visible and audible cue. |
+| Rear 1080p with sound | 0.5 | The app saved main, ultrawide and macro MP4s with microphone audio. Physical lip sync needs a visible and audible cue. |
 | 4K30 video | 0.5 | The command saved 150 frames at 3840 × 2160 with AAC. Hiding the app saved a separate 98-frame clip. Longer clips and image quality remain unverified. |
-| Super Steady | 0 | No stabilized ultrawide recording. |
+| Super Steady | 0 | Ultrawide recording works without stabilization. Super Steady remains open. |
 | Slow motion | 0.5 | review28 captured 1,920 raw frames at 240.59 fps. A processed recording and slow playback remain open. |
 | Hyperlapse | 0 | No stabilized time-lapse output. |
 
@@ -97,7 +99,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Hardware front end (IFE) | review27 handled the viewfinder. The optional IPE preview loses metering statistics after several starts and stays off. |
 | Bayer processor and image processing engine (BPS, IPE) | The ultrawide output and all ten multi-frame processing steps matched Android byte for byte with identical inputs. Live scenes still need a comparison. |
 | Noise reduction, sharpening and tone mapping | No isolated comparison of moving detail, shadow noise or highlight clipping. |
-| Video codec | Venus encoded H.264 from the rear camera at 1080p and 4K. The HEVC encoder test used synthetic input. |
+| Video codec | Venus encoded H.264 at 1080p from four cameras and at 4K from Main. The HEVC encoder test used synthetic input. |
 
 The [stock comparison](STOCK.md#cameras) covers two reported limits of Samsung’s app. The reviewed Pro mode lacked RAW export, and backlit pictures lost detail. Linux offers direct raw access. Whether it handles that backlit scene better is still unknown.
 
