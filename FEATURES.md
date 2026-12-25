@@ -98,7 +98,7 @@ One of ten a52q13 boots lost the entire camera graph after a macro sensor timeou
 | Front 1080p60 | ![Trial only] | review28 · 25 Dec | The 3264 × 1836 sensor mode produced 240 frames at 1920 × 1080 and 60.06 fps. All 240 statistics buffers arrived. |
 | Main high-speed raw | ![Trial only] | review28 · 25 Dec | 1,920 frames at 2000 × 1128 and 240.59 fps. No missing or flagged frames. Single-interface processing was correctly refused at this rate. |
 | Main 1080p60 | ![Fault] | review28 · 25 Dec | The 3328 × 1872 sensor mode hit a VFE0 fault during processing. After queue cleanup the 4624 × 3468 mode delivered 120 frames at 29.99 fps. |
-| Ultrawide 16:9 | ![Fault] | review28 · 25 Dec | The 4000 × 2256 test returned an invalid argument. The failing operation still needs isolation. |
+| Ultrawide 16:9 | ![Trial only] | review28 · 25 Dec | The test initially bypassed the camera switch. Selecting its ultrawide input produced 120 frames at 1920 × 1080 from the 4000 × 2256 mode at 30.02 fps. All 120 statistics buffers arrived. |
 | Camera video with audio | ![Unverified] | review6 | The 1080p30 Venus checks used codec inputs. They did not demonstrate a synchronized camera and microphone recording. |
 
 ## Sound and cellular

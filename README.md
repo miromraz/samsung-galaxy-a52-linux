@@ -46,7 +46,7 @@ One of ten boots on 25 December lost all five cameras when the macro sensor time
 | GalaxyCore GC5035, macro | 5 MP close-ups | The 2592 × 1944 test pattern passed. The torch test failed, leaving sharpness at 4 cm unknown. |
 | Sony IMX616 | 32 MP front | 6528 × 4896 raw. The processed pattern lost eight columns. Preview ran for 4,500 frames without gaps at about 15 fps in the dark. |
 
-On 25 December a one-time review28 boot captured 240 front camera frames at 60.06 fps and 1,920 raw main camera frames at 240.59 fps without gaps or errors. The main camera failed at 60 fps with processing enabled. The ultrawide rejected 4000 × 2256. The phone returned to review27.
+On 25 December a one-time review28 boot captured 240 front camera frames at 60.06 fps and 1,920 raw main camera frames at 240.59 fps without gaps or errors. The main camera failed at 60 fps with processing enabled. After correcting the test’s camera switch selection, the ultrawide delivered 120 frames at 30.02 fps from its 4000 × 2256 mode. The phone returned to review27.
 
 ### Stock camera checklist
 
