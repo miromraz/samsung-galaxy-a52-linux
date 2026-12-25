@@ -19,6 +19,7 @@ The default is `7.4.0-sm7125-a52q-review27` with libcamera a52q13 and BengalOS `
 | 90 Hz display | ![Working] | review27 measured 90 Hz. Switching modes remains untested. |
 | Adreno 618 | ![Worked earlier] | Rendered pixels matched before and after one wake on review6. |
 | Repeated GPU wakes | ![Worked earlier] | review6 had no faults after three wakes. The old fault was caused by the test harness. |
+| A52 Video | ![Partial] | The new app saved short 1080p and 4K rear-camera clips with sound on the phone. The controls ran in a headless display session. |
 | H.264 and HEVC | ![Partial] | On review27 both encoded 1080p30. H.264 missed the 2 Mbit/s target. Hardware decoding matched software on review6. |
 | Wi-Fi and USB networking | ![Working] | Both connected after the 25 December reboot. Losing the Wi-Fi gateway no longer triggers a reboot. |
 | Compute DSP | ![Fault] | Repeated process creation can stall the processor. Recovery reset the phone on review26. |
@@ -50,6 +51,8 @@ On 25 December a one-time review28 boot captured 240 front camera frames at 60.0
 
 On 25 December the [command-line recorder](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#record-a-short-rear-camera-clip) saved five-second rear-camera MP4s on review27 at 1080p and 4K. Both decoded with microphone audio. The tracks ended within 3 ms of each other. A physical sync test and recording in Snapshot remain open.
 
+The separate [A52 Video app](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#a52-video) is installed for the current user. Choose 1080p or 4K, open the camera, then tap **Record**. Hold the phone upright and tap **Stop and save** before switching apps. The live preview and save controls ran on the handset in a headless session. Physical touch, orientation and switching apps still need testing.
+
 ### Stock camera checklist
 
 Each row counts once. One point requires the full function on the default setup. A partial phone result or an earlier success earns half. Failed, untested and offline-only functions score zero. **Twelve half points, no full points.**
@@ -73,8 +76,8 @@ Each row counts once. One point requires the full function on the default setup.
 | Night mode | 0.5 | Optional six- and twelve-frame merges ran. The scene was too dark to judge noise or brightness. |
 | Panorama | 0 | No stitched sweep. |
 | Single Take | 0 | No multi-output capture from one recording. |
-| Rear 1080p with sound | 0.5 | A five-second MP4 decoded with microphone audio. Physical lip sync needs a visible and audible cue. |
-| 4K30 video | 0.5 | The rear camera recorded 150 frames at 3840 × 2160 with AAC audio. Longer clips and image quality remain unverified. |
+| Rear 1080p with sound | 0.5 | Both the command and GTK app saved MP4s with microphone audio. Physical lip sync needs a visible and audible cue. |
+| 4K30 video | 0.5 | The command saved 150 frames at 3840 × 2160 with AAC. Hiding the app saved a separate 98-frame clip. Longer clips and image quality remain unverified. |
 | Super Steady | 0 | No stabilized ultrawide recording. |
 | Slow motion | 0.5 | review28 captured 1,920 raw frames at 240.59 fps. A processed recording and slow playback remain open. |
 | Hyperlapse | 0 | No stabilized time-lapse output. |

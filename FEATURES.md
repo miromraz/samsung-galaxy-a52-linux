@@ -54,7 +54,7 @@ On 25 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with l
 | Turnip Vulkan | ![Detected] | review6 | Vulkan 1.3 enumerated. The pixel comparison used OpenGL ES. |
 | GPU after wake | ![Worked earlier] | review6 | No faults in 24 load slots after three suspend-to-idle cycles. The earlier post-wake fault was a test-harness artifact: it followed a debugfs GPU state read during load, with or without sleep. Suspends were 18–20 s. Not rerun on review8. |
 | Venus encoding | ![Working] | review27 · 25 Dec | GStreamer encoded all 600 frames in each of eight synthetic 1080p30 clips using H.264 or HEVC. |
-| Encoder rate control | ![Partial] | review27 · 25 Dec | Seven of eight clips settled within 15% of target after five seconds. H.264 at a constant 2 Mbit/s delivered 1.55 Mbit/s. |
+| Encoder rate control | ![Partial] | review27 · 25 Dec | Seven of eight clips settled within 15% of target after five seconds. H.264 at a constant 2 Mbit/s delivered 1.55 Mbit/s. A client limit of 49 on the quantizer raised that clip to 1.83 Mbit/s. The default still falls short. |
 | Venus decoding | ![Worked earlier] | review6 | All 60 decoded frames per codec matched software output for H.264 and HEVC. |
 | Video across sleep | ![Worked earlier] | n9 | With a session open, 1,800 frame checks matched across 20 seconds of suspend-to-idle. |
 
@@ -98,6 +98,7 @@ One of ten a52q13 boots lost the entire camera graph after a macro sensor timeou
 | Bayer and image processing | ![Working] | review27 | Hardware BPS and IPE processed stills. The ultrawide result matched the reference with the same input. |
 | Image front end comparison | ![Trial only] | 28–29 Oct | In one stable-light comparison against Android, luma differed by 1.1%. Two other attempts had changing light. Lens position and motion were not fully controlled. |
 | Image processor replay | ![Working] | review27 / a52q13 | Ten multi-frame processing steps and the final picture matched the Android reference byte for byte in 863 ms. |
+| Manual white balance | ![Unverified] | review27 / a52q13 · 25 Dec | A camera startup warning indicated missing color gain data. The affected lens and the effect on manual temperature control remain unknown. |
 | Automatic image controls | ![Partial] | review27 / a52q13 | Focus used phase data in 595 of 596 decisions. Real-scene sharpness, color and exposure need a lit subject. |
 | Hardware ISP on default | ![Partial] | review27 / a52q13 | Hardware still processing works. Optional IPE preview loses statistics after several starts and can block capture until reboot. It stays off. |
 | Night and noise reduction | ![Partial] | review27 / a52q13 | Optional multi-frame merges and single-frame fallback returned pictures. Dark frames failed brightness checks. Both modes stay off. |
@@ -105,6 +106,7 @@ One of ten a52q13 boots lost the entire camera graph after a macro sensor timeou
 | Main high-speed raw | ![Trial only] | review28 · 25 Dec | 1,920 frames at 2000 × 1128 and 240.59 fps. No missing or flagged frames. Single-interface processing was correctly refused at this rate. |
 | Main 1080p60 | ![Fault] | review28 · 25 Dec | The 3328 × 1872 sensor mode hit a VFE0 fault during processing. After queue cleanup the 4624 × 3468 mode delivered 120 frames at 29.99 fps. |
 | Ultrawide 16:9 | ![Trial only] | review28 · 25 Dec | The test initially bypassed the camera switch. Selecting its ultrawide input produced 120 frames at 1920 × 1080 from the 4000 × 2256 mode at 30.02 fps. All 120 statistics buffers arrived. |
+| A52 Video app | ![Partial] | review27 / a52q13 · 25 Dec | The launcher opened in headless Phoc. GTK received live viewfinder frames. Closing the window saved 98 frames at 1080p. Hiding the updated window saved 98 at 4K. Both MP4s decoded with AAC. Touch, orientation and real app switching remain open. |
 | Rear 1080p with audio | ![Partial] | review27 / a52q13 · 25 Dec | The installed command-line recorder saved 151 H.264 frames at 30.13 fps and 235 AAC packets. The five-second MP4 decoded. The tracks ended 1 ms apart. Physical lip sync and Snapshot recording remain open. |
 | Rear 4K with audio | ![Partial] | review27 / a52q13 · 25 Dec | The same recorder saved 150 frames at 3840 × 2160 and 29.99 fps with 234 AAC packets. Both tracks decoded and ended 3 ms apart. Longer recordings, stabilization and picture quality need testing. |
 
