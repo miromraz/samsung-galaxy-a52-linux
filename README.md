@@ -43,17 +43,19 @@ In QEMU, review27 verified the December signature and mounted the system read-on
 
 ## Cameras
 
-**Stock camera coverage is 6 of 20 points (30%).** This counts demonstrated shooting functions. It does not measure image quality.
+**Stock camera coverage is 6.5 of 20 points (32.5%).** This counts demonstrated shooting functions. It does not measure image quality.
 
 One of ten boots on 25 December lost all five cameras when the macro sensor timed out. The [driver change](https://github.com/miromraz/bengalos-device-packaging/blob/main/a52q/kernel/probe.patch) retries a timed-out identification read once. The phone booted with both updated modules and found all five cameras. On 26 December the old and new drivers each registered all five sensors in 20 reloads. No timeout occurred, so the retry itself remains unproven on hardware.
 
 | Sensor | Stock use | Best Linux result so far |
 | --- | --- | --- |
-| Samsung S5KGW1P | 64 MP main, optical stabilization | review27 processed stills and ran a 1920 × 1088 stream for 600 frames at 29.99 fps. No 64 MP result. |
+| Samsung S5KGW1P | 64 MP main, optical stabilization | review27 processed stills and ran a 1920 × 1088 stream for 600 frames at 29.99 fps. A separate command saved a 9248 × 6936 raw DNG. |
 | Samsung S5K3L6 | 12 MP ultrawide | At 4000 × 3000 all 84 measured edges were within a pixel of the reference. The 2000 × 1500 preview passed all 49 checks. |
 | GalaxyCore GC5035, depth | 5 MP portrait depth | 2600 × 1944 raw and 2592 × 1944 processed. The final 9,000 frames averaged 30.022 fps with no gaps. |
 | GalaxyCore GC5035, macro | 5 MP close-ups | The 2592 × 1944 test pattern passed. The torch test failed, leaving sharpness at 4 cm unknown. |
-| Sony IMX616 | 32 MP front | 6528 × 4896 raw. The processed pattern lost eight columns. Preview ran for 4,500 frames without gaps at about 15 fps in the dark. |
+| Sony IMX616 | 32 MP front | review27 saved a 6528 × 4896 raw DNG. An earlier processed pattern lost eight columns. Preview ran for 4,500 frames without gaps at about 15 fps in the dark. |
+
+On 26 December, [a52-dng](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#full-resolution-raw-photos) saved both full-width raw photos on the September system. The files need a raw editor. The usual camera app still lacks full-resolution processing.
 
 On 25 December a one-time review28 boot captured 240 front camera frames at 60.06 fps and 1,920 raw main camera frames at 240.59 fps without gaps or errors. The main camera failed at 60 fps with processing enabled. After correcting the test’s camera switch selection, the ultrawide delivered 120 frames at 30.02 fps from its 4000 × 2256 mode. The phone returned to review27.
 
@@ -75,14 +77,14 @@ On Main, A52 Video offers Auto and five approximate white-balance presets on the
 
 ### Stock camera checklist
 
-Each row counts once. One point requires the full function on the default setup. A partial phone result or an earlier success earns half. Failed, untested and offline-only functions score zero. **Twelve half points, no full points.**
+Each row counts once. One point requires the full function on the default setup. A partial phone result or an earlier success earns half. Failed, untested and offline-only functions score zero. **Thirteen half points, no full points.**
 
 [Samsung’s SM-A525F specifications](https://www.samsung.com/sa_en/business/smartphones/galaxy-a/galaxy-a52-sm-a525fzkhmea/) and [FoneArena’s camera tests](https://www.fonearena.com/blog/337315/samsung-galaxy-a52-review-good-mid-range-samsung-phone.html) describe the stock modes.
 
 | Stock function | Points | What’s missing on Linux |
 | --- | ---: | --- |
 | Main photo | 0.5 | A correctly exposed still of a real subject at the normal resolution. |
-| 64 MP photo | 0 | A captured 9248 × 6936 image. Only a candidate mode exists. |
+| 64 MP photo | 0.5 | A processed photo with verified exposure and detail. The 9248 × 6936 capture is raw. |
 | Ultrawide photo | 0.5 | Scene color and exposure after the geometry test. |
 | Macro photo | 0.5 | A lit close-up with fine detail in focus. |
 | Front photo | 0.5 | A full-width, processed selfie without the test-pattern crop. |

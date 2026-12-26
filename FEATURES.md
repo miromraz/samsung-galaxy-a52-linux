@@ -71,14 +71,14 @@ Two other starts on review27 on 26 December had different outcomes on the camera
 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
-| Rear main · S5KGW1P | ![Fault] | review8 | Full-resolution 4624 × 3468 color bars started correctly in 10 of 32 tries. All cameras then stopped responding until a reboot. An earlier build ran raw near 30 fps and passed a processed still. The dark scene could not be graded. |
+| Rear main · S5KGW1P | ![Partial] | review27 · 26 Dec | Processed stills and 1080p video work. On review8 only 10 of 32 starts with 4624 × 3468 color bars succeeded before the cameras stopped responding. No equivalent startup test on review27. |
 | Main wide crop | ![Trial only] | 7 Nov | Eight raw 4624 × 2604 frames ran at about 30 fps. This checked transport at 16:9. |
-| Main full resolution | ![Offline only] | December | A 9248 × 6936 candidate was prepared. There is no confirmed 64 MP Linux capture. |
+| Main full resolution | ![Partial] | review27 · 26 Dec | `a52-dng` saved 9248 × 6936 at 10 bits per pixel. The usual processing path limits raw capture to 4624 × 3468. The full-size processing driver passed 225 tests in ARM64 QEMU and awaits phone testing. |
 | Rear ultrawide · S5K3L6 | ![Trial only] | 1 Dec | At 4000 × 3000 all 84 measured edges were within one pixel of reference geometry. |
 | Ultrawide viewfinder | ![Trial only] | 1 Dec | The 2000 × 1500 viewfinder passed 49 of 49 edge checks. The uncorrected control missed by up to 34 pixels. The 1080p crop still needs measurement. |
 | Rear depth · GC5035 | ![Worked earlier] | 27 Nov | 2592 × 1944 processed and 2600 × 1944 raw. The last 9,000 of 9,600 frames averaged 30.022 fps with zero gaps. Portrait separation remains untested. |
 | Rear macro · GC5035 | ![Partial] | 5 Dec | Processed 2592 × 1944 test edges passed. The torch exposure step failed. Focus and color at about 4 cm still need a lit subject. |
-| Front · IMX616 | ![Trial only] | 10–12 Dec | The candidate returned a 6528 × 4896 Bayer mosaic and 3264 × 2448 raw frames. Processing the test pattern produced 6520 × 4896 and 3256 × 2448 images. |
+| Front · IMX616 | ![Partial] | review27 · 26 Dec | `a52-dng` saved 6528 × 4896 at 10 bits per pixel. Processing an earlier test pattern cropped the width to 6520 or 3256 pixels in the two largest modes. |
 | Front preview endurance | ![Partial] | 12 Dec trial | 4,500 frames without gaps in 299.3 seconds. Long exposures in darkness held preview to about 15 fps. Daylight 30 fps remains open. |
 | Front restart fault | ![Fault] | 12 Dec trial | Switching from two libcamera sizes to direct raw capture caused empty frames and a memory fault in three of six boot cycles. Recovery required rebooting. That sequence has not been rerun on review8. |
 
