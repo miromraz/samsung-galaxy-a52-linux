@@ -93,7 +93,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Portrait mode | 0 | A depth mask and a finished blurred-background photo. |
 | Flash | 0 | None of three synchronization attempts lit the frame. |
 | HDR | 0 | No demonstrated merge with retained highlight and shadow detail. |
-| Night mode | 0.5 | A twelve-frame merge reduced noise but left much of the scene black. Night mode stays off by default. |
+| Night mode | 0.5 | A trial selected twelve frames for Night mode. Brightness varied between captures and there is no matched Android Night photo. Off by default. |
 | Panorama | 0 | No stitched sweep. |
 | Single Take | 0 | No multi-output capture from one recording. |
 | Rear 1080p with sound | 0.5 | Main, ultrawide and macro recorded with audio. Main also recovered a clip after a filename collision. A live trial saved all 72 frames after a conversion fix. Handheld stabilization and physical lip sync remain open. |
