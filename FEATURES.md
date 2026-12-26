@@ -65,7 +65,9 @@ On 26 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with l
 
 ### Sensor modes
 
-One of ten a52q13 boots lost the entire camera graph after a macro sensor timeout. The 25 December drivers retry one timeout on GC5035 and S5K3L6XX. On 26 December both the original and updated pairs registered all five sensors in 20 of 20 paired reloads each. All five cameras also appeared on five consecutive boots with the updated drivers. Only simulated bus replies exercised the retry. On another boot a shared camera bus timed out. The front camera appeared 1.24 ms later. The client that timed out is unknown.
+One of ten a52q13 boots lost the entire camera graph after a macro sensor timeout. The 25 December drivers retry one timeout on GC5035 and S5K3L6XX. On 26 December both the original and updated pairs registered all five sensors in 20 of 20 paired reloads each. All five cameras also appeared on five consecutive boots with the updated drivers. Only simulated bus replies exercised the new retries.
+
+Two other starts on review27 on 26 December had different outcomes on the camera buses. On the shared bus the front camera appeared 1.24 ms after a timeout, too soon to identify which sensor timed out. On a separate bus the main camera (S5KGW1P) logged a timeout reading its chip ID. Its existing retry succeeded 39 ms later. All five cameras appeared on both starts.
 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
