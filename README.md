@@ -55,7 +55,7 @@ One of ten boots on 25 December lost all five cameras when the macro sensor time
 | GalaxyCore GC5035, macro | 5 MP close-ups | The 2592 × 1944 test pattern passed. The torch test failed, leaving sharpness at 4 cm unknown. |
 | Sony IMX616 | 32 MP front | review27 saved a 6528 × 4896 raw DNG. An earlier processed pattern lost eight columns. Preview ran for 4,500 frames without gaps at about 15 fps in the dark. |
 
-On 26 December, [a52-dng](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#full-resolution-raw-photos) saved both full-width raw photos on the September system. The files need a raw editor. The usual camera app still lacks full-resolution processing.
+On 26 December, [a52-dng](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#full-resolution-raw-photos) saved both full-width raw photos on the September system. The files need a raw editor. The usual camera app still lacks full-resolution processing. When asked to enlarge photos, the review27 image processor offered only 4624 × 3468 on Main and 3264 × 2448 on Front. A new [camera library trial](FEATURES.md#cameras) handled larger buffers in simulation.
 
 On 25 December a one-time review28 boot captured 240 front camera frames at 60.06 fps and 1,920 raw main camera frames at 240.59 fps without gaps or errors. The main camera failed at 60 fps with processing enabled. After correcting the test’s camera switch selection, the ultrawide delivered 120 frames at 30.02 fps from its 4000 × 2256 mode. The phone returned to review27.
 

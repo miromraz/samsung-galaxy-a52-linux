@@ -72,8 +72,9 @@ Two other starts on review27 on 26 December had different outcomes on the camera
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
 | Rear main · S5KGW1P | ![Partial] | review27 · 26 Dec | Processed stills and 1080p video work. On review8 only 10 of 32 starts with 4624 × 3468 color bars succeeded before the cameras stopped responding. No equivalent startup test on review27. |
+| Low-light enlargement · main and front | ![Offline only] | 26 Dec · libcamera 97f1d55 | ARM64 simulation exercised three- and five-frame merges, single-frame fallback, front size changes and rejection of short frames. On the phone, review27 offered only 4624 × 3468 and 3264 × 2448 for these inputs. The trial correctly hid both larger sizes. |
 | Main wide crop | ![Trial only] | 7 Nov | Eight raw 4624 × 2604 frames ran at about 30 fps. This checked transport at 16:9. |
-| Main full resolution | ![Partial] | review27 · 26 Dec | `a52-dng` saved 9248 × 6936 at 10 bits per pixel. The usual processing path limits raw capture to 4624 × 3468. The full-size processing driver passed 225 tests in ARM64 QEMU and awaits phone testing. |
+| Main full resolution | ![Partial] | review27 · 26 Dec | `a52-dng` saved 9248 × 6936 at 10 bits per pixel. The usual processing path limits raw capture to 4624 × 3468. An experimental kernel passed 225 ARM64 QEMU tests. Native full-size processing still needs a phone test. |
 | Rear ultrawide · S5K3L6 | ![Trial only] | 1 Dec | At 4000 × 3000 all 84 measured edges were within one pixel of reference geometry. |
 | Ultrawide viewfinder | ![Trial only] | 1 Dec | The 2000 × 1500 viewfinder passed 49 of 49 edge checks. The uncorrected control missed by up to 34 pixels. The 1080p crop still needs measurement. |
 | Rear depth · GC5035 | ![Worked earlier] | 27 Nov | 2592 × 1944 processed and 2600 × 1944 raw. The last 9,000 of 9,600 frames averaged 30.022 fps with zero gaps. Portrait separation remains untested. |
