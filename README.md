@@ -35,7 +35,7 @@ In QEMU, review27 verified the December signature and mounted the system read-on
 | Audio | ![Partial] | The call path switched between earpiece, speaker and headphones. Two-way speech and echo remain untested. |
 | GPS | ![Partial] | After the 26 December update, the modem got an indoor fix in 48.8 seconds from a cold start. Location was off in Settings. App delivery and outdoor accuracy remain open. |
 | Fast charging | ![Worked earlier] | An earlier USB PD test peaked at 15.7 W. Samsung rates the phone for up to 25 W. |
-| Suspend-to-idle | ![Partial] | Timed wake works. On 26 December the optical stabilization driver reported power errors after wake. Automatic suspend is off. |
+| Suspend-to-idle | ![Partial] | On 26 December the camera restarted after timed wake without the previous power warnings. Automatic suspend is off. |
 | Sensor discovery | ![Partial] | After a service restart the first query found all four sensors. The accelerometer reported upright. Automatic screen rotation, boot and wake still need checks. |
 | Ambient light | ![Partial] | The sensor streams but reads zero in the dark. Not checked under light. |
 | Fingerprint reader | ![Unavailable] | The enrollment tools are ready for a test with a finger. Unlocking remains unproven. |
@@ -88,7 +88,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Front photo | 0.5 | A full-width, processed selfie without the test-pattern crop. |
 | Live preview | 0.5 | Preview switched from Main to Front, Ultra-wide and Macro. Repeated starts with the optional hardware preview can still break capture. |
 | Autofocus | 0.5 | Phase data reached 595 of 596 focus decisions in one test. Focus on a real subject needs a sharpness check. |
-| Optical stabilization | 0.5 | The controller responded to motion. It reported power errors after wake. Blur reduction still needs measurement. |
+| Optical stabilization | 0.5 | The controller responded to motion. The driver now wakes without power warnings. Blur reduction still needs measurement. |
 | Automatic exposure and white balance | 0.5 | Exposure commands matched frame history. All five manual presets and the return to Auto appeared on the requested frames. Daylight color and repeatable convergence remain open. |
 | Portrait mode | 0 | A depth mask and a finished blurred-background photo. |
 | Flash | 0 | None of three synchronization attempts lit the frame. |

@@ -65,7 +65,7 @@ On 26 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with l
 
 ### Sensor modes
 
-One of ten a52q13 boots lost the entire camera graph after a macro sensor timeout. The 25 December drivers retry one timeout on GC5035 and S5K3L6XX. On 26 December both the original and updated pairs registered all five sensors in 20 of 20 paired reloads each. All five cameras also appeared on five consecutive boots with the updated drivers. Only simulated bus replies exercised the retry.
+One of ten a52q13 boots lost the entire camera graph after a macro sensor timeout. The 25 December drivers retry one timeout on GC5035 and S5K3L6XX. On 26 December both the original and updated pairs registered all five sensors in 20 of 20 paired reloads each. All five cameras also appeared on five consecutive boots with the updated drivers. Only simulated bus replies exercised the retry. On another boot a separate bus timeout preceded successful front camera detection.
 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
@@ -86,7 +86,7 @@ One of ten a52q13 boots lost the entire camera graph after a macro sensor timeou
 | --- | --- | --- | --- |
 | Lens drive · AK7374 | ![Partial] | 4 Dec / review8 | The lens moved one coarse step every 33.3–33.4 ms in the December trial. review8 accepted focus positions through the AK7375 driver and read them back. Movement was not observed on review8. |
 | Autofocus accuracy | ![Blocked] | Flat scene | The scene had insufficient contrast to verify repeatable focus at 10 cm and 2 m. Lens movement alone cannot confirm sharpness. |
-| Optical stabilization | ![Partial] | review27 · 26 Dec | Earlier trials showed a response to motion. After a 15-second sleep the servo stop failed and the driver tried to disable two supplies that were already off. Blur reduction is unmeasured. |
+| Optical stabilization | ![Partial] | review27 · 26 Dec | Earlier trials showed a response to motion. The updated driver kept power balanced across a 15-second sleep. The rear camera then delivered 40 frames. Blur reduction is unmeasured. |
 | Torch control | ![Partial] | 4 Dec / review8 | The torch control accepted a setting on review8. Light was not observed. Optical output did not pass the brightness check in three December runs. |
 | Synchronized flash | ![Fault] | 4 Dec | None of three synchronization runs produced a lit frame. The timing and illumination still need separate checks. |
 
@@ -126,7 +126,8 @@ One of ten a52q13 boots lost the entire camera graph after a macro sensor timeou
 | Stabilizer and GPU together | ![Trial only] | review27 · 26 Dec UTC | With synthetic images and gyro samples, the phone returned 53 matching frame checksums with an eight-frame delay. The 33 corrected frames averaged 26.67 ms after submission, down from 38.94 ms in the serial test. Including input delivery, 3 of 33 exceeded 33.33 ms. The camera and encoder were idle. |
 | Stabilizer startup | ![Trial only] | review27 · 26 Dec UTC | Four of 20 center crops exceeded 33.33 ms after submission. A separate direct-copy trial matched all 20 crops within that budget. Including input delivery, 7 of 20 missed the deadline. The separate live trial below used only center crops. |
 | Live stabilizer input | ![Trial only] | review27 / a52q13-vdis · 26 Dec UTC | The rear camera delivered 81 consecutive 2400 × 1352 frames. The stabilizer received 618 gyro samples and returned 72 center crops at 29.99 fps, including the final eight frames. The phone stayed still. The sensor reported no usable mounting matrix. Axis alignment and motion correction remain open. |
-| MP4 start and end | ![Partial] | review27 / a52q13-vdis / c9d56ec · 26 Dec UTC | Conversion skipped 30 of 72 frames with a late microphone start. The installed fix preserved all 72 frames and 113 AAC packets in a new 1080p clip. The tracks began 6 ms apart and ended 16 ms apart. Both decoded. Physical sync and recording after suspend still need checks. |
+| MP4 start and end | ![Partial] | review27 / a52q13-vdis / c9d56ec · 26 Dec UTC | Conversion skipped 30 of 72 frames with a late microphone start. The installed fix preserved all 72 frames and 113 AAC packets in a new 1080p clip. The tracks began 6 ms apart and ended 16 ms apart. Both decoded. Physical sync still needs a moving and audible reference. |
+| Recording after sleep | ![Partial] | review27 / a52q13wb3 + clock fix · 26 Dec | Before the fix, frames were dated 14.5 seconds in the future. After reboot and sleep, 20 frames arrived 89–131 ms after their timestamps. A three-second clip had 91 video frames and 141 AAC packets. Both tracks decoded and ended 7 ms apart. The file had increasing timestamps. Output rounding reproduced a warning in a separate simulation. Physical sync remains open. |
 | Camera and gyro timing | ![Offline only] | 1080p30 simulation · 26 Dec UTC | With synthetic motion, moving the frame timestamp one frame earlier reduced residual vertical motion from 4.76 to 0.30 pixels RMS. Changing only when gyro samples arrived left 4.78 pixels. The live trial used unshifted timestamps. A moving target is needed to check the offset. |
 | Rear 4K with audio | ![Partial] | review27 / a52q13 · 25 Dec | The same recorder saved 150 frames at 3840 × 2160 and 29.99 fps with 234 AAC packets. Both tracks decoded and ended 3 ms apart. Longer recordings, stabilization and picture quality need testing. |
 
@@ -177,7 +178,7 @@ One of ten a52q13 boots lost the entire camera graph after a macro sensor timeou
 | USB charging | ![Worked earlier] | Earlier | The SM5714 buck path and battery temperature input worked. The 7.4 check found a full battery. |
 | USB PD and PPS | ![Worked earlier] | November | 9 V negotiation and PCA9468 direct charging reached a measured peak of 15.7 W. Sustained power on review6 remains open. |
 | Battery level | ![Partial] | review27 | Gauge reads 100% on the charger. Discharge and standby endurance remain unmeasured. |
-| Suspend-to-idle | ![Partial] | review27 · 26 Dec | The phone woke after 15 seconds. The optical stabilization driver then raised two regulator warnings. Automatic suspend remains off. |
+| Suspend-to-idle | ![Partial] | review27 · 26 Dec | The phone resumed after 14.6 seconds in suspend. The updated optical stabilization driver avoided both regulator warnings. Automatic suspend remains off. |
 | Timed wake | ![Worked earlier] | review6 | The RTC woke the phone after 14.79 seconds. The sensor services were paused for this test. |
 | Sensor streaming across sleep | ![Worked earlier] | n10 | Streaming survived three suspend cycles on n10. The review6 test paused the services instead. |
 | Deep sleep | ![Working] | review27 | 95% deep sleep during one timed suspend with the charger connected. This does not predict overnight drain. |
