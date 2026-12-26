@@ -33,9 +33,9 @@ In QEMU, review27 verified the December signature and mounted the system read-on
 | USB host | ![Fault] | The host controller disappeared in earlier OTG tests. review8 includes a fix that still needs a device test. |
 | Calls, SMS and data | ![Blocked] | No SIM installed. Call mode switched to the earpiece and back in a silent test. |
 | Audio | ![Partial] | The call path switched between earpiece, speaker and headphones. Two-way speech and echo remain untested. |
-| GPS | ![Partial] | An earlier build got a fix in 6.2 seconds. Raw GPS access is now restricted to GeoClue and root. An outdoor fix remains unverified. |
+| GPS | ![Partial] | After the 26 December update, the modem got an indoor fix in 48.8 seconds from a cold start. Location was off in Settings. App delivery and outdoor accuracy remain open. |
 | Fast charging | ![Worked earlier] | An earlier USB PD test peaked at 15.7 W. Samsung rates the phone for up to 25 W. |
-| Suspend-to-idle | ![Working] | A timer woke the phone after 39.7 seconds, with 95% of sleep spent in deep sleep. Automatic suspend is off. |
+| Suspend-to-idle | ![Partial] | Timed wake works. On 26 December the optical stabilization driver reported power errors after wake. Automatic suspend is off. |
 | Sensor discovery | ![Partial] | After a service restart the first query found all four sensors. The accelerometer reported upright. Automatic screen rotation, boot and wake still need checks. |
 | Ambient light | ![Partial] | The sensor streams but reads zero in the dark. Not checked under light. |
 | Fingerprint reader | ![Unavailable] | The enrollment tools are ready for a test with a finger. Unlocking remains unproven. |
@@ -45,7 +45,7 @@ In QEMU, review27 verified the December signature and mounted the system read-on
 
 **Stock camera coverage is 6 of 20 points (30%).** This counts demonstrated shooting functions. It does not measure image quality.
 
-One of ten boots on 25 December lost all five cameras when the macro sensor timed out. The [driver change](https://github.com/miromraz/bengalos-device-packaging/blob/main/a52q/kernel/probe.patch) retries a timed-out identification read once. The phone booted with both updated modules and found all five cameras. Only a simulated timeout has exercised the retry.
+One of ten boots on 25 December lost all five cameras when the macro sensor timed out. The [driver change](https://github.com/miromraz/bengalos-device-packaging/blob/main/a52q/kernel/probe.patch) retries a timed-out identification read once. The phone booted with both updated modules and found all five cameras. On 26 December the old and new drivers each registered all five sensors in 20 reloads. No timeout occurred, so the retry itself remains unproven on hardware.
 
 | Sensor | Stock use | Best Linux result so far |
 | --- | --- | --- |
@@ -71,7 +71,7 @@ To save a full-size photo, tap **Frames from last clip** or **Open video** in [A
 
 With a52q13wb3 on 25 December UTC, switching from Main to each of the other three cameras produced a short 1080p clip with microphone audio. All three decoded at about 30 fps. The front preview uses a mirror effect that the saved video omits. The updated command also saved a six-second front clip.
 
-On Main, A52 Video offers Auto and five approximate white-balance presets on the tested phone. Choosing one restarts the preview. The main camera reported the selected gains in preview and during a short 1080p recording. The private sensor profile is required for these choices. On 25 December, a52q13wb3 corrected a two-frame timing error on the running system. Image color and metadata followed the requested settings across 45 frames. The first reboot with this update is pending.
+On Main, A52 Video offers Auto and five approximate white-balance presets on the tested phone. Choosing one restarts the preview. The main camera reported the selected gains in preview and during a short 1080p recording. The private sensor profile is required for these choices. On 25 December, a52q13wb3 corrected a two-frame timing error on the running system. Image color and metadata followed the requested settings across 45 frames. On 26 December all 26 installed files matched after a reboot.
 
 ### Stock camera checklist
 
@@ -88,12 +88,12 @@ Each row counts once. One point requires the full function on the default setup.
 | Front photo | 0.5 | A full-width, processed selfie without the test-pattern crop. |
 | Live preview | 0.5 | Preview switched from Main to Front, Ultra-wide and Macro. Repeated starts with the optional hardware preview can still break capture. |
 | Autofocus | 0.5 | Phase data reached 595 of 596 focus decisions in one test. Focus on a real subject needs a sharpness check. |
-| Optical stabilization | 0.5 | The controller responded. No measured reduction in blur. |
+| Optical stabilization | 0.5 | The controller responded to motion. It reported power errors after wake. Blur reduction still needs measurement. |
 | Automatic exposure and white balance | 0.5 | Exposure commands matched frame history. All five manual presets and the return to Auto appeared on the requested frames. Daylight color and repeatable convergence remain open. |
 | Portrait mode | 0 | A depth mask and a finished blurred-background photo. |
 | Flash | 0 | None of three synchronization attempts lit the frame. |
 | HDR | 0 | No demonstrated merge with retained highlight and shadow detail. |
-| Night mode | 0.5 | Optional six- and twelve-frame merges ran. The scene was too dark to judge noise or brightness. |
+| Night mode | 0.5 | A twelve-frame merge reduced noise but left much of the scene black. Night mode stays off by default. |
 | Panorama | 0 | No stitched sweep. |
 | Single Take | 0 | No multi-output capture from one recording. |
 | Rear 1080p with sound | 0.5 | Main, ultrawide and macro recorded with audio. Main also recovered a clip after a filename collision. A live trial saved all 72 frames after a conversion fix. Handheld stabilization and physical lip sync remain open. |

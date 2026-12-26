@@ -4,7 +4,7 @@
 
 [Device guide](README.md) · [Stock comparison](STOCK.md) · [Camera tests](#cameras) · [SoC tests](#processor-and-buses)
 
-On 25 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with libcamera a52q13. Both revised camera drivers loaded, all five sensors registered and no system services failed. The phone now runs libcamera a52q13wb3 through a persistent extension on BengalOS `0.26.0925.2`. Its first reboot with this update is pending.
+On 26 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with libcamera a52q13wb3 on BengalOS `0.26.0925.2`. All 26 files in the camera extension matched after reboot. Both revised sensor drivers loaded, all five cameras registered and no system services failed.
 
 **review27** is the default, with **review26** as the immediate fallback. Older review6 and n10 entries remain in the menu. [October results](BRINGUP-2026-10.md) describe an earlier system. The A52 5G and A52s use different hardware.
 
@@ -65,7 +65,7 @@ On 25 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with l
 
 ### Sensor modes
 
-One of ten a52q13 boots lost the entire camera graph after a macro sensor timeout. The 25 December drivers retry one timeout on GC5035 and S5K3L6XX. Both bound on the next boot. Recovery was exercised with simulated bus replies.
+One of ten a52q13 boots lost the entire camera graph after a macro sensor timeout. The 25 December drivers retry one timeout on GC5035 and S5K3L6XX. On 26 December both the original and updated pairs registered all five sensors in 20 of 20 paired reloads each. All five cameras also appeared on five consecutive boots with the updated drivers. Only simulated bus replies exercised the retry.
 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
@@ -86,7 +86,7 @@ One of ten a52q13 boots lost the entire camera graph after a macro sensor timeou
 | --- | --- | --- | --- |
 | Lens drive · AK7374 | ![Partial] | 4 Dec / review8 | The lens moved one coarse step every 33.3–33.4 ms in the December trial. review8 accepted focus positions through the AK7375 driver and read them back. Movement was not observed on review8. |
 | Autofocus accuracy | ![Blocked] | Flat scene | The scene had insufficient contrast to verify repeatable focus at 10 cm and 2 m. Lens movement alone cannot confirm sharpness. |
-| Optical stabilization | ![Partial] | Earlier / review8 | An earlier trial observed controller modes and a response to motion. review8 binds the OIS controller. No controlled blur comparison. |
+| Optical stabilization | ![Partial] | review27 · 26 Dec | Earlier trials showed a response to motion. After a 15-second sleep the servo stop failed and the driver tried to disable two supplies that were already off. Blur reduction is unmeasured. |
 | Torch control | ![Partial] | 4 Dec / review8 | The torch control accepted a setting on review8. Light was not observed. Optical output did not pass the brightness check in three December runs. |
 | Synchronized flash | ![Fault] | 4 Dec | None of three synchronization runs produced a lit frame. The timing and illumination still need separate checks. |
 
@@ -107,7 +107,8 @@ One of ten a52q13 boots lost the entire camera graph after a macro sensor timeou
 | Consecutive single-frame changes | ![Trial only] | review27 / a52q13wb3 · 25 Dec | A previous trial merged adjacent requests. In an isolated session the revised pipeline delivered all ten alternating single-frame settings within a 45-frame stream. |
 | Automatic image controls | ![Partial] | review27 / a52q13 | Focus used phase data in 595 of 596 decisions. Real-scene sharpness, color and exposure need a lit subject. |
 | Hardware ISP on default | ![Partial] | review27 / a52q13 | Hardware still processing works. Optional IPE preview loses statistics after several starts and can block capture until reboot. It stays off. |
-| Night and noise reduction | ![Partial] | review27 / a52q13 | Optional multi-frame merges and single-frame fallback returned pictures. Dark frames failed brightness checks. Both modes stay off. |
+| Night and noise reduction | ![Partial] | review27 / a52q13wb3 · 26 Dec | Optional five- and twelve-frame merges finished without service failures after a helper fix. The darker parts of the scene lost detail. Both modes remain off by default. |
+| Low-light exposure | ![Trial only] | review27 / a52q13wb3night1 · 26 Dec | The trial switched from 100 ms preview to 250 ms exposures for three bursts of five, twelve and five frames. The twelve-frame result was still very dark. |
 | Front 1080p60 | ![Trial only] | review28 · 25 Dec | The 3264 × 1836 sensor mode produced 240 frames at 1920 × 1080 and 60.06 fps. All 240 statistics buffers arrived. |
 | Main high-speed raw | ![Trial only] | review28 · 25 Dec | 1,920 frames at 2000 × 1128 and 240.59 fps. No missing or flagged frames. Single-interface processing was correctly refused at this rate. |
 | Main 1080p60 | ![Fault] | review28 · 25 Dec | The 3328 × 1872 sensor mode hit a VFE0 fault during processing. After queue cleanup the 4624 × 3468 mode delivered 120 frames at 29.99 fps. |
@@ -143,7 +144,7 @@ One of ten a52q13 boots lost the entire camera graph after a macro sensor timeou
 | Voice calls | ![Blocked] | review27 | No SIM. Call setup and two-way audio remain unverified. Do not rely on emergency calls. |
 | Voice audio endpoint | ![Working] | review27 · 25 Dec | The installed helper opened one voice session for call mode and closed it on return to HiFi. PipeWire startup opened none. A separate silent test switched all three output routes. |
 | GNSS data access | ![Working] | review27 · 25 Dec | The raw GPS socket now permits root and GeoClue. Permission checks allowed GeoClue and denied an unrelated local account. |
-| GNSS position fix | ![Partial] | 1 Dec / review6 | GeoClue obtained an indoor fix in 6.2 seconds on 1 December. The review6 test saw satellites without a confirmed position fix. |
+| GNSS position fix | ![Partial] | review27 · 26 Dec | In alternating indoor cold starts the old helper timed out three times. The candidate got fixes in 69, 108 and 22 seconds with better reception. After installation and reboot the revised helper got a fix in 48.8 seconds. Location was disabled, so app delivery remains open. Outdoor accuracy is unmeasured. |
 | Satellite reception | ![Worked earlier] | review6 | The receiver delivered 280 checksum-valid sentences and saw up to 16 satellites. |
 
 ## Wireless and USB
@@ -176,7 +177,7 @@ One of ten a52q13 boots lost the entire camera graph after a macro sensor timeou
 | USB charging | ![Worked earlier] | Earlier | The SM5714 buck path and battery temperature input worked. The 7.4 check found a full battery. |
 | USB PD and PPS | ![Worked earlier] | November | 9 V negotiation and PCA9468 direct charging reached a measured peak of 15.7 W. Sustained power on review6 remains open. |
 | Battery level | ![Partial] | review27 | Gauge reads 100% on the charger. Discharge and standby endurance remain unmeasured. |
-| Suspend-to-idle | ![Working] | review27 | Timer wake after 39.689 seconds of a 40-second test. Automatic idle suspend remains off. |
+| Suspend-to-idle | ![Partial] | review27 · 26 Dec | The phone woke after 15 seconds. The optical stabilization driver then raised two regulator warnings. Automatic suspend remains off. |
 | Timed wake | ![Worked earlier] | review6 | The RTC woke the phone after 14.79 seconds. The sensor services were paused for this test. |
 | Sensor streaming across sleep | ![Worked earlier] | n10 | Streaming survived three suspend cycles on n10. The review6 test paused the services instead. |
 | Deep sleep | ![Working] | review27 | 95% deep sleep during one timed suspend with the charger connected. This does not predict overnight drain. |
