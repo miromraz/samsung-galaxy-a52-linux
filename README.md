@@ -24,7 +24,7 @@ In QEMU, review27 verified the December signature and mounted the system read-on
 | Adreno 618 | ![Worked earlier] | Rendered pixels matched before and after one wake on review6. |
 | Repeated GPU wakes | ![Worked earlier] | review6 had no faults after three wakes. The old fault was caused by the test harness. |
 | A52 Video | ![Partial] | The app recorded 1080p with sound on the main, front, ultrawide and macro cameras. Main also recorded 4K. The controls ran in a headless session. |
-| Video stabilization | ![Trial only] | The Adreno 618 passed two offscreen tests. A52 Video still records without stabilization. |
+| Video stabilization | ![Trial only] | The phone stabilized synthetic video offscreen. A52 Video still records without stabilization. |
 | Interrupted recording | ![Partial] | After a filename collision the app recovered a 1080p clip on restart. A damaged or incomplete file may fail recovery. |
 | Photo from 4K video | ![Working] | The app saved the selected frame as a full-size portrait JPEG. The phone test used temporary storage. |
 | H.264 and HEVC | ![Partial] | On review27 both encoded 1080p30. H.264 missed the 2 Mbit/s target. Hardware decoding matched software on review6. |
@@ -63,7 +63,7 @@ The separate [A52 Video app](https://github.com/miromraz/bengalos-device-packagi
 
 If an MP4 fails to save, reopen A52 Video, select the unfinished recording by time and lens, then tap [**Recover clip**](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#recover-an-interrupted-recording). The hidden source can include microphone audio from before the first frame. Successful recovery removes it. **Discard…** asks before deleting it.
 
-On 26 December the GPU on review27 applied the same geometric correction as the reference to six synthetic 1080p frames. Every output byte matched. Four references came from Samsung’s CPU fallback. That test supplied the motion maps. In a separate test, the GPU and CPU agreed on the brightness measurements used to estimate motion across 17 frames. Handheld recording still needs camera and gyroscope timing tests.
+On 26 December the stabilizer on review27 processed a synthetic sequence with simulated gyroscope readings. It returned 20 center crops and 33 motion-corrected frames. All 53 matched the reference checksums. Three corrected frames missed the 30 fps deadline when the test included copying input images. Live camera timing and handheld video quality remain open.
 
 To save a full-size photo, tap **Frames from last clip** or **Open video** in [A52 Video](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#save-a-photo-from-a-video). Drag the slider, use the arrows for single frames and tap **Save photo**. The normal destination is **Pictures → A52 Video**. On 25 December UTC the phone saved frame 66 of a 98-frame 4K recording. The 2160 × 3840 JPEG matched a second decode of that frame.
 
@@ -94,7 +94,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Night mode | 0.5 | Optional six- and twelve-frame merges ran. The scene was too dark to judge noise or brightness. |
 | Panorama | 0 | No stitched sweep. |
 | Single Take | 0 | No multi-output capture from one recording. |
-| Rear 1080p with sound | 0.5 | Main, ultrawide and macro recorded with audio. Main also recovered a clip after a filename collision. Stabilization has only run on synthetic frames. Physical lip sync remains unverified. |
+| Rear 1080p with sound | 0.5 | Main, ultrawide and macro recorded with audio. Main also recovered a clip after a filename collision. Stabilization passed a synthetic replay on the phone. Live stabilization and physical lip sync remain open. |
 | 4K30 video | 0.5 | Recording with audio and full-size frame extraction passed. Longer clips and image quality remain unverified. |
 | Super Steady | 0 | Ultrawide recording works without stabilization. Super Steady remains open. |
 | Slow motion | 0.5 | review28 captured 1,920 raw frames at 240.59 fps. A processed recording and slow playback remain open. |
