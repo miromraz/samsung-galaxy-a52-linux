@@ -54,7 +54,7 @@ On 25 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with l
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
 | Adreno 618 rendering | ![Worked earlier] | review6 | OpenGL ES 3.2 rendered exact flat colors and gradients offscreen before and after one wake. The pixel check was not repeated on review8. |
-| Turnip Vulkan | ![Detected] | review6 | Vulkan 1.3 enumerated. The pixel comparison used OpenGL ES. |
+| Turnip Vulkan | ![Worked earlier] | 7.3.0-rc5-sm7125 #7 · 4 Dec | Two frames each passed comparison with software rendering under Phosh and directly on the 1080 × 2400 panel at 90 Hz. The later review6 check only enumerated Vulkan 1.3. |
 | GPU after wake | ![Worked earlier] | review6 | No faults in 24 load slots after three suspend-to-idle cycles. The earlier post-wake fault was a test-harness artifact: it followed a debugfs GPU state read during load, with or without sleep. Suspends were 18–20 s. Not rerun on review8. |
 | Venus encoding | ![Working] | review27 · 25 Dec | GStreamer encoded all 600 frames in each of eight synthetic 1080p30 clips using H.264 or HEVC. |
 | Encoder rate control | ![Partial] | review27 · 25 Dec | Seven of eight clips settled within 15% of target after five seconds. H.264 at a constant 2 Mbit/s delivered 1.55 Mbit/s. A client limit of 49 on the quantizer raised that clip to 1.83 Mbit/s. The default still falls short. |
@@ -120,6 +120,7 @@ One of ten a52q13 boots lost the entire camera graph after a macro sensor timeou
 | Ultrawide 1080p with audio | ![Partial] | review27 / a52q13wb3 · 25 Dec UTC | 96 frames at 30.24 fps and 148 AAC packets decoded. The tracks ended 10 ms apart. Distortion correction and stabilization remain open. |
 | Macro 1080p with audio | ![Partial] | review27 / a52q13wb3 · 25 Dec UTC | 97 frames at 30.24 fps and 150 AAC packets decoded. The tracks ended 4 ms apart. Close focus and color need a lit target. |
 | Rear 1080p with audio | ![Partial] | review27 / a52q13 · 25 Dec | The installed command-line recorder saved 151 H.264 frames at 30.13 fps and 235 AAC packets. The five-second MP4 decoded. The tracks ended 1 ms apart. Physical lip sync and Snapshot recording remain open. |
+| Video stabilization on Adreno 618 | ![Trial only] | review27 · 26 Dec UTC | The OpenGL ES warp matched Samsung’s CPU output for four synthetic 1080p frames and a C reference for two more. All 12 timed draws finished within 33.33 ms (mean 10.31 ms, longest 23.30 ms). These timings exclude motion estimation, capture and encoding. Live stabilization remains open. |
 | Rear 4K with audio | ![Partial] | review27 / a52q13 · 25 Dec | The same recorder saved 150 frames at 3840 × 2160 and 29.99 fps with 234 AAC packets. Both tracks decoded and ended 3 ms apart. Longer recordings, stabilization and picture quality need testing. |
 
 ## Sound and cellular
@@ -242,7 +243,7 @@ One of ten a52q13 boots lost the entire camera graph after a macro sensor timeou
 - **Offline only** — Only a build, simulation or off-device check is available.
 - **Unverified** — The records do not establish whether the feature works. A dash means no relevant build was identified.
 
-Results from one device through 25 December 2026. Compiled with AI assistance from test records. [Source and recovery notes](README.md#installation-and-recovery)
+Results from one device through 26 December 2026. Compiled with AI assistance from test records. [Source and recovery notes](README.md#installation-and-recovery)
 
 [Working]: assets/status/working.svg
 [Partial]: assets/status/partial.svg
