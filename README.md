@@ -36,7 +36,7 @@ In QEMU, review27 verified the December signature and mounted the system read-on
 | GPS | ![Partial] | After the 26 December update, the modem got an indoor fix in 48.8 seconds from a cold start. Location was off in Settings. App delivery and outdoor accuracy remain open. |
 | Fast charging | ![Worked earlier] | An earlier USB PD test peaked at 15.7 W. Samsung rates the phone for up to 25 W. |
 | Suspend-to-idle | ![Partial] | On 26 December the camera restarted after timed wake without the previous power warnings. Automatic suspend is off. |
-| Sensor discovery | ![Partial] | After a service restart the first query found all four sensors. The accelerometer reported upright. Automatic screen rotation, boot and wake still need checks. |
+| Sensor discovery | ![Partial] | The first query at boot found acceleration, ambient light, proximity and compass. All four were available after the wake test restarted the service. Automatic screen rotation remains unverified. |
 | Ambient light | ![Partial] | The sensor streams but reads zero in the dark. Not checked under light. |
 | Fingerprint reader | ![Unavailable] | The enrollment tools are ready for a test with a finger. Unlocking remains unproven. |
 | System integrity | ![Fault] | The kernel verified the spare image through a temporary dm-verity mapping. The running system still boots without that protection. |

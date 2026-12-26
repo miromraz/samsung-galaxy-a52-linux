@@ -29,7 +29,7 @@ On 26 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with l
 | UFS read and write | ![Worked earlier] | review6 | After an 8 MiB write and sync, a direct read returned the same digest. |
 | microSD | ![Blocked] | No card | Card insertion, mounting, reads, writes and removal need a physical card. |
 | Inline encryption | ![Worked earlier] | n10 | The UFS inline crypto engine was exercised separately from the general crypto engine. |
-| System integrity | ![Fault] | review27 · 25 Dec | The running system uses a plain read-only system partition. The boot options still permit an unprotected `/usr`. Mutable extensions sit outside the system image. |
+| System integrity | ![Fault] | review27 · 26 Dec | The running system uses a plain read-only system partition. The boot options still permit an unprotected `/usr`. The phone now uses root ownership on two corrected extensions. Mutable extensions remain outside image verification. |
 | December image verification | ![Trial only] | review27 · 25 Dec | A temporary dm-verity mapping on the A52 verified all 611,298 data blocks. The digest matched the build, the system mounted read-only and the mapping closed. The phone has yet to boot with verification enabled. |
 | Release signature check | ![Offline only] | 0.26.1225.2 · 25 Dec | The original offline checker accepted a missing root signature. The corrected checker verified the release and rejected missing or malformed signatures, a different root and the wrong signer. |
 | December startup verification | ![Offline only] | review27 · 25 Dec | In QEMU the kernel reached the handoff to 0.26.1225.2 with a verified, read-only system and a synthetic Btrfs root. With the wrong certificate the VM refused the mount and rebooted. The menu returned to the default on the second start in all four simulated cases. |
@@ -65,7 +65,7 @@ On 26 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with l
 
 ### Sensor modes
 
-One of ten a52q13 boots lost the entire camera graph after a macro sensor timeout. The 25 December drivers retry one timeout on GC5035 and S5K3L6XX. On 26 December both the original and updated pairs registered all five sensors in 20 of 20 paired reloads each. All five cameras also appeared on five consecutive boots with the updated drivers. Only simulated bus replies exercised the retry. On another boot a separate bus timeout preceded successful front camera detection.
+One of ten a52q13 boots lost the entire camera graph after a macro sensor timeout. The 25 December drivers retry one timeout on GC5035 and S5K3L6XX. On 26 December both the original and updated pairs registered all five sensors in 20 of 20 paired reloads each. All five cameras also appeared on five consecutive boots with the updated drivers. Only simulated bus replies exercised the retry. On another boot a shared camera bus timed out. The front camera appeared 1.24 ms later. The client that timed out is unknown.
 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
@@ -168,7 +168,7 @@ One of ten a52q13 boots lost the entire camera graph after a macro sensor timeou
 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
-| Sensor discovery | ![Partial] | review27 / [56cf3cc](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#sensor-discovery) · 25 Dec UTC | The original service exposed only proximity at first and sent no update. After a restart the patched service reported all four capabilities immediately and announced availability without readings. Both system slots selected their own files in isolated mounts. Boot and wake remain unverified. |
+| Sensor discovery | ![Partial] | review27 / [56cf3cc](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#sensor-discovery) · 26 Dec UTC | The original service initially exposed only proximity. At boot the updated service reported all four capabilities on the first query without a restart. All four returned after the wake test restarted the proxy. Physical response and uninterrupted resume need separate checks. |
 | Accelerometer | ![Partial] | review27 · 25 Dec UTC | After requesting readings, the client received normal orientation and vertical tilt. The firmware still reports a zero matrix. The A52 keeps a separate board correction. Physical turns and automatic rotation in Phosh remain unverified. |
 | Gyroscope | ![Partial] | n9 / review6 | The gyro appeared on review6. Earlier patched sensor software sampled around 100 Hz. A known-angle rotation remains open. |
 | Compass | ![Partial] | review6 | Field readings were available. Heading accuracy remains unverified. |
