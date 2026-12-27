@@ -24,8 +24,8 @@ The default uses dm-verity to check the read-only `/usr` base. The boot loader i
 | Adreno 618 | ![Worked earlier] | Rendered pixels matched before and after one wake on review6. |
 | Repeated GPU wakes | ![Worked earlier] | review6 had no faults after three wakes. The old fault was caused by the test harness. |
 | A52 Photo | ![Partial] | On December the app combined six frames into a 16 MP HDR JPEG. The test simulated window focus. Earlier Night photos still had dark shadows. |
-| A52 Video | ![Partial] | On September the app recorded 1080p with sound on the main, front, ultrawide and macro cameras. Main also recorded 4K. The controls ran in a headless session. |
-| Video stabilization | ![Trial only] | A separate trial saved a live clip with gyro data. The stationary phone used a center crop throughout. A52 Video still records without stabilization. |
+| A52 Video | ![Partial] | December saved 1080p video with sound from Main. On September, Front, Ultra-wide and Macro also recorded 1080p and Main recorded 4K. The app ran in headless sessions. |
+| Video stabilization | ![Partial] | The optional Gyro mode recorded real camera and gyro input. The phone stayed still and every frame used a center crop. Handheld correction is unverified. |
 | Interrupted recording | ![Partial] | On September, after a filename collision, the app recovered a 1080p clip on restart. A damaged or incomplete file may fail recovery. |
 | Photo from 4K video | ![Worked earlier] | On September the app saved a full-size portrait JPEG from a selected frame in temporary storage. |
 | H.264 and HEVC | ![Partial] | On review27 both encoded 1080p30. H.264 missed the 2 Mbit/s target. Hardware decoding matched software on review6. |
@@ -74,9 +74,9 @@ The separate [A52 Video app](https://github.com/miromraz/bengalos-device-packagi
 
 If an MP4 fails to save, reopen A52 Video, select the unfinished recording by time and lens, then tap [**Recover clip**](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#recover-an-interrupted-recording). The hidden source can include microphone audio from before the first frame. Successful recovery removes it. **Discard…** asks before deleting it.
 
-On 26 December a separate camera build on review27 fed real rear-camera frames and gyro readings to the stabilizer. The phone stayed still, so the trial exercised only the center crop. A synthetic replay had already matched 33 motion-corrected frames. Handheld correction and physical lip sync still need testing.
+On 27 December, **Main → Gyro** recorded 1080p with sound on the December default. Choose it in the resolution menu before recording. This experimental mode uses automatic white balance. The app saved a clip after **Stop and save**. The stabilizer produced 103 center crops and no motion corrections. A separate replay matched 33 corrected frames using synthetic motion. Handheld correction and physical lip sync still need testing.
 
-The trial also exposed a save error. Conversion skipped the first 30 of 72 frames when the microphone started late. With the [recorder fix](https://github.com/miromraz/bengalos-device-packaging/commit/c9d56ecfc96db82af77ae4d66a5c59172926ce0c) installed, the resulting 1080p MP4 decoded with all 72 video frames and 113 audio packets.
+An earlier trial on 26 December exposed a save error. Conversion skipped the first 30 of 72 frames when the microphone started late. With the [recorder fix](https://github.com/miromraz/bengalos-device-packaging/commit/c9d56ecfc96db82af77ae4d66a5c59172926ce0c) installed, the resulting 1080p MP4 decoded with all 72 video frames and 113 audio packets.
 
 To save a full-size photo, tap **Frames from last clip** or **Open video** in [A52 Video](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#save-a-photo-from-a-video). Drag the slider, use the arrows for single frames and tap **Save photo**. The normal destination is **Pictures → A52 Video**. On 25 December UTC the phone saved frame 66 of a 98-frame 4K recording. The 2160 × 3840 JPEG matched a second decode of that frame.
 
@@ -107,7 +107,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Night mode | 0.5 | A52 Photo combined twelve frames after reboot. Shadows remained black. A matched Android Night photo is still missing. |
 | Panorama | 0 | No stitched sweep. |
 | Single Take | 0 | No automatic selection of photos and clips from one take. |
-| Rear 1080p with sound | 0.5 | Main, ultrawide and macro recorded with audio. Main also recovered a clip after a filename collision. A live trial saved all 72 frames after a conversion fix. Handheld stabilization and physical lip sync remain open. |
+| Rear 1080p with sound | 0.5 | Main recorded with audio in Gyro mode on December. Ultrawide, macro and recovery passed on September. Handheld stabilization and physical lip sync remain open. |
 | 4K30 video | 0.5 | Recording with audio and full-size frame extraction passed. Longer clips and image quality remain unverified. |
 | Super Steady | 0 | Ultrawide recording works without stabilization. Super Steady remains open. |
 | Slow motion | 0.5 | review28 captured 1,920 raw frames at 240.59 fps. A processed recording and slow playback remain open. |
