@@ -73,10 +73,11 @@ September (`0.26.0925.2` on review27) is the automatic fallback. The menu also r
 
 One of ten a52q13 boots lost the entire camera graph after a macro sensor timeout. The 25 December drivers retry one timeout on GC5035 and S5K3L6XX. On 26 December both the original and updated pairs registered all five sensors in 20 of 20 paired reloads each. All five cameras also appeared on five consecutive boots with the updated drivers. Only simulated bus replies exercised the new retries.
 
-Two other starts on review27 on 26 December had different outcomes on the camera buses. On the shared bus the front camera appeared 1.24 ms after a timeout, too soon to identify which sensor timed out. On a separate bus the main camera (S5KGW1P) logged a timeout reading its chip ID. Its existing retry succeeded 39 ms later. All five cameras appeared on both starts.
+Two other starts on review27 on 26 December had different outcomes on the camera buses. On the shared bus a timeout preceded front camera detection. The two log entries alone cannot identify the affected sensor. On a separate bus the main camera (S5KGW1P) logged a timeout reading its chip ID. Its existing retry succeeded 39 ms later. All five cameras appeared on both starts.
 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
+| Camera bus startup | ![Partial] | December · review27 · CCI 86177146 · 27 Dec | A diagnostic driver caught the main camera’s first ID read timing out with the controller awake. The sensor recovered after 40 ms. The [updated driver](https://github.com/miromraz/bengalos-device-packaging/blob/main/a52q/kernel/cci-start.patch) reset the controller before each sensor’s first read on the next boot. All five registered with no timeout. The earlier shared-bus failure remains unexplained. |
 | Rear main · S5KGW1P | ![Partial] | review27 · 26 Dec | Processed stills and 1080p video work. On review8 only 10 of 32 starts with 4624 × 3468 color bars succeeded before the cameras stopped responding. No equivalent startup test on review27. |
 | Low-light enlargement · main and front | ![Offline only] | 26 Dec · libcamera 97f1d55 | ARM64 simulation exercised three- and five-frame merges, single-frame fallback, front size changes and rejection of short frames. On the phone, review27 offered only 4624 × 3468 and 3264 × 2448 for these inputs. The trial correctly hid both larger sizes. |
 | Main wide crop | ![Trial only] | 7 Nov | Eight raw 4624 × 2604 frames ran at about 30 fps. This checked transport at 16:9. |

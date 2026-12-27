@@ -17,6 +17,7 @@ The default uses dm-verity to check the read-only `/usr` base. The boot loader i
 | Feature | Support&nbsp;on&nbsp;Linux | What happened on the phone |
 | --- | --- | --- |
 | Short frame capture | ![Working] | Each camera delivered two nonempty viewfinder frames on the December default. |
+| Camera detection at boot | ![Partial] | A macro sensor timeout once left all five cameras unavailable. On 27 December all five registered on the first boot with an updated bus driver. The intermittent fault remains open. |
 | Front camera restart | ![Fault] | Direct raw capture after libcamera failed in three of six trials on 12 December. The newer switching tests used libcamera throughout. |
 | Display and touch | ![Partial] | The display ran at 90 Hz. Touch and brightness passed on earlier builds. |
 | Main camera 4624 × 3468 | ![Partial] | Hardware processing produced a still. The earlier raw startup test passed only 10 of 32 times on review8. |
