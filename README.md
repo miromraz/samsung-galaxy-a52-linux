@@ -25,7 +25,7 @@ The default uses dm-verity to check the read-only `/usr` base. The boot loader i
 | Repeated GPU wakes | ![Worked earlier] | review6 had no faults after three wakes. The old fault was caused by the test harness. |
 | A52 Photo | ![Partial] | On December the app combined six frames into a 16 MP HDR JPEG. The test simulated window focus. Earlier Night photos still had dark shadows. Panorama is experimental. |
 | Snapshot photos and video | ![Partial] | Main saved a 4624 × 3468 JPEG in Photo mode and a 1920 × 1080 JPEG while recording 1080p video with sound at 29.99 fps. Touch and physical lip sync remain untested. |
-| A52 Video | ![Partial] | On December, Main saved 1080p video with sound, Single Take photos and silent 4× Hyperlapse. On September, Front, Ultra-wide and Macro also recorded 1080p and Main recorded 4K. The app ran in headless sessions. |
+| A52 Video | ![Partial] | On December, Main saved 1080p video with sound, Single Take photos and a replay, and silent 4× Hyperlapse. On September, Front, Ultra-wide and Macro also recorded 1080p and Main recorded 4K. The app ran in headless sessions. |
 | Video stabilization | ![Partial] | The optional Gyro mode recorded real camera and gyro input. The phone stayed still and every frame used a center crop. Handheld correction is unverified. |
 | Interrupted recording | ![Partial] | On September, after a filename collision, the app recovered a 1080p clip on restart. A damaged or incomplete file may fail recovery. |
 | Photo from 4K video | ![Worked earlier] | On September the app saved a full-size portrait JPEG from a selected frame in temporary storage. |
@@ -81,7 +81,7 @@ Tap **Play last clip** to open the saved MP4 in Livi. These shortcuts remember t
 
 If an MP4 fails to save, reopen A52 Video, select the unfinished recording by time and lens, then tap [**Recover clip**](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#recover-an-interrupted-recording). The hidden source can include microphone audio from before the first frame. Successful recovery removes it. **Discard…** asks before deleting it.
 
-For a video and photos together, turn on **Single Take** before recording. The app records for about ten seconds with sound, then picks photos from the video. Tap **View best shot** to open its first choice. The photos are in **Pictures → A52 Video**.
+For a video and photos together, turn on **Single Take** before recording. The app records for about ten seconds with sound, then picks photos from the video. Tap **View best shot** to open its first choice. The photos are in **Pictures → A52 Video**. Tap **Play silent replay** for a separate 4.5-second edit that repeats one section three times. **Play last clip** keeps the original with sound.
 
 For a silent time-lapse, choose **Main → 4×** in A52 Video. Eight seconds of recording produced a two-second 1080p clip. The phone stayed still, so handheld stabilization remains untested.
 
@@ -117,7 +117,7 @@ Each row counts once. One point requires the full function on the default setup.
 | HDR | 0.5 | A52 Photo saved a six-frame HDR JPEG. Low-light HDR failed in the dark room. Check motion, shadows and highlights against Android. |
 | Night mode | 0.5 | A52 Photo combined twelve frames after reboot. Shadows remained black. A matched Android Night photo is still missing. |
 | Panorama | 0 | The first build (`8338a7a4`) stitched five simulated views. No real handheld sweep yet. |
-| Single Take | 0.5 | A52 Video saved a clip and selected a frame in color and monochrome. Selection during motion and automatic video edits remain open. |
+| Single Take | 0.5 | A52 Video saved a clip, color and monochrome photos and an automatic replay. Selection during real motion and comparison with Samsung’s results remain open. |
 | Rear 1080p with sound | 0.5 | On December, Snapshot recorded Main at 29.99 fps with sound and saved a still. A52 Video saved a clip when Photo took focus. Livi honored rotation on a silent test clip. Gyro mode also recorded with sound. Ultrawide, macro and recovery passed on September. Handheld stabilization and physical lip sync remain open. |
 | 4K30 video | 0.5 | Recording with audio and full-size frame extraction passed. Longer clips and image quality remain unverified. |
 | Super Steady | 0 | Ultrawide recording works without stabilization. Super Steady remains open. |
