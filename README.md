@@ -25,7 +25,7 @@ The default uses dm-verity to check the read-only `/usr` base. The boot loader i
 | Repeated GPU wakes | ![Worked earlier] | review6 had no faults after three wakes. The old fault was caused by the test harness. |
 | A52 Photo | ![Partial] | On December the app saved 12 MP ultrawide and 5 MP macro photos. Main saved a six-frame HDR JPEG. Photo and Pro adjusted brightness. Pro also applied tone settings to live previews and 16 MP JPEGs. The app tests used a private display. Earlier Night photos still had dark shadows. Panorama is experimental. |
 | Snapshot photos and video | ![Partial] | Main zoom, rear lens changes and both selfie angles worked with keyboard shortcuts. Main, Front, Ultra-wide and Macro each saved a 1080p still while recording at about 30 fps with sound. Touch and physical lip sync remain untested. |
-| A52 Video | ![Partial] | Main saved a 4K photo during 4K video. Front, Ultra-wide and Macro saved 1080p photos during 1080p video. All four clips had stereo sound. The tests used a private display. |
+| A52 Video | ![Partial] | Main saved a 4K photo during 4K video. Front, Ultra-wide and Macro saved 1080p photos during 1080p video. All four clips had stereo sound. Auto Hyperlapse saved a silent 1080p clip. The tests used a private display. |
 | Video stabilization | ![Partial] | The optional Gyro mode recorded real camera and gyro input. The phone stayed still and every frame used a center crop. Handheld correction is unverified. |
 | Interrupted recording | ![Partial] | On September, after a filename collision, the app recovered a 1080p clip on restart. A damaged or incomplete file may fail recovery. |
 | Photo from 4K video | ![Worked earlier] | On September the app saved a full-size portrait JPEG from a selected frame in temporary storage. |
@@ -99,7 +99,7 @@ If an MP4 fails to save, reopen A52 Video, select the unfinished recording by ti
 
 For a video and photos together, turn on **Single Take** before recording. The app records for about ten seconds with sound, then picks photos from the video. Tap **View best shot** to open its first choice. The photos are in **Pictures → A52 Video**. Tap **Play silent replay** for a separate 4.5-second edit that repeats one section three times. **Play last clip** keeps the original with sound.
 
-For a silent time-lapse, choose **Main → 4×** in A52 Video. Eight seconds of recording produced a two-second 1080p clip. The phone stayed still, so handheld stabilization remains untested.
+For a silent 1080p time-lapse, choose **Main → 4×** for a fixed speed or **Main → Auto TL** for automatic speed. Auto starts at 4× and can speed up to 8× and 16× when the image changes little. A stationary recording used all three speeds. Only generated scenes have tested the response to a moving subject.
 
 On 27 December, **Main → Gyro** recorded 1080p with sound on the December default. Choose it in the resolution menu before recording. This experimental mode uses automatic white balance. The app saved a clip after **Stop and save**. The stabilizer produced 103 center crops and no motion corrections. A separate replay matched 33 corrected frames using synthetic motion. Handheld correction and physical lip sync still need testing.
 
@@ -138,7 +138,7 @@ Each row counts once. One point requires the full function on the default setup.
 | 4K30 video | 0.5 | Main saved a 2160 × 3840 JPEG during 4K video with stereo audio. All 116 video frames decoded. Longer clips and image quality remain unverified. |
 | Super Steady | 0 | Ultrawide recording works without stabilization. Super Steady remains open. |
 | Slow motion | 0.5 | review28 captured 1,920 raw frames at 240.59 fps. A processed recording and slow playback remain open. |
-| Hyperlapse | 0.5 | The installed app saved a silent 4× clip. Handheld stabilization, automatic speed and night mode remain open. |
+| Hyperlapse | 0.5 | The installed app saved fixed and automatic Hyperlapse clips. Handheld correction, moving subjects and night mode remain open. |
 
 ### Image processing
 
