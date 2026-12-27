@@ -23,7 +23,7 @@ The default uses dm-verity to check the read-only `/usr` base. The boot loader i
 | 90 Hz display | ![Working] | The December desktop used 1080 × 2400 at 90 Hz. Switching modes remains untested. |
 | Adreno 618 | ![Worked earlier] | Rendered pixels matched before and after one wake on review6. |
 | Repeated GPU wakes | ![Worked earlier] | review6 had no faults after three wakes. The old fault was caused by the test harness. |
-| A52 Photo | ![Partial] | On September the app saved a 32 MP front JPEG and a 16 MP rear Night JPEG. The tests simulated window focus. Shadows remained dark. |
+| A52 Photo | ![Partial] | On December the app combined six frames into a 16 MP HDR JPEG. The test simulated window focus. Earlier Night photos still had dark shadows. |
 | A52 Video | ![Partial] | On September the app recorded 1080p with sound on the main, front, ultrawide and macro cameras. Main also recorded 4K. The controls ran in a headless session. |
 | Video stabilization | ![Trial only] | A separate trial saved a live clip with gyro data. The stationary phone used a center crop throughout. A52 Video still records without stabilization. |
 | Interrupted recording | ![Partial] | On September, after a filename collision, the app recovered a 1080p clip on restart. A damaged or incomplete file may fail recovery. |
@@ -44,7 +44,7 @@ The default uses dm-verity to check the read-only `/usr` base. The boot loader i
 
 ## Cameras
 
-**Stock camera coverage is 6.5 of 20 points (32.5%).** This counts demonstrated shooting functions. It does not measure image quality.
+**Stock camera coverage is 7 of 20 points (35%).** This counts demonstrated shooting functions. It does not measure image quality.
 
 One of ten boots on 25 December lost all five cameras when the macro sensor timed out. The [driver change](https://github.com/miromraz/bengalos-device-packaging/blob/main/a52q/kernel/probe.patch) retries a timed-out identification read once. The phone booted with both updated modules and found all five cameras. On 26 December the old and new drivers each registered all five sensors in 20 reloads. No timeout occurred, so the retry itself remains unproven on hardware.
 
@@ -59,6 +59,8 @@ One of ten boots on 25 December lost all five cameras when the macro sensor time
 On 27 December, the test phone saved [full-resolution JPEGs](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#jpeg-photos) from both sensors after a normal reboot. Both files decoded. Each shot used a single full-size sensor frame. The updated image processor driver and separate camera library are installed on the test phone. Snapshot still lacks this mode. For editing, [a52-dng](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#full-resolution-raw-photos) saves metered raw files.
 
 For a JPEG, open **A52 Photo**, choose a mode and tap **Open camera**. Hold the phone upright, tap **Take photo** and keep still until the file is saved. The destination is **Pictures → A52 Photo**. The [phone tests](FEATURES.md#cameras) used temporary storage and automated button presses.
+
+For a still subject in good light, choose **Main HDR · 16 MP**. The December build saved a 4624 × 3468 JPEG from six frames. Keep the phone steady for several seconds. If the merge fails, the app leaves no file. Try **Main Photo** instead.
 
 For a dim scene, try **Main Photo · 16 MP** or **Main Night · 16 MP**. On the test phone Photo combined five frames and Night combined twelve. Both used 250.33 ms per frame without flash. Both images were very dark. Main at 64 MP remains the default.
 
@@ -84,7 +86,7 @@ On Main, A52 Video offers Auto and five approximate white-balance presets on the
 
 ### Stock camera checklist
 
-Each row counts once. One point requires the full function on the default setup. A partial phone result or an earlier success earns half. Failed, untested and offline-only functions score zero. **Thirteen half points, no full points.**
+Each row counts once. One point requires the full function on the default setup. A partial phone result or an earlier success earns half. Failed, untested and offline-only functions score zero. **Fourteen half points, no full points.**
 
 [Samsung’s SM-A525F specifications](https://www.samsung.com/sa_en/business/smartphones/galaxy-a/galaxy-a52-sm-a525fzkhmea/) and [FoneArena’s camera tests](https://www.fonearena.com/blog/337315/samsung-galaxy-a52-review-good-mid-range-samsung-phone.html) describe the stock modes.
 
@@ -101,7 +103,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Automatic exposure and white balance | 0.5 | Exposure commands matched frame history. All five manual presets and the return to Auto appeared on the requested frames. Daylight color and repeatable convergence remain open. |
 | Portrait mode | 0 | The preview pair still needs a depth mask and a finished photo with background blur. |
 | Flash | 0 | None of three synchronization attempts lit the frame. |
-| HDR | 0 | Both HDR trials in a dark room returned ordinary photos. A real scene with bright and dark areas still needs a successful merge. |
+| HDR | 0.5 | A52 Photo saved a six-frame HDR JPEG. Low-light HDR failed in the dark room. Check motion, shadows and highlights against Android. |
 | Night mode | 0.5 | A52 Photo combined twelve frames after reboot. Shadows remained black. A matched Android Night photo is still missing. |
 | Panorama | 0 | No stitched sweep. |
 | Single Take | 0 | No automatic selection of photos and clips from one take. |
