@@ -4,7 +4,7 @@
 
 [Device guide](README.md) · [Stock comparison](STOCK.md) · [Camera tests](#cameras) · [SoC tests](#processor-and-buses)
 
-On 26 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with libcamera a52q13wb3 on BengalOS `0.26.0925.2`. All 26 files in the camera extension matched after reboot. Both revised sensor drivers loaded, all five cameras registered and no system services failed.
+On 27 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with libcamera a52q13wb3 on BengalOS `0.26.0925.2`. All 26 files in the camera extension matched after reboot. The updated image processor driver and both revised sensor drivers loaded, all five cameras registered and no system services failed.
 
 **review27** is the default, with **review26** as the immediate fallback. Older review6 and n10 entries remain in the menu. [October results](BRINGUP-2026-10.md) describe an earlier system. The A52 5G and A52s use different hardware.
 
@@ -74,6 +74,7 @@ Two other starts on review27 on 26 December had different outcomes on the camera
 | Rear main · S5KGW1P | ![Partial] | review27 · 26 Dec | Processed stills and 1080p video work. On review8 only 10 of 32 starts with 4624 × 3468 color bars succeeded before the cameras stopped responding. No equivalent startup test on review27. |
 | Low-light enlargement · main and front | ![Offline only] | 26 Dec · libcamera 97f1d55 | ARM64 simulation exercised three- and five-frame merges, single-frame fallback, front size changes and rejection of short frames. On the phone, review27 offered only 4624 × 3468 and 3264 × 2448 for these inputs. The trial correctly hid both larger sizes. |
 | Main wide crop | ![Trial only] | 7 Nov | Eight raw 4624 × 2604 frames ran at about 30 fps. This checked transport at 16:9. |
+| A52 Photo | ![Partial] | review27 / 8bd7283 · 27 Dec | The installed GTK app showed 360 × 480 previews from Main and Front and saved a 6528 × 4896 front JPEG to temporary storage. The headless compositor gave no window focus, so the test simulated it. Touch, locking, gallery access and the normal Pictures folder remain untested. |
 | Main full resolution | ![Partial] | review27 · 27 Dec | After reboot, `a52-photo` with library 8bd7283 and the updated ICP driver saved a native 9248 × 6936 JPEG at 100.127 ms. It decoded. `a52-dng` with 09669f8 saved a metered 10-bit raw file at the same size. Detail and noise need a matched scene. |
 | Rear ultrawide · S5K3L6 | ![Trial only] | 1 Dec | At 4000 × 3000 all 84 measured edges were within one pixel of reference geometry. |
 | Ultrawide viewfinder | ![Trial only] | 1 Dec | The 2000 × 1500 viewfinder passed 49 of 49 edge checks. The uncorrected control missed by up to 34 pixels. The 1080p crop still needs measurement. |

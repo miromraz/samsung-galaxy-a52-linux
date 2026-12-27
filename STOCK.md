@@ -2,7 +2,7 @@
 
 **SM-A525F · 27 December 2026** · [Linux results by feature](FEATURES.md) · [Device guide](README.md)
 
-On 27 December, the updated review27 system saved full-resolution JPEGs and raw photos from the main and front cameras. Linux still needs separate commands for these shots. Image quality and power consumption need matched tests.
+On 27 December, the updated review27 system saved full-resolution JPEGs and raw photos from the main and front cameras. A52 Photo offers a viewfinder for JPEGs. Raw capture uses a separate command. Image quality and power consumption need matched tests.
 
 ## Cameras
 
@@ -17,7 +17,7 @@ The stock column uses [Samsung’s A52 specifications](https://news.samsung.com/
 | Ultrawide | 12 MP with a corrected field of view. | Trial output reached 4000 × 3000. All 84 measured test edges landed within one pixel of the reference. | **Geometry matched** for that test pattern. Exposure and color remain open. |
 | Macro | Dedicated 5 MP camera. | A 2592 × 1944 pattern passed. The lit subject test remains incomplete. | The transport works. Close-focus sharpness is undecided. |
 | Depth | 5 MP sensor used for portrait separation. | Separate stream tested for 9,600 frames. | Direct access is useful for development. Portrait separation has no Linux result. |
-| Front | 32 MP stills. | `a52-photo` saved a native 6528 × 4896 JPEG and `a52-dng` saved a metered raw file. | **Dimensions match.** The JPEG decoded. An older processed pattern lost eight columns. Edge detail, selfie orientation and daylight quality remain open. |
+| Front | 32 MP stills. | `a52-photo` saved a native 6528 × 4896 JPEG and `a52-dng` saved a metered raw file. | **Dimensions match.** The command produced a decodable JPEG. A52 Photo saved one at the same size. An older processed pattern lost eight columns. Edge detail, selfie orientation and daylight quality remain open. |
 | Optical stabilization | Samsung lists OIS on the main camera. | The controller responded in a trial. On 26 December the updated review27 driver resumed without power errors. No measured blur reduction. | Functional stabilization is established only on the stock side. |
 | Photo from video | Samsung [advertises 4K Video Snap on the A52](https://news.samsung.com/pe/crea-comunica-y-haz-mas-con-las-camaras-de-los-galaxy-a52-y-a72). Its [Gallery guide](https://www.samsung.com/au/support/mobile-devices/capture-frames-on-samsung-device/) describes choosing a frame and saving a full-resolution photo. | On 25 December UTC, A52 Video on review27 saved a 2160 × 3840 JPEG from the selected 4K frame. | **Full-size extraction demonstrated.** The photo matched an independent decode of the Linux clip. A matched Android picture and the normal gallery workflow remain untested. |
 | Video stabilization | Samsung’s A52 stabilization library supplied four reference frames through its CPU fallback with simulated motion. | On 26 December the review27 GPU reproduced all four 1080p frames byte for byte with the supplied motion maps. A separate on-device replay used Samsung’s library with synthetic motion and Linux rendering. The brightness and color checksums matched the host for 20 crops and 33 corrected frames. A separate live trial on 26 December used real gyro data. All 72 outputs were center crops. | Handheld comparison with Android is still missing. Super Steady remains untested. |

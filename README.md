@@ -23,6 +23,7 @@ In QEMU, review27 verified the December signature and mounted the system read-on
 | 90 Hz display | ![Working] | review27 measured 90 Hz. Switching modes remains untested. |
 | Adreno 618 | ![Worked earlier] | Rendered pixels matched before and after one wake on review6. |
 | Repeated GPU wakes | ![Worked earlier] | review6 had no faults after three wakes. The old fault was caused by the test harness. |
+| A52 Photo | ![Partial] | After showing both previews, the app saved a 32 MP front JPEG. The test simulated window focus. |
 | A52 Video | ![Partial] | The app recorded 1080p with sound on the main, front, ultrawide and macro cameras. Main also recorded 4K. The controls ran in a headless session. |
 | Video stabilization | ![Trial only] | A separate trial saved a live clip with gyro data. The stationary phone used a center crop throughout. A52 Video still records without stabilization. |
 | Interrupted recording | ![Partial] | After a filename collision the app recovered a 1080p clip on restart. A damaged or incomplete file may fail recovery. |
@@ -55,7 +56,9 @@ One of ten boots on 25 December lost all five cameras when the macro sensor time
 | GalaxyCore GC5035, macro | 5 MP close-ups | The 2592 × 1944 test pattern passed. The torch test failed, leaving sharpness at 4 cm unknown. |
 | Sony IMX616 | 32 MP front | review27 saved a 6528 × 4896 JPEG and DNG. Preview ran for 4,500 frames without gaps at about 15 fps in the dark. |
 
-On 27 December, the test phone saved [full-resolution JPEGs](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#full-resolution-jpeg-photos) from both sensors after a normal reboot. Both files decoded. Each shot used a single full-size sensor frame. The updated image processor driver and separate camera library are installed on the test phone. The usual camera app still lacks this mode. For editing, [a52-dng](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#full-resolution-raw-photos) saves metered raw files.
+On 27 December, the test phone saved [full-resolution JPEGs](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#full-resolution-jpeg-photos) from both sensors after a normal reboot. Both files decoded. Each shot used a single full-size sensor frame. The updated image processor driver and separate camera library are installed on the test phone. Snapshot still lacks this mode. For editing, [a52-dng](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#full-resolution-raw-photos) saves metered raw files.
+
+For a JPEG, open **A52 Photo**, choose **Main** or **Front** and tap **Open camera**. Hold the phone upright, tap **Take photo** and keep still until the file is saved. The destination is **Pictures → A52 Photo**. The [phone test](FEATURES.md#cameras) used temporary storage and automated button presses.
 
 On 25 December a one-time review28 boot captured 240 front camera frames at 60.06 fps and 1,920 raw main camera frames at 240.59 fps without gaps or errors. The main camera failed at 60 fps with processing enabled. After correcting the test’s camera switch selection, the ultrawide delivered 120 frames at 30.02 fps from its 4000 × 2256 mode. The phone returned to review27.
 
