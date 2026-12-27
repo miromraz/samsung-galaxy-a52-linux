@@ -59,7 +59,7 @@ One of ten boots on 25 December lost all five cameras when the macro sensor time
 
 On 27 December, the test phone saved [full-resolution JPEGs](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#jpeg-photos) from both sensors after a normal reboot. Both files decoded. Each shot used a single full-size sensor frame. The updated image processor driver and separate camera library are installed on the test phone. Snapshot still lacks this mode. For editing, [a52-dng](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#full-resolution-raw-photos) saves metered raw files.
 
-For a JPEG, open **A52 Photo**, choose a mode and tap **Open camera**. Hold the phone upright, tap **Take photo** and keep still until the file is saved. The destination is **Pictures → A52 Photo**. The [phone tests](FEATURES.md#cameras) used temporary storage and automated button presses.
+For a JPEG, open **A52 Photo**, choose a mode and tap **Open camera**. Hold the phone upright, tap **Take photo** and keep still until the file is saved. Tap **View photo** to open the saved JPEG in Loupe. The destination is **Pictures → A52 Photo**. The [phone tests](FEATURES.md#cameras) used temporary storage and automated button presses.
 
 For a still subject in good light, choose **Main HDR · 16 MP**. The December build saved a 4624 × 3468 JPEG from six frames. Keep the phone steady for several seconds. If the merge fails, the app leaves no file. Try **Main Photo** instead.
 
@@ -74,6 +74,8 @@ On 27 December, Snapshot 3f28c947 on the December system recorded Main at 1080p 
 For a photo during recording, use **Shift+T**. The test saved a 1920 × 1080 JPEG before recording stopped. In a separate test, switching from video preview back to Photo mode restored the larger size. Snapshot saved a 4624 × 3468 JPEG and resumed preview. Both tests used desktop services on the phone with temporary settings and simulated keys on a virtual display. Hardware encoding is now enabled for the phone’s desktop account. Physical lip sync and touch controls still need testing.
 
 The separate [A52 Video app](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#a52-video) is installed for the current user. Choose **Main**, **Front**, **Ultra-wide** or **Macro**, open the camera, then tap **Record**. You can change cameras during preview. All four offer 1080p. Main also offers 4K. Hold the phone upright and tap **Stop and save** before switching apps. In a private desktop session on 27 December, switching to A52 Photo automatically saved a 1080p clip with sound. The microphone returned to idle. After the save, Photo could open the camera. Both apps left the camera off when focus returned. That recording preceded a [startup fix](https://github.com/miromraz/bengalos-device-packaging/commit/5aa58847df11adee6011e7ef6d6f497a28de78d0). With startup deliberately delayed, both updated apps cancelled when another window took focus. Touch, physical orientation and screen locking during capture still need testing.
+
+Tap **Play last clip** to open the saved MP4 in Livi. These shortcuts remember the last successful save until you close the app. In a private display session on the phone, Loupe showed a test JPEG and Livi played a silent test clip. Livi also displayed a 1080p sample upright using the rear camera’s rotation setting.
 
 If an MP4 fails to save, reopen A52 Video, select the unfinished recording by time and lens, then tap [**Recover clip**](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#recover-an-interrupted-recording). The hidden source can include microphone audio from before the first frame. Successful recovery removes it. **Discard…** asks before deleting it.
 
@@ -110,7 +112,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Night mode | 0.5 | A52 Photo combined twelve frames after reboot. Shadows remained black. A matched Android Night photo is still missing. |
 | Panorama | 0 | No stitched sweep. |
 | Single Take | 0 | No automatic selection of photos and clips from one take. |
-| Rear 1080p with sound | 0.5 | On December, Snapshot recorded Main at 29.99 fps with sound and saved a still. A52 Video saved a clip when Photo took focus. Gyro mode also recorded with sound. Ultrawide, macro and recovery passed on September. Handheld stabilization and physical lip sync remain open. |
+| Rear 1080p with sound | 0.5 | On December, Snapshot recorded Main at 29.99 fps with sound and saved a still. A52 Video saved a clip when Photo took focus. Livi honored rotation on a silent test clip. Gyro mode also recorded with sound. Ultrawide, macro and recovery passed on September. Handheld stabilization and physical lip sync remain open. |
 | 4K30 video | 0.5 | Recording with audio and full-size frame extraction passed. Longer clips and image quality remain unverified. |
 | Super Steady | 0 | Ultrawide recording works without stabilization. Super Steady remains open. |
 | Slow motion | 0.5 | review28 captured 1,920 raw frames at 240.59 fps. A processed recording and slow playback remain open. |
