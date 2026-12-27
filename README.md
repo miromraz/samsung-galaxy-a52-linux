@@ -6,11 +6,11 @@ The **SM-A525F** (Galaxy A52 4G, `a52q`, Snapdragon 720G) boots BengalOS into Ph
 
 ## Hardware support · 27 December 2026
 
-The default is `7.4.0-sm7125-a52q-review27` with libcamera a52q13wb3 and BengalOS `0.26.0925.2` plus extensions. The [December system](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q) `0.26.1225.2` is installed in the inactive slot. The A52 restored the earlier spare system and then reinstalled the December build. All three files matched after each write.
+The default is `7.4.0-sm7125-a52q-review27` with libcamera a52q13wb3 and BengalOS `0.26.0925.2` plus extensions. The A52 booted the [December system](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q) `0.26.1225.2` from the spare slot on 27 December. Phosh started with the encrypted home mounted. Wi-Fi connected, all five cameras delivered two frames each and the sensor service reported all four capabilities.
 
-With December’s system files mounted in isolation, each camera returned two frames and A52 Video received 33 preview frames. Snapshot saved a 4624 × 3468 JPEG with temporary camera settings. Maps loaded its updated location library. The kernel verified the spare image through a temporary dm-verity mapping. A December boot and a verified return to September are still pending.
+The first two attempts failed to mount the boot and home partitions. The first return needed manual help. A camera setup rule could create a conflicting login while the home was unavailable. After the repair, September started Phosh with the correct account. The revised return service brought the phone back from December automatically.
 
-In QEMU, review27 verified the December signature and mounted the system read-only through dm-verity. With a different signing certificate the VM refused the mount and rebooted. A separate boot menu test selected the trial once and returned to the default on restart.
+The December trial verified the read-only system partition with dm-verity. December installed a signed boot loader and preserved its predecessor. The trial kernel image is unsigned. The default September boot still lacks dm-verity. In QEMU, the December trial rejected a different signer and requested a restart.
 
 [All hardware tests](FEATURES.md) · [Five cameras](#cameras) · [SM7125](FEATURES.md#processor-and-buses) · [Stock Android](STOCK.md) · [Status key](FEATURES.md#stage-definitions)
 
@@ -40,7 +40,7 @@ In QEMU, review27 verified the December signature and mounted the system read-on
 | Sensor discovery | ![Partial] | The first query at boot found acceleration, ambient light, proximity and compass. All four were available after the wake test restarted the service. Automatic screen rotation remains unverified. |
 | Ambient light | ![Partial] | The sensor streams but reads zero in the dark. Not checked under light. |
 | Fingerprint reader | ![Unavailable] | The enrollment tools are ready for a test with a finger. Unlocking remains unproven. |
-| System integrity | ![Fault] | The kernel verified the spare image through a temporary dm-verity mapping. The running system still boots without that protection. |
+| System integrity | ![Fault] | The December trial booted with dm-verity. September still boots without it. Neither setup verifies the mutable extensions. The A52 update feed returned HTTP 403. |
 
 ## Cameras
 
