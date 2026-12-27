@@ -82,7 +82,7 @@ For a panorama, choose **Main Panorama**, tap **Open camera**, then **Start swee
 
 For a still subject in good light, choose **Main HDR · 16 MP**. The December build saved a 4624 × 3468 JPEG from six frames. Keep the phone steady for several seconds. If the merge fails, the app leaves no file. Try **Main Photo** instead.
 
-For a dim scene, try **Main Photo · 16 MP** or **Main Night · 16 MP**. On the test phone Photo combined five frames and Night combined twelve. Both used 250.33 ms per frame without flash. Both images were very dark. In a separate test with generated noise, the two darkest nonblack patches had the same median brightness after Night processing. Main at 64 MP remains the default.
+For a dim scene, try **Main Photo · 16 MP** or **Main Night · 16 MP**. On the test phone Photo combined five frames and Night combined twelve. Both used 250.33 ms per frame without flash. Both images were very dark. In a separate test with generated noise, the two darkest nonblack patches had the same median brightness after Night processing. An experimental change brightened even the black patch, so the app still uses the original processing. Main at 64 MP remains the default.
 
 On 25 December a one-time review28 boot captured 240 front camera frames at 60.06 fps and 1,920 raw main camera frames at 240.59 fps without gaps or errors. The main camera failed at 60 fps with processing enabled. After correcting the test’s camera switch selection, the ultrawide delivered 120 frames at 30.02 fps from its 4000 × 2256 mode. The phone returned to review27.
 
