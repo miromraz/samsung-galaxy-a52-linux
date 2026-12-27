@@ -6,7 +6,7 @@ The **SM-A525F** (Galaxy A52 4G, `a52q`, Snapdragon 720G) boots BengalOS into Ph
 
 ## Hardware support · 27 December 2026
 
-The Galaxy A52 now starts [BengalOS 0.26.1225.2](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q) with Phosh, Linux `7.4.0-sm7125-a52q-review27` and libcamera a52q13wb3. On 27 December the desktop opened with the encrypted home mounted. Wi-Fi connected, all five cameras delivered two frames each and the sensor service reported four capabilities.
+The Galaxy A52 now starts [BengalOS 0.26.1225.2](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q) with Phosh, Linux `7.4.0-sm7125-a52q-review27` and libcamera `a52q13wb3clock3`. All five sensors registered on this build. Earlier on 27 December, the desktop opened with the encrypted home mounted, Wi-Fi connected and each camera delivered two frames.
 
 December gets one boot attempt. After the system checks the base image and starts the desktop, it grants another attempt for next time. When we withheld that step and rebooted, the phone chose September automatically. On the first normal December restart, it renewed the attempt after 47 seconds. Restarting too early can still take you back to September.
 
@@ -17,7 +17,7 @@ The default uses dm-verity to check the read-only `/usr` base. The boot loader i
 | Feature | Support&nbsp;on&nbsp;Linux | What happened on the phone |
 | --- | --- | --- |
 | Short frame capture | ![Working] | Each camera delivered two nonempty viewfinder frames on the December default. |
-| Camera detection at boot | ![Partial] | A macro sensor timeout once left all five cameras unavailable. On 27 December all five registered on the first boot with an updated bus driver. The intermittent fault remains open. |
+| Camera detection at boot | ![Partial] | A macro sensor timeout once left all five cameras unavailable. On 27 December all five registered on three boots with an updated bus driver. The intermittent fault remains open. |
 | Front camera restart | ![Fault] | Direct raw capture after libcamera failed in three of six trials on 12 December. The newer switching tests used libcamera throughout. |
 | Display and touch | ![Partial] | The display ran at 90 Hz. Touch and brightness passed on earlier builds. |
 | Main camera 4624 × 3468 | ![Partial] | Hardware processing produced a still. The earlier raw startup test passed only 10 of 32 times on review8. |
@@ -59,7 +59,7 @@ One of ten boots on 25 December lost all five cameras when the macro sensor time
 | Sensor | Stock use | Best Linux result so far |
 | --- | --- | --- |
 | Samsung S5KGW1P | 64 MP main, optical stabilization | review27 saved a 9248 × 6936 JPEG and DNG. A 1920 × 1088 stream ran for 600 frames at 29.99 fps. |
-| Samsung S5K3L6 | 12 MP ultrawide | A52 Photo saved a 4000 × 3000 JPEG. In a separate trial all 84 measured edges were within a pixel of the reference. The 2000 × 1500 preview passed all 49 checks. |
+| Samsung S5K3L6 | 12 MP ultrawide | A52 Photo saved a 4000 × 3000 JPEG. In a separate trial all 84 measured edges were within a pixel of the reference. The 2000 × 1500 preview passed all 49 checks. At 20 fps the installed preview now reaches 40 ms exposures. Streaming both Main and Ultra-wide together still requires an experimental build. |
 | GalaxyCore GC5035, depth | 5 MP portrait depth | On 27 December both cameras streamed together at about 30 fps on review27. An experimental build paired two previews and processed all 155 metering updates. Portrait blur remains untested. |
 | GalaxyCore GC5035, macro | 5 MP close-ups | A52 Photo saved a 2576 × 1932 JPEG. The earlier torch test failed. Sharpness at 4 cm remains unknown. |
 | Sony IMX616 | 32 MP front | review27 saved a 6528 × 4896 JPEG and DNG. Preview ran for 4,500 frames without gaps at about 15 fps in the dark. |
@@ -135,10 +135,10 @@ Each row counts once. One point requires the full function on the default setup.
 | Ultrawide photo | 0.5 | The 12 MP JPEG decoded after the lens processing fix. Check exposure, color and edge geometry on the current app. |
 | Macro photo | 0.5 | Macro saved a 5 MP JPEG with multi-pass processing. Check fine detail on a lit subject at about 4 cm. |
 | Front photo | 0.5 | Check edge detail, selfie orientation and daylight color. The native JPEG decoded at all 6528 columns. Snapshot saved both angles at 3264 × 2448. |
-| Live preview | 0.5 | Preview switched from Main to Front, Ultra-wide and Macro. Snapshot resumed preview after saving on each lens. Repeated starts with the optional hardware preview can still break capture. |
+| Live preview | 0.5 | Preview switched from Main to Front, Ultra-wide and Macro. Snapshot resumed preview after saving on each lens. Simultaneous Main and Ultra-wide previews only ran in a trial. Repeated starts with the optional hardware preview can still break capture. |
 | Autofocus | 0.5 | Phase data reached 595 of 596 focus decisions in one test. Snapshot reported focus after a scan. Sharpness on a real subject needs checking. |
 | Optical stabilization | 0.5 | The controller responded to motion. The driver now wakes without power warnings. Blur reduction still needs measurement. |
-| Automatic exposure and white balance | 0.5 | Exposure commands matched frame history. All five manual presets and the return to Auto appeared on the requested frames. Daylight color and repeatable convergence remain open. |
+| Automatic exposure and white balance | 0.5 | The Ultra-wide preview now follows exposure requests beyond 33 ms at 20 fps. All five manual presets and the return to Auto appeared on the requested frames. Daylight color and repeatable convergence remain open. |
 | Portrait mode | 0 | The preview pair still needs a depth mask and a finished photo with background blur. |
 | Flash | 0 | None of three synchronization attempts lit the frame. |
 | HDR | 0.5 | A52 Photo saved a six-frame HDR JPEG. Low-light HDR failed in the dark room. Check motion, shadows and highlights against Android. |
