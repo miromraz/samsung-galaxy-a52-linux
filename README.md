@@ -12,6 +12,8 @@ December gets one boot attempt. After the system checks the base image and start
 
 The default uses dm-verity to check the read-only `/usr` base. The boot loader is signed, but the combined kernel and startup image is unsigned. The writable root and extensions remain outside this check. September boots without dm-verity.
 
+The updater now recognizes both installed systems and protects them from replacement. **Automatic updates are unavailable.** The A52 server returned HTTP 403 for the release manifest on 27 December.
+
 [All hardware tests](FEATURES.md) · [Five cameras](#cameras) · [SM7125](FEATURES.md#processor-and-buses) · [Stock Android](STOCK.md) · [Status key](FEATURES.md#stage-definitions)
 
 | Feature | Support&nbsp;on&nbsp;Linux | What happened on the phone |
