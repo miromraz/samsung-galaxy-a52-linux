@@ -23,7 +23,7 @@ The default uses dm-verity to check the read-only `/usr` base. The boot loader i
 | 90 Hz display | ![Working] | The December desktop used 1080 × 2400 at 90 Hz. Switching modes remains untested. |
 | Adreno 618 | ![Worked earlier] | Rendered pixels matched before and after one wake on review6. |
 | Repeated GPU wakes | ![Worked earlier] | review6 had no faults after three wakes. The old fault was caused by the test harness. |
-| A52 Photo | ![Partial] | On December the app saved 12 MP ultrawide and 5 MP macro photos. Main saved a 16 MP Pro photo with manual settings and a six-frame HDR JPEG. The app tests used a private display. Earlier Night photos still had dark shadows. Panorama is experimental. |
+| A52 Photo | ![Partial] | On December the app saved 12 MP ultrawide and 5 MP macro photos. Main saved a six-frame HDR JPEG. Both Photo and Pro adjusted brightness in preview and in saved 16 MP photos. The app tests used a private display. Earlier Night photos still had dark shadows. Panorama is experimental. |
 | Snapshot photos and video | ![Partial] | Main saved a 4624 × 3468 JPEG in Photo mode and a 1920 × 1080 JPEG while recording 1080p video with sound at 29.99 fps. Touch and physical lip sync remain untested. |
 | A52 Video | ![Partial] | On December, Main saved 1080p video with sound, Single Take photos and a replay, and silent 4× Hyperlapse. On September, Front, Ultra-wide and Macro also recorded 1080p and Main recorded 4K. The app ran in headless sessions. |
 | Video stabilization | ![Partial] | The optional Gyro mode recorded real camera and gyro input. The phone stayed still and every frame used a center crop. Handheld correction is unverified. |
@@ -62,6 +62,8 @@ On 27 December, the test phone saved [full-resolution JPEGs](https://github.com/
 For a single shot, open **A52 Photo**, choose a mode and tap **Open camera**. Hold the phone upright, tap **Take photo** and keep still until the file is saved. Tap **View photo** to open the saved JPEG in Loupe. The destination is **Pictures → A52 Photo**. The [phone tests](FEATURES.md#cameras) used temporary storage and automated button presses.
 
 Choose **Ultra-wide · 12 MP** to fit more into the frame or **Macro · 5 MP** for close-ups in good light. You can switch lenses while the preview is open.
+
+For a brighter or darker picture, choose **Main Photo · 16 MP** and adjust **Brightness**. The same setting appears in **Main Pro · 16 MP** when **Shutter** is **Auto**. Both modes share the setting. Choose **0 EV** to return to normal metering.
 
 For manual settings, choose **Main Pro · 16 MP**. Set shutter speed and ISO together. You can leave focus and white balance on Auto. The preview restarts when a setting changes. **Reset** returns to 1/50 s and ISO 200. Focus distances are approximate.
 
@@ -107,7 +109,7 @@ Each row counts once. One point requires the full function on the default setup.
 
 | Stock function | Points | What’s missing on Linux |
 | --- | ---: | --- |
-| Main photo | 0.5 | Both the five-frame JPEG and a single-frame Pro photo decoded at 16 MP. Check exposure, manual focus accuracy and color against Android. |
+| Main photo | 0.5 | Main Photo and Pro saved darker and brighter 16 MP JPEGs at −1 and +1 EV. Check metering, manual focus and color against Android. |
 | 64 MP photo | 0.5 | Verify exposure and fine detail against Android in the same scene. The native JPEG decoded. |
 | Ultrawide photo | 0.5 | The 12 MP JPEG decoded. Check exposure, color and edge geometry on the current app. |
 | Macro photo | 0.5 | The 5 MP JPEG decoded. Check fine detail on a lit subject at about 4 cm. |
