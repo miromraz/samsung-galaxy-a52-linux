@@ -35,7 +35,7 @@ The default uses dm-verity to check the read-only `/usr` base. The boot loader i
 | USB host | ![Fault] | The host controller disappeared in earlier OTG tests. review8 includes a fix that still needs a device test. |
 | Calls, SMS and data | ![Blocked] | No SIM installed. Call setup and two-way speech remain untested. |
 | Audio | ![Partial] | After a muted hang-up, the next voice session stayed muted until explicitly unmuted. Desktop audio returned to Mic2. Calls and Phosh synchronized controls on an isolated display with simulated replies. The live lock screen and two-way speech remain untested. |
-| GPS | ![Partial] | On 27 December GNOME Maps showed the phone’s position on the December system in an isolated offline session. After a startup fix, GeoClue refused a location request with Location off. Delivery on the normal desktop with Location on, walking and outdoor accuracy remain unverified. |
+| GPS | ![Partial] | In a private Phosh session on 27 December, Maps showed the phone’s position and hid the marker when Location was switched off. The regular desktop refused access with Location off. Normal desktop use with Location on, walking and outdoor accuracy remain unverified. |
 | Fast charging | ![Worked earlier] | An earlier USB PD test peaked at 15.7 W. Samsung rates the phone for up to 25 W. |
 | Suspend-to-idle | ![Partial] | On 26 December the camera restarted after timed wake without the previous power warnings. Automatic suspend is off. |
 | Sensor discovery | ![Partial] | The first query at boot found acceleration, ambient light, proximity and compass. All four were available after the wake test restarted the service. Automatic screen rotation remains unverified. |
