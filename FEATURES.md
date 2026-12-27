@@ -60,7 +60,7 @@ September (`0.26.0925.2` on review27) is the automatic fallback. The menu also r
 | --- | --- | --- | --- |
 | Adreno 618 rendering | ![Worked earlier] | review6 | OpenGL ES 3.2 rendered exact flat colors and gradients offscreen before and after one wake. The pixel check was not repeated on review8. |
 | Turnip Vulkan | ![Worked earlier] | 7.3.0-rc5-sm7125 #7 · 4 Dec | Two frames each passed comparison with software rendering under Phosh and directly on the 1080 × 2400 panel at 90 Hz. The later review6 check only enumerated Vulkan 1.3. |
-| GPU after wake | ![Worked earlier] | review6 | No faults in 24 load slots after three suspend-to-idle cycles. The earlier post-wake fault was a test-harness artifact: it followed a debugfs GPU state read during load, with or without sleep. Suspends were 18–20 s. Not rerun on review8. |
+| GPU after wake | ![Worked earlier] | review6 · 22 Dec | No faults in 24 load intervals after three short suspends. Reading GPU state under load triggered faults in all five intervals without sleep. The 27 December test script skips that read. Only the script was checked offline. |
 | Venus H.264 encoding | ![Working] | December · review27 · 27 Dec | Main camera input, 219 frames at 1080p and 29.99 fps with sound in Snapshot. The earlier synthetic bitrate miss remains open. |
 | Venus synthetic encoding | ![Worked earlier] | September · review27 · 25 Dec | GStreamer encoded all 600 frames in each of eight synthetic 1080p30 clips using H.264 or HEVC. |
 | Encoder rate control | ![Partial] | review27 · 25 Dec | Seven of eight clips settled within 15% of target after five seconds. H.264 at a constant 2 Mbit/s delivered 1.55 Mbit/s. A client limit of 49 on the quantizer raised that clip to 1.83 Mbit/s. The default still falls short. |
@@ -232,7 +232,7 @@ Two other starts on review27 on 26 December had different outcomes on the camera
 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
-| GPU frequency table | ![Worked earlier] | n10 | The seven levels were 180, 267, 355, 430, 565, 650 and 750 MHz. Sustained clocks on review6 remain unmeasured. |
+| GPU frequency table | ![Detected] | December · review27 · 27 Dec | The Adreno driver listed 180, 267, 355, 430, 565, 650 and 750 MHz, as on n10. Sustained clocks and live voltage requests remain unmeasured. |
 | GPU management unit | ![Detected] | n10 | The kernel loaded command processor and GMU firmware. The post-wake faults recorded on n10 were later traced to the test harness on review6. |
 | GPU power domains | ![Detected] | n10 | GX and CX graphics domains were off at inspection. This is a snapshot, not an idle power measurement. |
 | Display controller | ![Partial] | review8 | The DPU drove the panel at 90 Hz. Refresh was measured. The visible scanout was not graded. |
