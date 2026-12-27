@@ -24,7 +24,7 @@ The default uses dm-verity to check the read-only `/usr` base. The boot loader i
 | Adreno 618 | ![Worked earlier] | Rendered pixels matched before and after one wake on review6. |
 | Repeated GPU wakes | ![Worked earlier] | review6 had no faults after three wakes. The old fault was caused by the test harness. |
 | A52 Photo | ![Partial] | On December the app saved 12 MP ultrawide and 5 MP macro photos. Main saved a six-frame HDR JPEG. Photo and Pro adjusted brightness. Pro also applied tone settings to live previews and 16 MP JPEGs. The app tests used a private display. Earlier Night photos still had dark shadows. Panorama is experimental. |
-| Snapshot photos and video | ![Partial] | Main saved a 4624 × 3468 JPEG in Photo mode and a 1920 × 1080 JPEG while recording 1080p video with sound at 29.99 fps. Touch and physical lip sync remain untested. |
+| Snapshot photos and video | ![Partial] | Main zoom, rear lens changes and both selfie angles worked with keyboard shortcuts. Main saved a 1080p still while recording at 29.99 fps with sound. Touch and physical lip sync remain untested. |
 | A52 Video | ![Partial] | On December, Main saved 1080p video with sound, Single Take photos and a replay, and silent 4× Hyperlapse. On September, Front, Ultra-wide and Macro also recorded 1080p and Main recorded 4K. The app ran in headless sessions. |
 | Video stabilization | ![Partial] | The optional Gyro mode recorded real camera and gyro input. The phone stayed still and every frame used a center crop. Handheld correction is unverified. |
 | Interrupted recording | ![Partial] | On September, after a filename collision, the app recovered a 1080p clip on restart. A damaged or incomplete file may fail recovery. |
@@ -79,6 +79,8 @@ On 25 December a one-time review28 boot captured 240 front camera frames at 60.0
 
 On 25 December the [command-line recorder](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#record-a-short-rear-camera-clip) saved five-second rear-camera MP4s on review27 at 1080p and 4K. Both decoded with microphone audio. The tracks ended within 3 ms of each other. Physical lip sync is unverified.
 
+In **Snapshot** photo mode, press **L** to cycle through the rear lenses. With the front camera selected, **L** switches between narrow and wide selfies. The two settings originally produced the same view. After the [front camera fix](https://github.com/miromraz/bengalos-device-packaging/commit/d084c09d3f83abc400963bdc0b1b8e39190e4507), the narrow view magnified the center by about 1.24× in preview and 1.23× in saved photos.
+
 On 27 December, Snapshot 3f28c947 on the December system recorded Main at 1080p in 16∶9 with hardware encoding and the microphone enabled. All 219 H.264 frames decoded at 29.99 fps. The longest interval was 33.67 ms. The audio track ended 12 ms after video. An earlier build’s audio ended 218 ms early.
 
 For a photo during recording, use **Shift+T**. The test saved a 1920 × 1080 JPEG before recording stopped. In a separate test, switching from video preview back to Photo mode restored the larger size. Snapshot saved a 4624 × 3468 JPEG and resumed preview. Both tests used desktop services on the phone with temporary settings and simulated keys on a virtual display. Hardware encoding is now enabled for the phone’s desktop account. Physical lip sync and touch controls still need testing.
@@ -111,13 +113,13 @@ Each row counts once. One point requires the full function on the default setup.
 
 | Stock function | Points | What’s missing on Linux |
 | --- | ---: | --- |
-| Main photo | 0.5 | Main Photo and Pro responded to ±1 EV. Pro tone adjustments changed the preview and saved 16 MP JPEGs. Check metering, focus and color against Android. |
+| Main photo | 0.5 | Snapshot saved a 1.94× crop for a 1.95× request. Main Photo and Pro responded to ±1 EV. Pro tone adjustments changed the preview and saved 16 MP JPEGs. Check metering, focus and color against Android. |
 | 64 MP photo | 0.5 | Verify exposure and fine detail against Android in the same scene. The native JPEG decoded. |
 | Ultrawide photo | 0.5 | The 12 MP JPEG decoded. Check exposure, color and edge geometry on the current app. |
 | Macro photo | 0.5 | The 5 MP JPEG decoded. Check fine detail on a lit subject at about 4 cm. |
-| Front photo | 0.5 | Check edge detail, selfie orientation and daylight color. The JPEG decoded at all 6528 columns. |
-| Live preview | 0.5 | Preview switched from Main to Front, Ultra-wide and Macro. Repeated starts with the optional hardware preview can still break capture. |
-| Autofocus | 0.5 | Phase data reached 595 of 596 focus decisions in one test. Focus on a real subject needs a sharpness check. |
+| Front photo | 0.5 | Check edge detail, selfie orientation and daylight color. The native JPEG decoded at all 6528 columns. Snapshot saved both angles at 3264 × 2448. |
+| Live preview | 0.5 | Preview switched from Main to Front, Ultra-wide and Macro. Snapshot resumed preview after saving on each lens. Repeated starts with the optional hardware preview can still break capture. |
+| Autofocus | 0.5 | Phase data reached 595 of 596 focus decisions in one test. Snapshot reported focus after a scan. Sharpness on a real subject needs checking. |
 | Optical stabilization | 0.5 | The controller responded to motion. The driver now wakes without power warnings. Blur reduction still needs measurement. |
 | Automatic exposure and white balance | 0.5 | Exposure commands matched frame history. All five manual presets and the return to Auto appeared on the requested frames. Daylight color and repeatable convergence remain open. |
 | Portrait mode | 0 | The preview pair still needs a depth mask and a finished photo with background blur. |
