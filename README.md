@@ -64,7 +64,9 @@ For a dim scene, try **Main Photo · 16 MP** or **Main Night · 16 MP**. On the 
 
 On 25 December a one-time review28 boot captured 240 front camera frames at 60.06 fps and 1,920 raw main camera frames at 240.59 fps without gaps or errors. The main camera failed at 60 fps with processing enabled. After correcting the test’s camera switch selection, the ultrawide delivered 120 frames at 30.02 fps from its 4000 × 2256 mode. The phone returned to review27.
 
-On 25 December the [command-line recorder](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#record-a-short-rear-camera-clip) saved five-second rear-camera MP4s on review27 at 1080p and 4K. Both decoded with microphone audio. The tracks ended within 3 ms of each other. A physical sync test and recording in Snapshot remain open.
+On 25 December the [command-line recorder](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#record-a-short-rear-camera-clip) saved five-second rear-camera MP4s on review27 at 1080p and 4K. Both decoded with microphone audio. The tracks ended within 3 ms of each other. Physical lip sync is unverified.
+
+On 27 December, Snapshot saved a 1920 × 1080 JPEG during a silent main-camera recording. The decoder skipped the last of 205 frames. After the timing fix staged for December, all 118 frames of a new clip decoded. A separate hardware encoder trial reached 29.99 fps with 16 camera buffers. All 271 frames decoded. These tests used December’s files in an isolated session on review27. Snapshot recording with sound remains untested.
 
 The separate [A52 Video app](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#a52-video) is installed for the current user. Choose **Main**, **Front**, **Ultra-wide** or **Macro**, open the camera, then tap **Record**. You can change cameras during preview. All four offer 1080p. Main also offers 4K. Hold the phone upright and tap **Stop and save** before switching apps. The live preview and save controls ran on the handset in a headless session. Physical touch, orientation and switching apps still need testing.
 
@@ -102,7 +104,7 @@ Each row counts once. One point requires the full function on the default setup.
 | HDR | 0 | Both HDR trials in a dark room returned ordinary photos. A real scene with bright and dark areas still needs a successful merge. |
 | Night mode | 0.5 | A52 Photo combined twelve frames after reboot. Shadows remained black. A matched Android Night photo is still missing. |
 | Panorama | 0 | No stitched sweep. |
-| Single Take | 0 | No multi-output capture from one recording. |
+| Single Take | 0 | No automatic selection of photos and clips from one take. |
 | Rear 1080p with sound | 0.5 | Main, ultrawide and macro recorded with audio. Main also recovered a clip after a filename collision. A live trial saved all 72 frames after a conversion fix. Handheld stabilization and physical lip sync remain open. |
 | 4K30 video | 0.5 | Recording with audio and full-size frame extraction passed. Longer clips and image quality remain unverified. |
 | Super Steady | 0 | Ultrawide recording works without stabilization. Super Steady remains open. |
