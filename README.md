@@ -6,41 +6,41 @@ The **SM-A525F** (Galaxy A52 4G, `a52q`, Snapdragon 720G) boots BengalOS into Ph
 
 ## Hardware support · 27 December 2026
 
-The default is `7.4.0-sm7125-a52q-review27` with libcamera a52q13wb3 and BengalOS `0.26.0925.2` plus extensions. The A52 booted the [December system](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q) `0.26.1225.2` from the spare slot on 27 December. Phosh started with the encrypted home mounted. Wi-Fi connected, all five cameras delivered two frames each and the sensor service reported all four capabilities.
+The Galaxy A52 now starts [BengalOS 0.26.1225.2](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q) with Phosh, Linux `7.4.0-sm7125-a52q-review27` and libcamera a52q13wb3. On 27 December the desktop opened with the encrypted home mounted. Wi-Fi connected, all five cameras delivered two frames each and the sensor service reported four capabilities.
 
-The first two attempts failed to mount the boot and home partitions. The first return needed manual help. A camera setup rule could create a conflicting login while the home was unavailable. After the repair, September started Phosh with the correct account. The revised return service brought the phone back from December automatically.
+December gets one boot attempt. After the system checks the base image and starts the desktop, it grants another attempt for next time. When we withheld that step and rebooted, the phone chose September automatically. On the first normal December restart, it renewed the attempt after 47 seconds. Restarting too early can still take you back to September.
 
-The December trial verified the read-only system partition with dm-verity. December installed a signed boot loader and preserved its predecessor. The trial kernel image is unsigned. The default September boot still lacks dm-verity. In QEMU, the December trial rejected a different signer and requested a restart.
+The default uses dm-verity to check the read-only `/usr` base. The boot loader is signed, but the combined kernel and startup image is unsigned. The writable root and extensions remain outside this check. September boots without dm-verity.
 
 [All hardware tests](FEATURES.md) · [Five cameras](#cameras) · [SM7125](FEATURES.md#processor-and-buses) · [Stock Android](STOCK.md) · [Status key](FEATURES.md#stage-definitions)
 
 | Feature | Support&nbsp;on&nbsp;Linux | What happened on the phone |
 | --- | --- | --- |
-| Short frame capture | ![Working] | All five cameras delivered frames on review27. On 25 December all five registered with the updated sensor drivers. |
+| Short frame capture | ![Working] | Each camera delivered two nonempty viewfinder frames on the December default. |
 | Front camera restart | ![Fault] | Direct raw capture after libcamera failed in three of six trials on 12 December. The newer switching tests used libcamera throughout. |
 | Display and touch | ![Partial] | The display ran at 90 Hz. Touch and brightness passed on earlier builds. |
 | Main camera 4624 × 3468 | ![Partial] | Hardware processing produced a still. The earlier raw startup test passed only 10 of 32 times on review8. |
-| 90 Hz display | ![Working] | review27 measured 90 Hz. Switching modes remains untested. |
+| 90 Hz display | ![Working] | The December desktop used 1080 × 2400 at 90 Hz. Switching modes remains untested. |
 | Adreno 618 | ![Worked earlier] | Rendered pixels matched before and after one wake on review6. |
 | Repeated GPU wakes | ![Worked earlier] | review6 had no faults after three wakes. The old fault was caused by the test harness. |
-| A52 Photo | ![Partial] | The app saved a 32 MP front JPEG and a 16 MP rear Night JPEG. The tests simulated window focus. Shadows remained dark. |
-| A52 Video | ![Partial] | The app recorded 1080p with sound on the main, front, ultrawide and macro cameras. Main also recorded 4K. The controls ran in a headless session. |
+| A52 Photo | ![Partial] | On September the app saved a 32 MP front JPEG and a 16 MP rear Night JPEG. The tests simulated window focus. Shadows remained dark. |
+| A52 Video | ![Partial] | On September the app recorded 1080p with sound on the main, front, ultrawide and macro cameras. Main also recorded 4K. The controls ran in a headless session. |
 | Video stabilization | ![Trial only] | A separate trial saved a live clip with gyro data. The stationary phone used a center crop throughout. A52 Video still records without stabilization. |
-| Interrupted recording | ![Partial] | After a filename collision the app recovered a 1080p clip on restart. A damaged or incomplete file may fail recovery. |
-| Photo from 4K video | ![Working] | The app saved the selected frame as a full-size portrait JPEG. The phone test used temporary storage. |
+| Interrupted recording | ![Partial] | On September, after a filename collision, the app recovered a 1080p clip on restart. A damaged or incomplete file may fail recovery. |
+| Photo from 4K video | ![Worked earlier] | On September the app saved a full-size portrait JPEG from a selected frame in temporary storage. |
 | H.264 and HEVC | ![Partial] | On review27 both encoded 1080p30. H.264 missed the 2 Mbit/s target. Hardware decoding matched software on review6. |
-| Wi-Fi and USB networking | ![Working] | Both connected after the 25 December reboot. Losing the Wi-Fi gateway no longer triggers a reboot. |
+| Wi-Fi and USB networking | ![Working] | Both connected on December after the missing USB network service was restored. Losing the Wi-Fi gateway no longer triggers a reboot. |
 | Compute DSP | ![Fault] | Repeated process creation can stall the processor. Recovery reset the phone on review26. |
 | USB host | ![Fault] | The host controller disappeared in earlier OTG tests. review8 includes a fix that still needs a device test. |
 | Calls, SMS and data | ![Blocked] | No SIM installed. Call mode switched to the earpiece and back in a silent test. |
 | Audio | ![Partial] | The call path switched between earpiece, speaker and headphones. Two-way speech and echo remain untested. |
-| GPS | ![Partial] | On 27 December GNOME Maps showed a position after reboot. The test used an isolated desktop. Location is off in Settings. Normal permissions and outdoor accuracy remain unverified. |
+| GPS | ![Partial] | On 27 December GNOME Maps on the September system showed a position after reboot. The test used an isolated desktop. Location is off in Settings. Normal permissions and outdoor accuracy remain unverified. |
 | Fast charging | ![Worked earlier] | An earlier USB PD test peaked at 15.7 W. Samsung rates the phone for up to 25 W. |
 | Suspend-to-idle | ![Partial] | On 26 December the camera restarted after timed wake without the previous power warnings. Automatic suspend is off. |
 | Sensor discovery | ![Partial] | The first query at boot found acceleration, ambient light, proximity and compass. All four were available after the wake test restarted the service. Automatic screen rotation remains unverified. |
 | Ambient light | ![Partial] | The sensor streams but reads zero in the dark. Not checked under light. |
 | Fingerprint reader | ![Unavailable] | The enrollment tools are ready for a test with a finger. Unlocking remains unproven. |
-| System integrity | ![Fault] | The December trial booted with dm-verity. September still boots without it. Neither setup verifies the mutable extensions. The A52 update feed returned HTTP 403. |
+| System integrity | ![Partial] | December verifies the base system. The boot image and extensions remain unprotected. The A52 update feed returned HTTP 403. |
 
 ## Cameras
 
@@ -138,7 +138,7 @@ On 20 December the phone entered Samsung Download Mode using the volume buttons 
 
 Installing on another phone requires a matching system image, modules and extensions, firmware from the device, a verified partition map and tested restore instructions. The historical scripts assume a custom partition layout. Never run them against an unidentified disk or flash the raw review binary.
 
-The development phone retains review26 as the immediate fallback. Older review6 and n10 entries are also available. Each depends on reaching the EFI menu and cannot repair a damaged bootloader or partition table.
+The automatic fallback is BengalOS `0.26.0925.2` on review27. The menu also offers review26 as a kernel fallback, plus review6 and n10. These choices depend on reaching the EFI menu and cannot repair a damaged boot loader or partition table.
 
 ## Upstream work and credits
 

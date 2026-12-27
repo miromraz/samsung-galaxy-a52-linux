@@ -4,11 +4,11 @@
 
 [Device guide](README.md) · [Stock comparison](STOCK.md) · [Camera tests](#cameras) · [SoC tests](#processor-and-buses)
 
-On 27 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with libcamera a52q13wb3 on BengalOS `0.26.0925.2`. All 26 files in the camera extension matched after reboot. The updated image processor driver and both revised sensor drivers loaded, all five cameras registered and no system services failed.
+On 27 December 2026 the Galaxy A52 4G switched to BengalOS `0.26.1225.2` on `7.4.0-sm7125-a52q-review27` with libcamera a52q13wb3. The 26 camera files matched the installed manifest, the depth driver loaded and all five cameras delivered frames.
 
-**review27** is the default, with **review26** as the immediate fallback. Older review6 and n10 entries remain in the menu. [October results](BRINGUP-2026-10.md) describe an earlier system. The A52 5G and A52s use different hardware.
+September (`0.26.0925.2` on review27) is the automatic fallback. The menu also retains **review26**, review6 and n10. [October results](BRINGUP-2026-10.md) describe an earlier system. The A52 5G and A52s use different hardware.
 
-[How to read the results](#stage-definitions) · **Working** means the operation passed on the installed setup.
+[How to read the results](#stage-definitions) · **Working** means the operation passed on the installed setup. **Worked earlier** includes results on September with the same review27 kernel.
 
 [Boot and storage](#boot-and-storage) · [Screen and controls](#screen-and-controls) · [Graphics and codecs](#graphics-and-codecs) · [Cameras](#cameras) · [Sound and cellular](#sound-and-cellular) · [Wireless and USB](#wireless-and-usb) · [Sensors and power](#sensors-and-power) · [Processor and buses](#processor-and-buses)
 
@@ -16,26 +16,28 @@ On 27 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with l
 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
-| Boot chain | ![Working] | review27 · 27 Dec | Samsung loader → U-Boot → systemd-boot → Linux → Phosh. September booted into Phosh on 27 December. |
+| Boot chain | ![Working] | review27 · 27 Dec | Samsung loader → U-Boot → systemd-boot → Linux → Phosh. Both December and the September fallback started Phosh on 27 December. |
 | Boot loader update | ![Partial] | systemd-boot 262.2 · 27 Dec | December installed its signed boot loader and kept the previous loader as a fallback. Both active copies matched the image. September booted through the update. QEMU selected the trial once and returned to the default on restart. Cancellation and missing files selected the default. The older loader has yet to be selected on hardware. |
-| Desktop login | ![Working] | review27 · 27 Dec | After two returns from December, a duplicate local account blocked Phosh on September. The camera setup rule could create that account while the encrypted home was unavailable. After correcting the rule and account conflict, a normal boot started Phosh with the expected home and camera group. |
-| CPU cores | ![Worked earlier] | review6 | All eight cores came online during the default boot. |
-| Module integrity | ![Worked earlier] | review27 · 25 Dec | All 819 installed modules matched the December image by SHA-256 on 25 December. The active system has since received new image processor and GC5035 modules. The spare image is unchanged. |
-| BengalOS upgrade | ![Partial] | review27 · 27 Dec | The default remains 0.26.0925.2. The first two attempts failed to mount the boot and home partitions. On the third, 0.26.1225.2 started Phosh with the encrypted home, Wi-Fi, ModemManager and the sensor service. No SIM test. |
-| Automatic system updates | ![Fault] | review27 · 27 Dec | The configured A52 update feed returned HTTP 403 when the phone requested the release manifest. The December trial used a locally built image. |
-| Spare slot recovery | ![Working] | review27 · 27 Dec | The phone restored 0.26.1210.2 and reinstalled 0.26.1225.2 on 25 December. The release files matched both times. On 27 December the full signature partition check caught nonzero data after the release file. Clearing that space preserved the signed bytes. |
-| Partition read-only flags | ![Working] | review27 · 25 Dec | The first installation left GPT bit 60 clear. With explicit local transfer settings, the phone set it on all three spare partitions in both partition tables during restore and reinstallation. This flag does not verify system contents at boot. |
+| Desktop login | ![Working] | review27 · 27 Dec | After two returns from December, a duplicate local account blocked Phosh on September. The camera setup rule could create that account while the encrypted home was unavailable. After correcting the rule and account conflict, a normal boot started Phosh with the expected home and camera group. December also started Phosh with the mounted home and video group. |
+| CPU cores | ![Working] | review27 · 27 Dec | All eight cores were online on the December desktop. |
+| Module integrity | ![Worked earlier] | review27 · 25 Dec | All 819 installed modules matched the December image by SHA-256 on 25 December. The active system has since received new image processor and GC5035 modules. The initial comparison predates these overrides. |
+| BengalOS upgrade | ![Working] | review27 · 27 Dec | After two failed early trials and repairs to partition discovery, the locally built December release became the default. The phone started Phosh and renewed the boot attempt without host intervention. |
+| Automatic fallback | ![Working] | review27 · 27 Dec | With renewal withheld, the next start reached the September desktop automatically. The first check rejected the extra automount entry for the boot partition. The corrected check also verifies the device number. On a normal December restart the phone renewed after 47 seconds. Recovery from a hang remains unverified. |
+| Update slot protection | ![Offline only] | systemd 262.2 · 27 Dec | On a disposable disk, one space-separated list failed to protect both releases. Separate directives prevented eviction. The phone has the corrected rules. No live update attempted. |
+| Automatic system updates | ![Fault] | review27 · 27 Dec | The configured A52 update feed returned HTTP 403 when the phone requested the release manifest. The new default uses a locally built image. |
+| Spare slot recovery | ![Worked earlier] | September · review27 · 27 Dec | The phone restored 0.26.1210.2 and reinstalled 0.26.1225.2 on 25 December. The release files matched both times. On 27 December the full signature partition check caught nonzero data after the release file. Clearing that space preserved the signed bytes. |
+| Partition read-only flags | ![Worked earlier] | September · review27 · 25 Dec | The first installation left GPT bit 60 clear. With explicit local transfer settings, the phone set it on all three spare partitions in both partition tables during restore and reinstallation. This flag does not verify system contents at boot. |
 | One-time system selection | ![Trial only] | review27 · 27 Dec | The first return needed a manual mount. The second reached the September greeter automatically. The third restored the September desktop. The return timer cannot wake a sleeping phone. Loss of contact remains untested on hardware. |
-| December boot preparation | ![Trial only] | review27 · 27 Dec | Nonzero signature padding blocked partition discovery. After that repair the partition IDs still differed from those derived from the image hash. Applying the hash option only during early startup restored both mounts and retained verification. |
+| December boot preparation | ![Working] | review27 · 27 Dec | Nonzero signature padding blocked partition discovery. After that repair the partition IDs still differed from those derived from the image hash. Applying the hash option only during early startup restored both mounts and retained verification. |
 | Download Mode | ![Worked earlier] | 20 Dec | Volume keys and a direct cable reached Download Mode. Odin read the partition table and restarted the handset. Full restore remains open. |
 | Kernel rollback | ![Partial] | review27 | After one-time review28 boots on 25 December the phone returned to review27 with both updated sensor drivers. review26 remains selectable. Recovery from a kernel hang remains unverified. |
 | UFS read and write | ![Worked earlier] | review6 | After an 8 MiB write and sync, a direct read returned the same digest. |
 | microSD | ![Blocked] | No card | Card insertion, mounting, reads, writes and removal need a physical card. |
 | Inline encryption | ![Worked earlier] | n10 | The UFS inline crypto engine was exercised separately from the general crypto engine. |
-| System integrity | ![Fault] | review27 · 26 Dec | The running system uses a plain read-only system partition. The boot options still permit an unprotected `/usr`. The phone now uses root ownership on two corrected extensions. Mutable extensions remain outside image verification. |
-| December image verification | ![Trial only] | review27 · 27 Dec | The handset previously verified all 611,298 data blocks in a temporary mapping. On 27 December it booted with the December base mounted read-only through dm-verity. The live mapping matched the expected hash and reported no corruption. |
+| System integrity | ![Partial] | review27 · 27 Dec | December verifies the read-only base. The combined boot image is unsigned. Writable files and extensions are outside the check. September still permits a plain mount. |
+| December image verification | ![Working] | review27 · 27 Dec | The handset previously verified all 611,298 data blocks in a temporary mapping. On 27 December it booted with the December base mounted read-only through dm-verity. The live mapping matched the expected hash and reported no corruption. |
 | Release signature check | ![Offline only] | 0.26.1225.2 · 25 Dec | The original offline checker accepted a missing root signature. The corrected checker verified the release and rejected missing or malformed signatures, a different root and the wrong signer. |
-| December startup verification | ![Trial only] | review27 · 27 Dec | The test boot image checks the December signature before mounting the system. The boot image itself is unsigned and the writable root and extensions remain outside this check. QEMU rejected a different signer and requested a restart. |
+| December startup verification | ![Partial] | review27 · 27 Dec | The default image checks the December root signature before mounting the system. QEMU rejected a different signer. The phone has only booted the valid case. |
 | Kernel panic recovery | ![Offline only] | QEMU | The simulated machine returned to n10. Automatic fallback from a panic on the handset remains unverified. |
 
 ## Screen and controls
@@ -44,7 +46,7 @@ On 27 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with l
 | --- | --- | --- | --- |
 | Physical panel | ![Partial] | review27 | Phosh started and the panel ran at 90 Hz. No visual inspection on this boot. |
 | 60 Hz output | ![Worked earlier] | n10 | The DSI panel ran at 1080 × 2400. Switching between refresh modes was not run on review8. |
-| 90 Hz mode | ![Working] | review27 | The boot check measured 90 Hz. review8 measured 89.99–90.04 Hz at 1080 × 2400. |
+| 90 Hz mode | ![Working] | review27 · 27 Dec | The active display mode on December was 1080 × 2400 at 90 Hz. Earlier review8 measurements ranged from 89.99 to 90.04 Hz. |
 | Backlight | ![Worked earlier] | n10 | Brightness control responded. Persistence across a cold start remains open. |
 | Touch input | ![Worked earlier] | Earlier | The STMFTS controller delivered input. Touch accuracy after a 7.4 wake remains open. |
 | Side keys | ![Worked earlier] | Earlier / 20 Dec | Power and volume events worked. The volume keys also entered the bootloader recovery path on 20 December. |
@@ -59,7 +61,7 @@ On 27 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with l
 | Adreno 618 rendering | ![Worked earlier] | review6 | OpenGL ES 3.2 rendered exact flat colors and gradients offscreen before and after one wake. The pixel check was not repeated on review8. |
 | Turnip Vulkan | ![Worked earlier] | 7.3.0-rc5-sm7125 #7 · 4 Dec | Two frames each passed comparison with software rendering under Phosh and directly on the 1080 × 2400 panel at 90 Hz. The later review6 check only enumerated Vulkan 1.3. |
 | GPU after wake | ![Worked earlier] | review6 | No faults in 24 load slots after three suspend-to-idle cycles. The earlier post-wake fault was a test-harness artifact: it followed a debugfs GPU state read during load, with or without sleep. Suspends were 18–20 s. Not rerun on review8. |
-| Venus encoding | ![Working] | review27 · 25 Dec | GStreamer encoded all 600 frames in each of eight synthetic 1080p30 clips using H.264 or HEVC. |
+| Venus encoding | ![Worked earlier] | September · review27 · 25 Dec | GStreamer encoded all 600 frames in each of eight synthetic 1080p30 clips using H.264 or HEVC. |
 | Encoder rate control | ![Partial] | review27 · 25 Dec | Seven of eight clips settled within 15% of target after five seconds. H.264 at a constant 2 Mbit/s delivered 1.55 Mbit/s. A client limit of 49 on the quantizer raised that clip to 1.83 Mbit/s. The default still falls short. |
 | Venus decoding | ![Worked earlier] | review6 | All 60 decoded frames per codec matched software output for H.264 and HEVC. |
 | Video across sleep | ![Worked earlier] | n9 | With a session open, 1,800 frame checks matched across 20 seconds of suspend-to-idle. |
@@ -81,8 +83,8 @@ Two other starts on review27 on 26 December had different outcomes on the camera
 | Main full resolution | ![Partial] | review27 · 27 Dec | After reboot, `a52-photo` with library 8bd7283 and the updated ICP driver saved a native 9248 × 6936 JPEG at 100.127 ms. It decoded. `a52-dng` with 09669f8 saved a metered 10-bit raw file at the same size. Detail and noise need a matched scene. |
 | Rear ultrawide · S5K3L6 | ![Trial only] | 1 Dec | At 4000 × 3000 all 84 measured edges were within one pixel of reference geometry. |
 | Ultrawide viewfinder | ![Trial only] | 1 Dec | The 2000 × 1500 viewfinder passed 49 of 49 edge checks. The uncorrected control missed by up to 34 pixels. The 1080p crop still needs measurement. |
-| Rear depth stream · GC5035 | ![Working] | 27 Dec · review27 | The 48× gain limit caused 52 mismatches in 55 exposure decisions. With driver `008ead9e5`, all 307 decisions matched the reported settings across 300 frames at 1440 × 1080. Earlier tests reached 2592 × 1944 processed and 2600 × 1944 raw. Portrait separation remains untested. |
-| Simultaneous main and depth streams | ![Working] | 27 Dec · review27 | Direct capture delivered 1,000 main and 1,003 depth frames in raw mode. In a separate run both cameras produced 1440 × 1080 previews with statistics at about 30 fps. No sequence gaps or frame errors. |
+| Rear depth stream · GC5035 | ![Working] | 27 Dec · review27 | The December default returned two depth frames. On September the 48× gain limit caused 52 mismatches in 55 exposure decisions. With driver `008ead9e5`, all 307 decisions matched the reported settings across 300 frames at 1440 × 1080. Earlier tests reached 2592 × 1944 processed and 2600 × 1944 raw. Portrait separation remains untested. |
+| Simultaneous main and depth streams | ![Worked earlier] | 27 Dec · review27 | Direct capture delivered 1,000 main and 1,003 depth frames in raw mode. In a separate run both cameras produced 1440 × 1080 previews with statistics at about 30 fps. No sequence gaps or frame errors. |
 | Paired portrait previews | ![Trial only] | 27 Dec · review27, libcamera `51d82ae` | Starting the main sensor first and allowing time for replies cleared the earlier gaps and shutdown errors in one capture. All 61 main and 94 depth exposure decisions matched the reported settings. Estimated first-row exposure midpoints differed by 4.403 ms. Full-size pairing and blur remain untested. |
 | Rear macro · GC5035 | ![Partial] | 5 Dec | Processed 2592 × 1944 test edges passed. The torch exposure step failed. Focus and color at about 4 cm still need a lit subject. |
 | Front · IMX616 | ![Partial] | review27 · 27 Dec | After reboot, `a52-photo` with 8bd7283 and the updated ICP driver saved a native 6528 × 4896 JPEG at 79.986 ms. It decoded. `a52-dng` with 09669f8 saved a metered 10-bit raw file at that size. An earlier pattern lost eight columns. Edge content and orientation remain unchecked. |
@@ -103,16 +105,15 @@ Two other starts on review27 on 26 December had different outcomes on the camera
 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
-| Short frame capture | ![Working] | review27 / a52q13 | Five sensors delivered frames. All five also registered after the sensor update. |
+| Short frame capture | ![Working] | review27 / a52q13wb3 · 27 Dec | Each of five cameras delivered two nonempty viewfinder frames on the December default. No pictures saved. |
 | Software ISP | ![Worked earlier] | review8 | libcamera streamed all five sensors at 640 × 480 through raw capture and the GPU software ISP. Only buffer delivery was checked, not color or sharpness. |
 | Camera app upgrade | ![Trial only] | 0.26.1225.2 · Snapshot 18a0230 · 27 Dec | The December extension isolates six signed libcamera 0.7 modules. On an isolated desktop with a simulated shutter key and test permissions, Snapshot saved a 4624 × 3468 JPEG and resumed the main preview. An older local file hid two preview settings. The photo used a temporary override. All five cameras picked up the installed fix in a separate check. Snapshot capture in the normal December desktop remains open. |
-| Capture after a December boot | ![Trial only] | review27 / a52q13wb3 · 27 Dec | Each of the five cameras delivered two nonempty viewfinder frames on 0.26.1225.2. No images were saved. The earlier 98-frame white balance check and 33-frame A52 Video preview used the December files with September services. |
 | Hardware preview | ![Partial] | review27 / a52q13 | 600 frames at 1920 × 1088 and 150 at 3840 × 2176 ran at 29.99 fps. These were streams, not recordings. |
-| Bayer and image processing | ![Working] | review27 · 27 Dec | Hardware BPS and IPE processed single full-resolution frames from Main and Front with the updated ICP module. The earlier ultrawide output matched the reference with the same input. |
+| Bayer and image processing | ![Worked earlier] | September · review27 · 27 Dec | Hardware BPS and IPE processed single full-resolution frames from Main and Front with the updated ICP module. The earlier ultrawide output matched the reference with the same input. |
 | Image front end comparison | ![Trial only] | 28–29 Oct | In one stable-light comparison against Android, luma differed by 1.1%. Two other attempts had changing light. Lens position and motion were not fully controlled. |
-| Image processor replay | ![Working] | review27 / a52q13 | Ten multi-frame processing steps and the final picture matched the Android reference byte for byte in 863 ms. |
+| Image processor replay | ![Worked earlier] | September · review27 / a52q13 | Ten multi-frame processing steps and the final picture matched the Android reference byte for byte in 863 ms. |
 | Manual white balance | ![Partial] | review27 / a52q13 · 25 Dec | A52 Video supplies the missing main-camera gain curve privately. All five presets reached frame metadata. The 6500 K setting carried through preview and a 98-frame 1080p recording. The temperatures are approximate. Other apps still lack the curve. |
-| Rear white balance timing | ![Working] | review27 / a52q13wb3 · 25 Dec | On a52q13 the image and metadata changed two frames early. After installation, all 45 frames matched the requested settings in the image, ISP acknowledgements and metadata. In a separate 98-frame stream, metadata showed 14 frames per preset and 28 on Auto. |
+| Rear white balance timing | ![Worked earlier] | September · review27 / a52q13wb3 · 25 Dec | On a52q13 the image and metadata changed two frames early. After installation, all 45 frames matched the requested settings in the image, ISP acknowledgements and metadata. In a separate 98-frame stream, metadata showed 14 frames per preset and 28 on Auto. |
 | Consecutive single-frame changes | ![Trial only] | review27 / a52q13wb3 · 25 Dec | A previous trial merged adjacent requests. In an isolated session the revised pipeline delivered all ten alternating single-frame settings within a 45-frame stream. |
 | Automatic image controls | ![Partial] | review27 / a52q13 | Focus used phase data in 595 of 596 decisions. Real-scene sharpness, color and exposure need a lit subject. |
 | Hardware ISP on default | ![Partial] | review27 / a52q13 | Hardware still processing works. Optional IPE preview loses statistics after several starts and can block capture until reboot. It stays off. |
@@ -129,8 +130,8 @@ Two other starts on review27 on 26 December had different outcomes on the camera
 | Ultrawide 16:9 | ![Trial only] | review28 · 25 Dec | The test initially bypassed the camera switch. Selecting its ultrawide input produced 120 frames at 1920 × 1080 from the 4000 × 2256 mode at 30.02 fps. All 120 statistics buffers arrived. |
 | A52 Video app | ![Partial] | review27 / a52q13 · 25 Dec | The launcher opened in headless Phoc. GTK received live viewfinder frames. Closing the window saved 98 frames at 1080p. Hiding the updated window saved 98 at 4K. Both MP4s decoded with AAC. Touch, orientation and real app switching remain open. |
 | Interrupted recording | ![Partial] | review27 / a52q13wb3 / 3eee981 · 25 Dec UTC | The old recorder deleted the capture on a save error in host tests. On the A52 a late filename collision left a private copy. After restarting, the app recovered 65 frames at 1080p and 100 AAC packets. Both tracks decoded. The occupied file survived. Power loss, physical storage faults and touch controls remain untested. |
-| Photo from a 4K clip | ![Working] | review27 / a52q13wb3 / 006fcea · 25 Dec UTC | Under headless Phoc the installed app selected frame 66 of 98 at 2.151 s. The 2160 × 3840 JPEG matched a sequential decode byte for byte. The test used the last clip and temporary storage. Touch, the normal file chooser and gallery visibility remain open. |
-| Lens switching in A52 Video | ![Working] | review27 / a52q13wb3 · 25 Dec UTC | The simple pipeline initially refused the front video format. With the hardware path enabled inside the app, the selected sensor matched at preview and recording after each switch from Main. GTK ran under headless Phoc. |
+| Photo from a 4K clip | ![Worked earlier] | September · review27 / a52q13wb3 / 006fcea · 25 Dec UTC | Under headless Phoc the installed app selected frame 66 of 98 at 2.151 s. The 2160 × 3840 JPEG matched a sequential decode byte for byte. The test used the last clip and temporary storage. Touch, the normal file chooser and gallery visibility remain open. |
+| Lens switching in A52 Video | ![Worked earlier] | September · review27 / a52q13wb3 · 25 Dec UTC | The simple pipeline initially refused the front video format. With the hardware path enabled inside the app, the selected sensor matched at preview and recording after each switch from Main. GTK ran under headless Phoc. |
 | Front 1080p with audio | ![Partial] | review27 / a52q13wb3 · 25 Dec UTC | The app saved 98 frames at 30.23 fps and 151 AAC packets. The command saved 181 frames and 281 AAC packets. Both decoded. Front orientation, color and physical sync need checks. |
 | Ultrawide 1080p with audio | ![Partial] | review27 / a52q13wb3 · 25 Dec UTC | 96 frames at 30.24 fps and 148 AAC packets decoded. The tracks ended 10 ms apart. Distortion correction and stabilization remain open. |
 | Macro 1080p with audio | ![Partial] | review27 / a52q13wb3 · 25 Dec UTC | 97 frames at 30.24 fps and 150 AAC packets decoded. The tracks ended 4 ms apart. Close focus and color need a lit target. |
@@ -155,12 +156,12 @@ Two other starts on review27 on 26 December had different outcomes on the camera
 | Earpiece | ![Partial] | review27 | Call mode selected the earpiece and muted the lower amplifier. No live speech test. |
 | Mic2 capture | ![Worked earlier] | review6 | PipeWire returned 48,000 varying samples. Speech clarity and the other input paths remain open. |
 | Headset jack | ![Detected] | Earlier | Jack support was present. A four-pole headset recording and automatic route switching remain open. |
-| Modem processor | ![Working] | review27 | ModemManager detected the modem and reported the SIM missing. |
+| Modem processor | ![Working] | review27 · 27 Dec | On December, ModemManager detected one modem and reported the SIM missing. |
 | Mobile data | ![Blocked] | No SIM | Registration, IP assignment and sustained transfer require a SIM. |
 | SMS | ![Blocked] | No SIM | Sending and receiving messages remain unverified. |
 | Voice calls | ![Blocked] | review27 | No SIM. Call setup and two-way audio remain unverified. Do not rely on emergency calls. |
-| Voice audio endpoint | ![Working] | review27 · 25 Dec | The installed helper opened one voice session for call mode and closed it on return to HiFi. PipeWire startup opened none. A separate silent test switched all three output routes. |
-| GNSS data access | ![Working] | review27 · 25 Dec | The raw GPS socket now permits root and GeoClue. Permission checks allowed GeoClue and denied an unrelated local account. |
+| Voice audio endpoint | ![Worked earlier] | September · review27 · 25 Dec | The installed helper opened one voice session for call mode and closed it on return to HiFi. PipeWire startup opened none. A separate silent test switched all three output routes. |
+| GNSS data access | ![Worked earlier] | September · review27 · 25 Dec | The raw GPS socket now permits root and GeoClue. Permission checks allowed GeoClue and denied an unrelated local account. |
 | GNSS position fix | ![Partial] | review27 · 26 Dec | In alternating indoor cold starts the old helper timed out three times. The candidate got fixes in 69, 108 and 22 seconds with better reception. After installation and reboot the revised helper got a fix in 48.8 seconds. Outdoor accuracy is unmeasured. |
 | GPS delivery to apps | ![Partial] | review27 · 27 Dec | After reboot with the revised position filter, an isolated GeoClue client received ten fresh updates and none before a valid fix. The first indoor fix took 8.5 s with assistance retained. Location stayed off in Settings. Normal Phosh permissions remain untested. |
 | GNOME Maps | ![Partial] | review27 · 27 Dec | Maps 51.2 could miss movement in a simulation. With the [GeoClue client fix](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#gnome-maps), the app received eleven updates after a normal boot. The first indoor fix took 62.7 s. Three checks found the marker in view at the latest position. This used an isolated desktop without network access. A separate check with December system files loaded the Maps-specific client. Walking and outdoor accuracy remain open. |
@@ -170,15 +171,15 @@ Two other starts on review27 on 26 December had different outcomes on the camera
 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
-| Wi-Fi | ![Working] | review27 | Connected after reboot. The gateway reboot service is disabled. The replacement keeps Bluetooth powered during Wi-Fi recovery. Empty-scan recovery was simulated only. |
+| Wi-Fi | ![Working] | review27 | Connected after the December reboot. The gateway reboot service is disabled. The replacement keeps Bluetooth powered during Wi-Fi recovery. Empty-scan recovery was simulated only. |
 | 5 GHz association | ![Worked earlier] | Earlier | The ath10k driver associated on 5 GHz. Throughput on a sufficiently fast network remains unmeasured. |
-| Bluetooth controller | ![Working] | review27 | 30 power cycles completed with 30 setups and no download errors. A headset remains untested. |
+| Bluetooth controller | ![Worked earlier] | September · review27 | 30 power cycles completed with 30 setups and no download errors. A headset remains untested. |
 | Bluetooth pairing | ![Unverified] | — | No confirmed pairing and reconnection with a peripheral. |
 | Bluetooth LE advertising | ![Partial] | review13 trial · 22 Dec | On n10 the beacon stopped during sleep. With the new opt-in flag, a receiver counted 16 packets during suspend on review13. In a separate run it counted none from the unflagged set. Behavior on the default system remains unverified. |
 | Stereo Bluetooth | ![Blocked] | No headset | Music playback and reconnection need a paired sink. |
 | Hands-free Bluetooth | ![Blocked] | No headset | Duplex headset audio and call switching need a live route. |
 | NFC reader | ![Detected] | review6 | The NFC interface appeared on review6. No tag transaction or card emulation was demonstrated. |
-| USB networking | ![Working] | review27 | SSH over the USB connection reached the phone after the sensor trial boot. |
+| USB networking | ![Working] | review27 · 27 Dec | December left the USB interface down. A local extension restored the missing service. After reboot, SSH reached the phone over the cable while Wi-Fi remained connected. USB host mode is separate. |
 | USB host | ![Fault] | Earlier / review8 | OTG could lose the xHCI controller. review8 includes a fix that disables AutoRetry in host mode. Keyboard and storage transfers with an OTG device are still untested. |
 | USB-C roles | ![Unverified] | — | Both plug orientations, host-to-device transitions and repeated role changes remain unverified. |
 
@@ -186,7 +187,7 @@ Two other starts on review27 on 26 December had different outcomes on the camera
 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
-| Sensor discovery | ![Partial] | review27 / [56cf3cc](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#sensor-discovery) · 27 Dec | The original service initially exposed only proximity. At boot the updated service reported all four capabilities on the first query without a restart. All four returned after the wake test restarted the proxy. The December trial also reported all four at startup. Physical response and uninterrupted resume need separate checks. |
+| Sensor discovery | ![Partial] | review27 / [56cf3cc](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#sensor-discovery) · 27 Dec | The original service initially exposed only proximity. At boot the updated service reported all four capabilities on the first query without a restart. All four returned after the wake test restarted the proxy. The December default also reported all four at startup. Physical response and uninterrupted resume need separate checks. |
 | Accelerometer | ![Partial] | review27 · 25 Dec UTC | After requesting readings, the client received normal orientation and vertical tilt. The firmware still reports a zero matrix. The A52 keeps a separate board correction. Physical turns and automatic rotation in Phosh remain unverified. |
 | Gyroscope | ![Partial] | n9 / review6 | The gyro appeared on review6. Earlier patched sensor software sampled around 100 Hz. A known-angle rotation remains open. |
 | Compass | ![Partial] | review6 | Field readings were available. Heading accuracy remains unverified. |
@@ -199,11 +200,11 @@ Two other starts on review27 on 26 December had different outcomes on the camera
 | Suspend-to-idle | ![Partial] | review27 · 26 Dec | The phone resumed after 14.6 seconds in suspend. The updated optical stabilization driver avoided both regulator warnings. Automatic suspend remains off. |
 | Timed wake | ![Worked earlier] | review6 | The RTC woke the phone after 14.79 seconds. The sensor services were paused for this test. |
 | Sensor streaming across sleep | ![Worked earlier] | n10 | Streaming survived three suspend cycles on n10. The review6 test paused the services instead. |
-| Deep sleep | ![Working] | review27 | 95% deep sleep during one timed suspend with the charger connected. This does not predict overnight drain. |
+| Deep sleep | ![Worked earlier] | September · review27 | 95% deep sleep during one timed suspend with the charger connected. This does not predict overnight drain. |
 | Real-time clock | ![Partial] | review6 | Timed wake worked. Network time and a userspace offset service compensate for the raw clock epoch. |
 | Watchdog | ![Partial] | review27 · 25 Dec | The system manager held the hardware watchdog open with a 30-second timeout during the slot update. Recovery from a deliberate hardware hang remains untested. |
 | SoC temperature | ![Worked earlier] | n10 | TSENS reported temperatures. Throttling limits on 7.4 remain open. |
-| Board thermistors | ![Working] | review27 | The board reported AP 29.3 °C, PA 28.6 °C, Wi-Fi 31.3 °C and battery 25.0 °C. Trip thresholds were not exercised. |
+| Board thermistors | ![Worked earlier] | September · review27 | The board reported AP 29.3 °C, PA 28.6 °C, Wi-Fi 31.3 °C and battery 25.0 °C. Trip thresholds were not exercised. |
 
 ## Processor and buses
 
