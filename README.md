@@ -4,7 +4,7 @@ The **SM-A525F** (Galaxy A52 4G, `a52q`, Snapdragon 720G) boots BengalOS into Ph
 
 **No flashable release yet.** The old partition scripts can erase your data. The A52 5G and A52s use different hardware.
 
-## Hardware support · 26 December 2026
+## Hardware support · 27 December 2026
 
 The default is `7.4.0-sm7125-a52q-review27` with libcamera a52q13wb3 and BengalOS `0.26.0925.2` plus extensions. The [December system](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q) `0.26.1225.2` is installed in the inactive slot. The A52 restored the earlier spare system and then reinstalled the December build. All three files matched after each write.
 
@@ -55,7 +55,7 @@ One of ten boots on 25 December lost all five cameras when the macro sensor time
 | GalaxyCore GC5035, macro | 5 MP close-ups | The 2592 × 1944 test pattern passed. The torch test failed, leaving sharpness at 4 cm unknown. |
 | Sony IMX616 | 32 MP front | review27 saved a 6528 × 4896 raw DNG. An earlier processed pattern lost eight columns. Preview ran for 4,500 frames without gaps at about 15 fps in the dark. |
 
-On 26 December, [a52-dng](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#full-resolution-raw-photos) saved both full-width raw photos on the September system. The files need a raw editor. The usual camera app still lacks full-resolution processing. When asked to enlarge photos, the review27 image processor offered only 4624 × 3468 on Main and 3264 × 2448 on Front. A new [camera library trial](FEATURES.md#cameras) handled larger buffers in simulation.
+On 27 December, [a52-dng](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#full-resolution-raw-photos) metered both shots at preview resolution and saved full-width raw files. The shutter time in each file matched the camera metadata. Metering requires the test phone’s separate camera library. Both files need a raw editor. The usual camera app still lacks full-resolution processing. When asked to enlarge photos, the review27 image processor offered only 4624 × 3468 on Main and 3264 × 2448 on Front. A new [camera library trial](FEATURES.md#cameras) handled larger buffers in simulation.
 
 On 25 December a one-time review28 boot captured 240 front camera frames at 60.06 fps and 1,920 raw main camera frames at 240.59 fps without gaps or errors. The main camera failed at 60 fps with processing enabled. After correcting the test’s camera switch selection, the ultrawide delivered 120 frames at 30.02 fps from its 4000 × 2256 mode. The phone returned to review27.
 
@@ -84,10 +84,10 @@ Each row counts once. One point requires the full function on the default setup.
 | Stock function | Points | What’s missing on Linux |
 | --- | ---: | --- |
 | Main photo | 0.5 | A correctly exposed still of a real subject at the normal resolution. |
-| 64 MP photo | 0.5 | A processed photo with verified exposure and detail. The 9248 × 6936 capture is raw. |
+| 64 MP photo | 0.5 | A processed photo with verified exposure and detail. The metered 9248 × 6936 capture is raw. |
 | Ultrawide photo | 0.5 | Scene color and exposure after the geometry test. |
 | Macro photo | 0.5 | A lit close-up with fine detail in focus. |
-| Front photo | 0.5 | A full-width, processed selfie without the test-pattern crop. |
+| Front photo | 0.5 | A full-width, processed selfie. The metered raw file retains all 6528 columns. |
 | Live preview | 0.5 | Preview switched from Main to Front, Ultra-wide and Macro. Repeated starts with the optional hardware preview can still break capture. |
 | Autofocus | 0.5 | Phase data reached 595 of 596 focus decisions in one test. Focus on a real subject needs a sharpness check. |
 | Optical stabilization | 0.5 | The controller responded to motion. The driver now wakes without power warnings. Blur reduction still needs measurement. |
