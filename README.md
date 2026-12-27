@@ -99,7 +99,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Automatic exposure and white balance | 0.5 | Exposure commands matched frame history. All five manual presets and the return to Auto appeared on the requested frames. Daylight color and repeatable convergence remain open. |
 | Portrait mode | 0 | A depth mask and a finished blurred-background photo. |
 | Flash | 0 | None of three synchronization attempts lit the frame. |
-| HDR | 0 | No demonstrated merge with retained highlight and shadow detail. |
+| HDR | 0 | Both HDR trials in a dark room returned ordinary photos. A real scene with bright and dark areas still needs a successful merge. |
 | Night mode | 0.5 | A52 Photo combined twelve frames after reboot. Shadows remained black. A matched Android Night photo is still missing. |
 | Panorama | 0 | No stitched sweep. |
 | Single Take | 0 | No multi-output capture from one recording. |
