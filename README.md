@@ -23,7 +23,7 @@ The default uses dm-verity to check the read-only `/usr` base. The boot loader i
 | 90 Hz display | ![Working] | The December desktop used 1080 × 2400 at 90 Hz. Switching modes remains untested. |
 | Adreno 618 | ![Worked earlier] | Rendered pixels matched before and after one wake on review6. |
 | Repeated GPU wakes | ![Worked earlier] | review6 had no faults after three wakes. The old fault was caused by the test harness. |
-| A52 Photo | ![Partial] | On December the app combined six frames into a 16 MP HDR JPEG. The test simulated window focus. Earlier Night photos still had dark shadows. Panorama is experimental. |
+| A52 Photo | ![Partial] | On December the app saved 12 MP ultrawide and 5 MP macro photos. Main combined six frames into a 16 MP HDR JPEG. These tests used a private display. Earlier Night photos still had dark shadows. Panorama is experimental. |
 | Snapshot photos and video | ![Partial] | Main saved a 4624 × 3468 JPEG in Photo mode and a 1920 × 1080 JPEG while recording 1080p video with sound at 29.99 fps. Touch and physical lip sync remain untested. |
 | A52 Video | ![Partial] | On December, Main saved 1080p video with sound, Single Take photos and a replay, and silent 4× Hyperlapse. On September, Front, Ultra-wide and Macro also recorded 1080p and Main recorded 4K. The app ran in headless sessions. |
 | Video stabilization | ![Partial] | The optional Gyro mode recorded real camera and gyro input. The phone stayed still and every frame used a center crop. Handheld correction is unverified. |
@@ -52,14 +52,16 @@ One of ten boots on 25 December lost all five cameras when the macro sensor time
 | Sensor | Stock use | Best Linux result so far |
 | --- | --- | --- |
 | Samsung S5KGW1P | 64 MP main, optical stabilization | review27 saved a 9248 × 6936 JPEG and DNG. A 1920 × 1088 stream ran for 600 frames at 29.99 fps. |
-| Samsung S5K3L6 | 12 MP ultrawide | At 4000 × 3000 all 84 measured edges were within a pixel of the reference. The 2000 × 1500 preview passed all 49 checks. |
+| Samsung S5K3L6 | 12 MP ultrawide | A52 Photo saved a 4000 × 3000 JPEG. In a separate trial all 84 measured edges were within a pixel of the reference. The 2000 × 1500 preview passed all 49 checks. |
 | GalaxyCore GC5035, depth | 5 MP portrait depth | On 27 December both cameras streamed together at about 30 fps on review27. An experimental build paired two previews and processed all 155 metering updates. Portrait blur remains untested. |
-| GalaxyCore GC5035, macro | 5 MP close-ups | The 2592 × 1944 test pattern passed. The torch test failed, leaving sharpness at 4 cm unknown. |
+| GalaxyCore GC5035, macro | 5 MP close-ups | A52 Photo saved a 2576 × 1932 JPEG. The earlier torch test failed. Sharpness at 4 cm remains unknown. |
 | Sony IMX616 | 32 MP front | review27 saved a 6528 × 4896 JPEG and DNG. Preview ran for 4,500 frames without gaps at about 15 fps in the dark. |
 
-On 27 December, the test phone saved [full-resolution JPEGs](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#jpeg-photos) from both sensors after a normal reboot. Both files decoded. Each shot used a single full-size sensor frame. The updated image processor driver and separate camera library are installed on the test phone. Snapshot still lacks this mode. For editing, [a52-dng](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#full-resolution-raw-photos) saves metered raw files.
+On 27 December, the test phone saved [full-resolution JPEGs](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#jpeg-photos) from Main and Front after a normal reboot. Both files decoded. Each shot used a single full-size sensor frame. The updated image processor driver and separate camera library are installed on the test phone. Snapshot still lacks this mode. For editing, [a52-dng](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#full-resolution-raw-photos) saves metered raw files.
 
 For a single shot, open **A52 Photo**, choose a mode and tap **Open camera**. Hold the phone upright, tap **Take photo** and keep still until the file is saved. Tap **View photo** to open the saved JPEG in Loupe. The destination is **Pictures → A52 Photo**. The [phone tests](FEATURES.md#cameras) used temporary storage and automated button presses.
+
+Choose **Ultra-wide · 12 MP** to fit more into the frame or **Macro · 5 MP** for close-ups in good light. You can switch lenses while the preview is open.
 
 For a panorama, choose **Main Panorama**, tap **Open camera**, then **Start sweep**. Hold the phone upright and turn slowly in one direction. Tap **Finish** after at least two views register. The first build joined generated views. The current build correctly refused a stationary scene. A handheld sweep still needs testing.
 
@@ -105,8 +107,8 @@ Each row counts once. One point requires the full function on the default setup.
 | --- | ---: | --- |
 | Main photo | 0.5 | The five-frame 16 MP JPEG decoded. Correct exposure on a lit subject remains unverified. |
 | 64 MP photo | 0.5 | Verify exposure and fine detail against Android in the same scene. The native JPEG decoded. |
-| Ultrawide photo | 0.5 | Scene color and exposure after the geometry test. |
-| Macro photo | 0.5 | A lit close-up with fine detail in focus. |
+| Ultrawide photo | 0.5 | The 12 MP JPEG decoded. Check exposure, color and edge geometry on the current app. |
+| Macro photo | 0.5 | The 5 MP JPEG decoded. Check fine detail on a lit subject at about 4 cm. |
 | Front photo | 0.5 | Check edge detail, selfie orientation and daylight color. The JPEG decoded at all 6528 columns. |
 | Live preview | 0.5 | Preview switched from Main to Front, Ultra-wide and Macro. Repeated starts with the optional hardware preview can still break capture. |
 | Autofocus | 0.5 | Phase data reached 595 of 596 focus decisions in one test. Focus on a real subject needs a sharpness check. |
