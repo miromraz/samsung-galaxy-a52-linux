@@ -23,7 +23,7 @@ The default uses dm-verity to check the read-only `/usr` base. The boot loader i
 | 90 Hz display | ![Working] | The December desktop used 1080 × 2400 at 90 Hz. Switching modes remains untested. |
 | Adreno 618 | ![Worked earlier] | Rendered pixels matched before and after one wake on review6. |
 | Repeated GPU wakes | ![Worked earlier] | review6 had no faults after three wakes. The old fault was caused by the test harness. |
-| A52 Photo | ![Partial] | On December the app combined six frames into a 16 MP HDR JPEG. The test simulated window focus. Earlier Night photos still had dark shadows. |
+| A52 Photo | ![Partial] | On December the app combined six frames into a 16 MP HDR JPEG. The test simulated window focus. Earlier Night photos still had dark shadows. Panorama is experimental. |
 | Snapshot photos and video | ![Partial] | Main saved a 4624 × 3468 JPEG in Photo mode and a 1920 × 1080 JPEG while recording 1080p video with sound at 29.99 fps. Touch and physical lip sync remain untested. |
 | A52 Video | ![Partial] | On December, Main saved 1080p video with sound, Single Take photos and silent 4× Hyperlapse. On September, Front, Ultra-wide and Macro also recorded 1080p and Main recorded 4K. The app ran in headless sessions. |
 | Video stabilization | ![Partial] | The optional Gyro mode recorded real camera and gyro input. The phone stayed still and every frame used a center crop. Handheld correction is unverified. |
@@ -59,7 +59,9 @@ One of ten boots on 25 December lost all five cameras when the macro sensor time
 
 On 27 December, the test phone saved [full-resolution JPEGs](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#jpeg-photos) from both sensors after a normal reboot. Both files decoded. Each shot used a single full-size sensor frame. The updated image processor driver and separate camera library are installed on the test phone. Snapshot still lacks this mode. For editing, [a52-dng](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#full-resolution-raw-photos) saves metered raw files.
 
-For a JPEG, open **A52 Photo**, choose a mode and tap **Open camera**. Hold the phone upright, tap **Take photo** and keep still until the file is saved. Tap **View photo** to open the saved JPEG in Loupe. The destination is **Pictures → A52 Photo**. The [phone tests](FEATURES.md#cameras) used temporary storage and automated button presses.
+For a single shot, open **A52 Photo**, choose a mode and tap **Open camera**. Hold the phone upright, tap **Take photo** and keep still until the file is saved. Tap **View photo** to open the saved JPEG in Loupe. The destination is **Pictures → A52 Photo**. The [phone tests](FEATURES.md#cameras) used temporary storage and automated button presses.
+
+For a panorama, choose **Main Panorama**, tap **Open camera**, then **Start sweep**. Hold the phone upright and turn slowly in one direction. Tap **Finish** after at least two views register. The first build joined generated views. The current build correctly refused a stationary scene. A handheld sweep still needs testing.
 
 For a still subject in good light, choose **Main HDR · 16 MP**. The December build saved a 4624 × 3468 JPEG from six frames. Keep the phone steady for several seconds. If the merge fails, the app leaves no file. Try **Main Photo** instead.
 
@@ -114,7 +116,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Flash | 0 | None of three synchronization attempts lit the frame. |
 | HDR | 0.5 | A52 Photo saved a six-frame HDR JPEG. Low-light HDR failed in the dark room. Check motion, shadows and highlights against Android. |
 | Night mode | 0.5 | A52 Photo combined twelve frames after reboot. Shadows remained black. A matched Android Night photo is still missing. |
-| Panorama | 0 | No stitched sweep. |
+| Panorama | 0 | The first build (`8338a7a4`) stitched five simulated views. No real handheld sweep yet. |
 | Single Take | 0.5 | A52 Video saved a clip and selected a frame in color and monochrome. Selection during motion and automatic video edits remain open. |
 | Rear 1080p with sound | 0.5 | On December, Snapshot recorded Main at 29.99 fps with sound and saved a still. A52 Video saved a clip when Photo took focus. Livi honored rotation on a silent test clip. Gyro mode also recorded with sound. Ultrawide, macro and recovery passed on September. Handheld stabilization and physical lip sync remain open. |
 | 4K30 video | 0.5 | Recording with audio and full-size frame extraction passed. Longer clips and image quality remain unverified. |
