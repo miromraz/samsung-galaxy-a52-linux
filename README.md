@@ -8,7 +8,7 @@ The **SM-A525F** (Galaxy A52 4G, `a52q`, Snapdragon 720G) boots BengalOS into Ph
 
 The default is `7.4.0-sm7125-a52q-review27` with libcamera a52q13wb3 and BengalOS `0.26.0925.2` plus extensions. The [December system](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q) `0.26.1225.2` is installed in the inactive slot. The A52 restored the earlier spare system and then reinstalled the December build. All three files matched after each write.
 
-With December’s system files mounted in isolation, each of the five cameras returned two frames and A52 Video received 33 preview frames. The kernel also verified the full spare image through a temporary dm-verity mapping. Maps also loaded its updated location library in isolation. The December system still needs a handset boot and a verified return to September.
+With December’s system files mounted in isolation, each camera returned two frames and A52 Video received 33 preview frames. Snapshot saved a 4624 × 3468 JPEG with temporary camera settings. Maps loaded its updated location library. The kernel verified the spare image through a temporary dm-verity mapping. A December boot and a verified return to September are still pending.
 
 In QEMU, review27 verified the December signature and mounted the system read-only through dm-verity. With a different signing certificate the VM refused the mount and rebooted. A separate boot menu test selected the trial once and returned to the default on restart.
 
