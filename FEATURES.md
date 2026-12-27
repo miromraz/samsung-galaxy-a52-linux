@@ -152,7 +152,8 @@ Two other starts on review27 on 26 December had different outcomes on the camera
 | Voice calls | ![Blocked] | review27 | No SIM. Call setup and two-way audio remain unverified. Do not rely on emergency calls. |
 | Voice audio endpoint | ![Working] | review27 · 25 Dec | The installed helper opened one voice session for call mode and closed it on return to HiFi. PipeWire startup opened none. A separate silent test switched all three output routes. |
 | GNSS data access | ![Working] | review27 · 25 Dec | The raw GPS socket now permits root and GeoClue. Permission checks allowed GeoClue and denied an unrelated local account. |
-| GNSS position fix | ![Partial] | review27 · 26 Dec | In alternating indoor cold starts the old helper timed out three times. The candidate got fixes in 69, 108 and 22 seconds with better reception. After installation and reboot the revised helper got a fix in 48.8 seconds. Location was disabled, so app delivery remains open. Outdoor accuracy is unmeasured. |
+| GNSS position fix | ![Partial] | review27 · 26 Dec | In alternating indoor cold starts the old helper timed out three times. The candidate got fixes in 69, 108 and 22 seconds with better reception. After installation and reboot the revised helper got a fix in 48.8 seconds. Outdoor accuracy is unmeasured. |
+| GPS delivery to apps | ![Partial] | review27 · 27 Dec | After reboot with the revised position filter, an isolated GeoClue client received ten fresh updates and none before a valid fix. The first indoor fix took 8.5 s with assistance retained. Location stayed off in Settings. Normal Phosh permissions and Maps remain untested. |
 | Satellite reception | ![Worked earlier] | review6 | The receiver delivered 280 checksum-valid sentences and saw up to 16 satellites. |
 
 ## Wireless and USB

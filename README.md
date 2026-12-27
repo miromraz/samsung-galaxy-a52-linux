@@ -33,7 +33,7 @@ In QEMU, review27 verified the December signature and mounted the system read-on
 | USB host | ![Fault] | The host controller disappeared in earlier OTG tests. review8 includes a fix that still needs a device test. |
 | Calls, SMS and data | ![Blocked] | No SIM installed. Call mode switched to the earpiece and back in a silent test. |
 | Audio | ![Partial] | The call path switched between earpiece, speaker and headphones. Two-way speech and echo remain untested. |
-| GPS | ![Partial] | After the 26 December update, the modem got an indoor fix in 48.8 seconds from a cold start. Location was off in Settings. App delivery and outdoor accuracy remain open. |
+| GPS | ![Partial] | On 27 December an isolated app received ten GPS updates indoors through GeoClue. Location remains off in Settings. Normal Maps access and outdoor accuracy are unverified. |
 | Fast charging | ![Worked earlier] | An earlier USB PD test peaked at 15.7 W. Samsung rates the phone for up to 25 W. |
 | Suspend-to-idle | ![Partial] | On 26 December the camera restarted after timed wake without the previous power warnings. Automatic suspend is off. |
 | Sensor discovery | ![Partial] | The first query at boot found acceleration, ambient light, proximity and compass. All four were available after the wake test restarted the service. Automatic screen rotation remains unverified. |
