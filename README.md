@@ -23,7 +23,7 @@ The default uses dm-verity to check the read-only `/usr` base. The boot loader i
 | 90 Hz display | ![Working] | The December desktop used 1080 × 2400 at 90 Hz. Switching modes remains untested. |
 | Adreno 618 | ![Worked earlier] | Rendered pixels matched before and after one wake on review6. |
 | Repeated GPU wakes | ![Worked earlier] | review6 had no faults after three wakes. The old fault was caused by the test harness. |
-| A52 Photo | ![Partial] | On December the app saved 12 MP ultrawide and 5 MP macro photos. The ultrawide now uses its lens settings. Main saved a six-frame HDR JPEG. Photo and Pro adjusted brightness. Pro also applied tone settings to live previews and 16 MP JPEGs. The app tests used a private display. Earlier Night photos still had dark shadows. Panorama is experimental. |
+| A52 Photo | ![Partial] | On December the app saved 12 MP ultrawide and 5 MP macro photos. Both used their lens settings. Main saved a six-frame HDR JPEG. Photo and Pro adjusted brightness. Pro also applied tone settings to live previews and 16 MP JPEGs. The app tests used a private display. Earlier Night photos still had dark shadows. Panorama is experimental. |
 | Snapshot photos and video | ![Partial] | Main zoom, rear lens changes and both selfie angles worked with keyboard shortcuts. Main, Front, Ultra-wide and Macro each saved a 1080p still while recording at about 30 fps with sound. Touch and physical lip sync remain untested. |
 | A52 Video | ![Partial] | Main saved a 4K photo during 4K video. Front, Ultra-wide and Macro saved 1080p photos during 1080p video. All four clips had stereo sound. Auto and Night Hyperlapse saved silent 1080p clips on a private display. Hardware decoding now preserves all 12 gray levels in a test clip. |
 | Video stabilization | ![Partial] | The optional Gyro mode recorded real camera and gyro input. The phone stayed still and every frame used a center crop. Handheld correction is unverified. |
@@ -67,7 +67,7 @@ On 27 December, the test phone saved [full-resolution JPEGs](https://github.com/
 
 For a single shot, open **A52 Photo**, choose a mode and tap **Open camera**. Hold the phone upright, tap **Take photo** and keep still until the file is saved. Tap **View photo** to open the saved JPEG in Loupe. The destination is **Pictures → A52 Photo**. The [phone tests](FEATURES.md#cameras) used temporary storage and automated button presses.
 
-Choose **Ultra-wide · 12 MP** to fit more into the frame or **Macro · 5 MP** for close-ups in good light. You can switch lenses while the preview is open. An older camera runtime can skip ultrawide processing. The [updated command](https://github.com/miromraz/bengalos-device-packaging/commit/677634b906efe0197b78a267978c1624160d4c30) refuses to save if that happens.
+Choose **Ultra-wide · 12 MP** to fit more into the frame or **Macro · 5 MP** for close-ups in good light. You can switch lenses while the preview is open. An older camera runtime can skip ultrawide processing. The [updated command](https://github.com/miromraz/bengalos-device-packaging/commit/677634b906efe0197b78a267978c1624160d4c30) refuses to save if that happens. On 27 December, Macro saved a 2576 × 1932 JPEG with the new camera library. Close-up sharpness still needs testing.
 
 For a brighter or darker picture, choose **Main Photo · 16 MP** and adjust **Brightness**. The same setting appears in **Main Pro · 16 MP** when **Shutter** is **Auto**. Both modes share the setting. Choose **0 EV** to return to normal metering.
 
@@ -132,7 +132,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Main photo | 0.5 | Snapshot saved a 1.94× crop for a 1.95× request. Main Photo and Pro responded to ±1 EV. Pro tone adjustments changed the preview and saved 16 MP JPEGs. Check metering, focus and color against Android. |
 | 64 MP photo | 0.5 | Verify exposure and fine detail against Android in the same scene. The native JPEG decoded. |
 | Ultrawide photo | 0.5 | The 12 MP JPEG decoded after the lens processing fix. Check exposure, color and edge geometry on the current app. |
-| Macro photo | 0.5 | The 5 MP JPEG decoded. Check fine detail on a lit subject at about 4 cm. |
+| Macro photo | 0.5 | Macro saved a 5 MP JPEG with multi-pass processing. Check fine detail on a lit subject at about 4 cm. |
 | Front photo | 0.5 | Check edge detail, selfie orientation and daylight color. The native JPEG decoded at all 6528 columns. Snapshot saved both angles at 3264 × 2448. |
 | Live preview | 0.5 | Preview switched from Main to Front, Ultra-wide and Macro. Snapshot resumed preview after saving on each lens. Repeated starts with the optional hardware preview can still break capture. |
 | Autofocus | 0.5 | Phase data reached 595 of 596 focus decisions in one test. Snapshot reported focus after a scan. Sharpness on a real subject needs checking. |
