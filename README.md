@@ -38,7 +38,7 @@ The default uses dm-verity to check the read-only `/usr` base. The boot loader i
 | GPS | ![Partial] | In a private Phosh session on 27 December, Maps showed the phone’s position and hid the marker when Location was switched off. The regular desktop refused access with Location off. The GPS service now stops about five seconds after the last reader leaves. Normal desktop use with Location on, walking and outdoor accuracy remain unverified. |
 | Fast charging | ![Worked earlier] | An earlier USB PD test peaked at 15.7 W. Samsung rates the phone for up to 25 W. |
 | Suspend-to-idle | ![Partial] | On 26 December the camera restarted after timed wake without the previous power warnings. Automatic suspend is off. |
-| Sensors | ![Partial] | The December desktop received compass, light and gyro updates. The service now closes the ear detection device when the last client leaves. Physical near/far response, automatic rotation and continuous readings across sleep remain unverified. |
+| Sensors | ![Partial] | The December desktop received compass, light and gyro updates. The service closes ear detection after the last client leaves. Phosh released a pending request on a simulated hangup. Physical near/far response, rotation and continuous readings across sleep remain unverified. |
 | Ambient light | ![Partial] | The sensor streams but reads zero in the dark. Not checked under light. |
 | Fingerprint reader | ![Unavailable] | The enrollment tools are ready for a test with a finger. Unlocking remains unproven. |
 | System integrity | ![Partial] | December verifies the base system. The boot image and extensions remain unprotected. The A52 update feed returned HTTP 403. |
