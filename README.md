@@ -25,7 +25,7 @@ The default uses dm-verity to check the read-only `/usr` base. The boot loader i
 | Repeated GPU wakes | ![Worked earlier] | review6 had no faults after three wakes. The old fault was caused by the test harness. |
 | A52 Photo | ![Partial] | On December the app combined six frames into a 16 MP HDR JPEG. The test simulated window focus. Earlier Night photos still had dark shadows. |
 | Snapshot photos and video | ![Partial] | Main saved a 4624 × 3468 JPEG in Photo mode and a 1920 × 1080 JPEG while recording 1080p video with sound at 29.99 fps. Touch and physical lip sync remain untested. |
-| A52 Video | ![Partial] | On December, Main saved 1080p video with sound and silent 4× Hyperlapse. On September, Front, Ultra-wide and Macro also recorded 1080p and Main recorded 4K. The app ran in headless sessions. |
+| A52 Video | ![Partial] | On December, Main saved 1080p video with sound, Single Take photos and silent 4× Hyperlapse. On September, Front, Ultra-wide and Macro also recorded 1080p and Main recorded 4K. The app ran in headless sessions. |
 | Video stabilization | ![Partial] | The optional Gyro mode recorded real camera and gyro input. The phone stayed still and every frame used a center crop. Handheld correction is unverified. |
 | Interrupted recording | ![Partial] | On September, after a filename collision, the app recovered a 1080p clip on restart. A damaged or incomplete file may fail recovery. |
 | Photo from 4K video | ![Worked earlier] | On September the app saved a full-size portrait JPEG from a selected frame in temporary storage. |
@@ -45,7 +45,7 @@ The default uses dm-verity to check the read-only `/usr` base. The boot loader i
 
 ## Cameras
 
-**Stock camera coverage is 7.5 of 20 points (37.5%).** This counts demonstrated shooting functions. It does not measure image quality.
+**Stock camera coverage is 8 of 20 points (40%).** This counts demonstrated shooting functions. It does not measure image quality.
 
 One of ten boots on 25 December lost all five cameras when the macro sensor timed out. The [driver change](https://github.com/miromraz/bengalos-device-packaging/blob/main/a52q/kernel/probe.patch) retries a timed-out identification read once. The phone booted with both updated modules and found all five cameras. On 26 December the old and new drivers each registered all five sensors in 20 reloads. No timeout occurred, so the retry itself remains unproven on hardware.
 
@@ -79,6 +79,8 @@ Tap **Play last clip** to open the saved MP4 in Livi. These shortcuts remember t
 
 If an MP4 fails to save, reopen A52 Video, select the unfinished recording by time and lens, then tap [**Recover clip**](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#recover-an-interrupted-recording). The hidden source can include microphone audio from before the first frame. Successful recovery removes it. **Discard…** asks before deleting it.
 
+For a video and photos together, turn on **Single Take** before recording. The app records for about ten seconds with sound, then picks photos from the video. Tap **View best shot** to open its first choice. The photos are in **Pictures → A52 Video**.
+
 For a silent time-lapse, choose **Main → 4×** in A52 Video. Eight seconds of recording produced a two-second 1080p clip. The phone stayed still, so handheld stabilization remains untested.
 
 On 27 December, **Main → Gyro** recorded 1080p with sound on the December default. Choose it in the resolution menu before recording. This experimental mode uses automatic white balance. The app saved a clip after **Stop and save**. The stabilizer produced 103 center crops and no motion corrections. A separate replay matched 33 corrected frames using synthetic motion. Handheld correction and physical lip sync still need testing.
@@ -93,7 +95,7 @@ On Main, A52 Video offers Auto and five approximate white-balance presets on the
 
 ### Stock camera checklist
 
-Each row counts once. One point requires the full function on the default setup. A partial phone result or an earlier success earns half. Failed, untested and offline-only functions score zero. **Fifteen half points, no full points.**
+Each row counts once. One point requires the full function on the default setup. A partial phone result or an earlier success earns half. Failed, untested and offline-only functions score zero. **Sixteen half points, no full points.**
 
 [Samsung’s SM-A525F specifications](https://www.samsung.com/sa_en/business/smartphones/galaxy-a/galaxy-a52-sm-a525fzkhmea/) and [FoneArena’s camera tests](https://www.fonearena.com/blog/337315/samsung-galaxy-a52-review-good-mid-range-samsung-phone.html) describe the stock modes.
 
@@ -113,7 +115,7 @@ Each row counts once. One point requires the full function on the default setup.
 | HDR | 0.5 | A52 Photo saved a six-frame HDR JPEG. Low-light HDR failed in the dark room. Check motion, shadows and highlights against Android. |
 | Night mode | 0.5 | A52 Photo combined twelve frames after reboot. Shadows remained black. A matched Android Night photo is still missing. |
 | Panorama | 0 | No stitched sweep. |
-| Single Take | 0 | No automatic selection of photos and clips from one take. |
+| Single Take | 0.5 | A52 Video saved a clip and selected a frame in color and monochrome. Selection during motion and automatic video edits remain open. |
 | Rear 1080p with sound | 0.5 | On December, Snapshot recorded Main at 29.99 fps with sound and saved a still. A52 Video saved a clip when Photo took focus. Livi honored rotation on a silent test clip. Gyro mode also recorded with sound. Ultrawide, macro and recovery passed on September. Handheld stabilization and physical lip sync remain open. |
 | 4K30 video | 0.5 | Recording with audio and full-size frame extraction passed. Longer clips and image quality remain unverified. |
 | Super Steady | 0 | Ultrawide recording works without stabilization. Super Steady remains open. |
