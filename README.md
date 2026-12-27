@@ -52,7 +52,7 @@ One of ten boots on 25 December lost all five cameras when the macro sensor time
 | --- | --- | --- |
 | Samsung S5KGW1P | 64 MP main, optical stabilization | review27 saved a 9248 × 6936 JPEG and DNG. A 1920 × 1088 stream ran for 600 frames at 29.99 fps. |
 | Samsung S5K3L6 | 12 MP ultrawide | At 4000 × 3000 all 84 measured edges were within a pixel of the reference. The 2000 × 1500 preview passed all 49 checks. |
-| GalaxyCore GC5035, depth | 5 MP portrait depth | 2600 × 1944 raw and 2592 × 1944 processed. The final 9,000 frames averaged 30.022 fps with no gaps. |
+| GalaxyCore GC5035, depth | 5 MP portrait depth | On 27 December the updated driver on review27 delivered 300 frames at 1440 × 1080 with no exposure mismatches. Portrait separation remains untested. |
 | GalaxyCore GC5035, macro | 5 MP close-ups | The 2592 × 1944 test pattern passed. The torch test failed, leaving sharpness at 4 cm unknown. |
 | Sony IMX616 | 32 MP front | review27 saved a 6528 × 4896 JPEG and DNG. Preview ran for 4,500 frames without gaps at about 15 fps in the dark. |
 

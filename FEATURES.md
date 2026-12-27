@@ -18,7 +18,7 @@ On 27 December 2026 the Galaxy A52 4G booted `7.4.0-sm7125-a52q-review27` with l
 | --- | --- | --- | --- |
 | Boot chain | ![Working] | review27 | Samsung loader → U-Boot → systemd-boot → Linux → Phosh. Boot confirmed on 25 December. |
 | CPU cores | ![Worked earlier] | review6 | All eight cores came online during the default boot. |
-| Module integrity | ![Working] | review27 · 25 Dec | All 819 installed review27 modules matched the December image by SHA-256. This checks file contents only. |
+| Module integrity | ![Worked earlier] | review27 · 25 Dec | All 819 installed modules matched the December image by SHA-256 on 25 December. The active system has since received new image processor and GC5035 modules. The spare image is unchanged. |
 | BengalOS upgrade | ![Partial] | review27 · 25 Dec | The A52 runs 0.26.0925.2. The updater installed 0.26.1225.2 in the spare slot. All three files matched the build and the system mounted read-only. The active partitions and boot files retained their hashes. The spare system has yet to boot. |
 | Spare slot recovery | ![Working] | review27 · 25 Dec | The A52 restored 0.26.1210.2 and then reinstalled 0.26.1225.2 in the inactive slot. Each time all three payloads matched the build and the system mounted read-only. This checks file restoration. Recovery after a failed boot still needs testing. |
 | Partition read-only flags | ![Working] | review27 · 25 Dec | The first installation left GPT bit 60 clear. With explicit local transfer settings, the phone set it on all three spare partitions in both partition tables during restore and reinstallation. This flag does not verify system contents at boot. |
@@ -78,7 +78,7 @@ Two other starts on review27 on 26 December had different outcomes on the camera
 | Main full resolution | ![Partial] | review27 · 27 Dec | After reboot, `a52-photo` with library 8bd7283 and the updated ICP driver saved a native 9248 × 6936 JPEG at 100.127 ms. It decoded. `a52-dng` with 09669f8 saved a metered 10-bit raw file at the same size. Detail and noise need a matched scene. |
 | Rear ultrawide · S5K3L6 | ![Trial only] | 1 Dec | At 4000 × 3000 all 84 measured edges were within one pixel of reference geometry. |
 | Ultrawide viewfinder | ![Trial only] | 1 Dec | The 2000 × 1500 viewfinder passed 49 of 49 edge checks. The uncorrected control missed by up to 34 pixels. The 1080p crop still needs measurement. |
-| Rear depth · GC5035 | ![Worked earlier] | 27 Nov | 2592 × 1944 processed and 2600 × 1944 raw. The last 9,000 of 9,600 frames averaged 30.022 fps with zero gaps. Portrait separation remains untested. |
+| Rear depth stream · GC5035 | ![Working] | 27 Dec · review27 | The 48× gain limit caused 52 mismatches in 55 exposure decisions. With driver `008ead9e5`, all 307 decisions matched the reported settings across 300 frames at 1440 × 1080. Earlier tests reached 2592 × 1944 processed and 2600 × 1944 raw. Portrait separation remains untested. |
 | Rear macro · GC5035 | ![Partial] | 5 Dec | Processed 2592 × 1944 test edges passed. The torch exposure step failed. Focus and color at about 4 cm still need a lit subject. |
 | Front · IMX616 | ![Partial] | review27 · 27 Dec | After reboot, `a52-photo` with 8bd7283 and the updated ICP driver saved a native 6528 × 4896 JPEG at 79.986 ms. It decoded. `a52-dng` with 09669f8 saved a metered 10-bit raw file at that size. An earlier pattern lost eight columns. Edge content and orientation remain unchecked. |
 | Front preview endurance | ![Partial] | 12 Dec trial | 4,500 frames without gaps in 299.3 seconds. Long exposures in darkness held preview to about 15 fps. Daylight 30 fps remains open. |
@@ -262,7 +262,7 @@ Two other starts on review27 on 26 December had different outcomes on the camera
 - **Offline only** — Only a build, simulation or off-device check is available.
 - **Unverified** — The records do not establish whether the feature works. A dash means no relevant build was identified.
 
-Results from one device through 26 December 2026. Compiled with AI assistance from test records. [Source and recovery notes](README.md#installation-and-recovery)
+Results from one device through 27 December 2026. Compiled with AI assistance from test records. [Source and recovery notes](README.md#installation-and-recovery)
 
 [Working]: assets/status/working.svg
 [Partial]: assets/status/partial.svg
