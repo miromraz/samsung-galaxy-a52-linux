@@ -74,12 +74,12 @@ Two other starts on review27 on 26 December had different outcomes on the camera
 | Rear main · S5KGW1P | ![Partial] | review27 · 26 Dec | Processed stills and 1080p video work. On review8 only 10 of 32 starts with 4624 × 3468 color bars succeeded before the cameras stopped responding. No equivalent startup test on review27. |
 | Low-light enlargement · main and front | ![Offline only] | 26 Dec · libcamera 97f1d55 | ARM64 simulation exercised three- and five-frame merges, single-frame fallback, front size changes and rejection of short frames. On the phone, review27 offered only 4624 × 3468 and 3264 × 2448 for these inputs. The trial correctly hid both larger sizes. |
 | Main wide crop | ![Trial only] | 7 Nov | Eight raw 4624 × 2604 frames ran at about 30 fps. This checked transport at 16:9. |
-| Main full resolution | ![Partial] | review27 · 27 Dec | `a52-dng` with library 09669f8 saved a 10-bit 9248 × 6936 DNG. The shutter time matched the metered 100.127 ms. The usual processing path limits raw capture to 4624 × 3468. An experimental kernel passed 225 ARM64 QEMU tests. Native full-size processing still needs a phone test. |
+| Main full resolution | ![Partial] | review27 · 27 Dec | After reboot, `a52-photo` with library 8bd7283 and the updated ICP driver saved a native 9248 × 6936 JPEG at 100.127 ms. It decoded. `a52-dng` with 09669f8 saved a metered 10-bit raw file at the same size. Detail and noise need a matched scene. |
 | Rear ultrawide · S5K3L6 | ![Trial only] | 1 Dec | At 4000 × 3000 all 84 measured edges were within one pixel of reference geometry. |
 | Ultrawide viewfinder | ![Trial only] | 1 Dec | The 2000 × 1500 viewfinder passed 49 of 49 edge checks. The uncorrected control missed by up to 34 pixels. The 1080p crop still needs measurement. |
 | Rear depth · GC5035 | ![Worked earlier] | 27 Nov | 2592 × 1944 processed and 2600 × 1944 raw. The last 9,000 of 9,600 frames averaged 30.022 fps with zero gaps. Portrait separation remains untested. |
 | Rear macro · GC5035 | ![Partial] | 5 Dec | Processed 2592 × 1944 test edges passed. The torch exposure step failed. Focus and color at about 4 cm still need a lit subject. |
-| Front · IMX616 | ![Partial] | review27 · 27 Dec | `a52-dng` with library 09669f8 saved a 10-bit 6528 × 4896 DNG. The shutter time matched the metered 79.986 ms. Processing an earlier test pattern cropped the width to 6520 or 3256 pixels in the two largest modes. |
+| Front · IMX616 | ![Partial] | review27 · 27 Dec | After reboot, `a52-photo` with 8bd7283 and the updated ICP driver saved a native 6528 × 4896 JPEG at 79.986 ms. It decoded. `a52-dng` with 09669f8 saved a metered 10-bit raw file at that size. An earlier pattern lost eight columns. Edge content and orientation remain unchecked. |
 | Front preview endurance | ![Partial] | 12 Dec trial | 4,500 frames without gaps in 299.3 seconds. Long exposures in darkness held preview to about 15 fps. Daylight 30 fps remains open. |
 | Front restart fault | ![Fault] | 12 Dec trial | Switching from two libcamera sizes to direct raw capture caused empty frames and a memory fault in three of six boot cycles. Recovery required rebooting. That sequence has not been rerun on review8. |
 
@@ -102,7 +102,7 @@ Two other starts on review27 on 26 December had different outcomes on the camera
 | Camera app upgrade | ![Trial only] | 0.26.1225.2 · 25 Dec | The first check exposed incompatible libcamera 0.8 modules. The December extension now isolates the six signed 0.7 modules. The camera tool and the PipeWire and GStreamer plugins resolved 0.7. A December desktop session and Snapshot capture remain untested. |
 | Capture with December system files | ![Trial only] | review27 / a52q13wb3 · 25 Dec | With the spare system mounted in isolation, all five sensors delivered two frames each. White balance metadata matched the 98-frame script. A52 Video received 33 off-screen preview frames. September services remained active. |
 | Hardware preview | ![Partial] | review27 / a52q13 | 600 frames at 1920 × 1088 and 150 at 3840 × 2176 ran at 29.99 fps. These were streams, not recordings. |
-| Bayer and image processing | ![Working] | review27 | Hardware BPS and IPE processed stills. The ultrawide result matched the reference with the same input. |
+| Bayer and image processing | ![Working] | review27 · 27 Dec | Hardware BPS and IPE processed single full-resolution frames from Main and Front with the updated ICP module. The earlier ultrawide output matched the reference with the same input. |
 | Image front end comparison | ![Trial only] | 28–29 Oct | In one stable-light comparison against Android, luma differed by 1.1%. Two other attempts had changing light. Lens position and motion were not fully controlled. |
 | Image processor replay | ![Working] | review27 / a52q13 | Ten multi-frame processing steps and the final picture matched the Android reference byte for byte in 863 ms. |
 | Manual white balance | ![Partial] | review27 / a52q13 · 25 Dec | A52 Video supplies the missing main-camera gain curve privately. All five presets reached frame metadata. The 6500 K setting carried through preview and a 98-frame 1080p recording. The temperatures are approximate. Other apps still lack the curve. |
@@ -164,7 +164,7 @@ Two other starts on review27 on 26 December had different outcomes on the camera
 | 5 GHz association | ![Worked earlier] | Earlier | The ath10k driver associated on 5 GHz. Throughput on a sufficiently fast network remains unmeasured. |
 | Bluetooth controller | ![Working] | review27 | 30 power cycles completed with 30 setups and no download errors. A headset remains untested. |
 | Bluetooth pairing | ![Unverified] | — | No confirmed pairing and reconnection with a peripheral. |
-| Bluetooth LE advertising | ![Fault] | n10 | On 17 December the beacon worked while awake. Suspend disabled all advertising sets. No packets were observed during sleep. |
+| Bluetooth LE advertising | ![Partial] | review13 trial · 22 Dec | On n10 the beacon stopped during sleep. With the new opt-in flag, a receiver counted 16 packets during suspend on review13. In a separate run it counted none from the unflagged set. Behavior on the default system remains unverified. |
 | Stereo Bluetooth | ![Blocked] | No headset | Music playback and reconnection need a paired sink. |
 | Hands-free Bluetooth | ![Blocked] | No headset | Duplex headset audio and call switching need a live route. |
 | NFC reader | ![Detected] | review6 | The NFC interface appeared on review6. No tag transaction or card emulation was demonstrated. |
