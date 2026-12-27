@@ -34,7 +34,7 @@ The default uses dm-verity to check the read-only `/usr` base. The boot loader i
 | Compute DSP | ![Fault] | Repeated process creation can stall the processor. Recovery reset the phone on review26. |
 | USB host | ![Fault] | The host controller disappeared in earlier OTG tests. review8 includes a fix that still needs a device test. |
 | Calls, SMS and data | ![Blocked] | No SIM installed. Call setup and two-way speech remain untested. |
-| Audio | ![Partial] | After a muted hang-up, the next voice session stayed muted until explicitly unmuted. Desktop audio returned to Mic2. Calls and Phosh synchronized controls on an isolated display with simulated replies. The live lock screen and two-way speech remain untested. |
+| Audio | ![Partial] | After a muted hang-up, the next voice session stayed muted until explicitly unmuted. Desktop audio returned to Mic2. In a separate test with simulated audio, both Calls and Phosh showed Mute on when the second call started. The live lock screen and two-way speech remain untested. |
 | GPS | ![Partial] | In a private Phosh session on 27 December, Maps showed the phone’s position and hid the marker when Location was switched off. The regular desktop refused access with Location off. The GPS service now stops about five seconds after the last reader leaves. Normal desktop use with Location on, walking and outdoor accuracy remain unverified. |
 | Fast charging | ![Worked earlier] | An earlier USB PD test peaked at 15.7 W. Samsung rates the phone for up to 25 W. |
 | Suspend-to-idle | ![Partial] | On 26 December the camera restarted after timed wake without the previous power warnings. Automatic suspend is off. |
