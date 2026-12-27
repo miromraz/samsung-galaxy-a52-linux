@@ -23,7 +23,7 @@ In QEMU, review27 verified the December signature and mounted the system read-on
 | 90 Hz display | ![Working] | review27 measured 90 Hz. Switching modes remains untested. |
 | Adreno 618 | ![Worked earlier] | Rendered pixels matched before and after one wake on review6. |
 | Repeated GPU wakes | ![Worked earlier] | review6 had no faults after three wakes. The old fault was caused by the test harness. |
-| A52 Photo | ![Partial] | After showing both previews, the app saved a 32 MP front JPEG. The test simulated window focus. |
+| A52 Photo | ![Partial] | The app saved a 32 MP front JPEG and a 16 MP rear Night JPEG. The tests simulated window focus. Shadows remained dark. |
 | A52 Video | ![Partial] | The app recorded 1080p with sound on the main, front, ultrawide and macro cameras. Main also recorded 4K. The controls ran in a headless session. |
 | Video stabilization | ![Trial only] | A separate trial saved a live clip with gyro data. The stationary phone used a center crop throughout. A52 Video still records without stabilization. |
 | Interrupted recording | ![Partial] | After a filename collision the app recovered a 1080p clip on restart. A damaged or incomplete file may fail recovery. |
@@ -56,9 +56,11 @@ One of ten boots on 25 December lost all five cameras when the macro sensor time
 | GalaxyCore GC5035, macro | 5 MP close-ups | The 2592 × 1944 test pattern passed. The torch test failed, leaving sharpness at 4 cm unknown. |
 | Sony IMX616 | 32 MP front | review27 saved a 6528 × 4896 JPEG and DNG. Preview ran for 4,500 frames without gaps at about 15 fps in the dark. |
 
-On 27 December, the test phone saved [full-resolution JPEGs](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#full-resolution-jpeg-photos) from both sensors after a normal reboot. Both files decoded. Each shot used a single full-size sensor frame. The updated image processor driver and separate camera library are installed on the test phone. Snapshot still lacks this mode. For editing, [a52-dng](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#full-resolution-raw-photos) saves metered raw files.
+On 27 December, the test phone saved [full-resolution JPEGs](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#jpeg-photos) from both sensors after a normal reboot. Both files decoded. Each shot used a single full-size sensor frame. The updated image processor driver and separate camera library are installed on the test phone. Snapshot still lacks this mode. For editing, [a52-dng](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#full-resolution-raw-photos) saves metered raw files.
 
-For a JPEG, open **A52 Photo**, choose **Main** or **Front** and tap **Open camera**. Hold the phone upright, tap **Take photo** and keep still until the file is saved. The destination is **Pictures → A52 Photo**. The [phone test](FEATURES.md#cameras) used temporary storage and automated button presses.
+For a JPEG, open **A52 Photo**, choose a mode and tap **Open camera**. Hold the phone upright, tap **Take photo** and keep still until the file is saved. The destination is **Pictures → A52 Photo**. The [phone tests](FEATURES.md#cameras) used temporary storage and automated button presses.
+
+For a dim scene, try **Main Photo · 16 MP** or **Main Night · 16 MP**. On the test phone Photo combined five frames and Night combined twelve. Both used 250.33 ms per frame without flash. Both images were very dark. Main at 64 MP remains the default.
 
 On 25 December a one-time review28 boot captured 240 front camera frames at 60.06 fps and 1,920 raw main camera frames at 240.59 fps without gaps or errors. The main camera failed at 60 fps with processing enabled. After correcting the test’s camera switch selection, the ultrawide delivered 120 frames at 30.02 fps from its 4000 × 2256 mode. The phone returned to review27.
 
@@ -86,7 +88,7 @@ Each row counts once. One point requires the full function on the default setup.
 
 | Stock function | Points | What’s missing on Linux |
 | --- | ---: | --- |
-| Main photo | 0.5 | A correctly exposed still of a real subject at the normal resolution. |
+| Main photo | 0.5 | The five-frame 16 MP JPEG decoded. Correct exposure on a lit subject remains unverified. |
 | 64 MP photo | 0.5 | Verify exposure and fine detail against Android in the same scene. The native JPEG decoded. |
 | Ultrawide photo | 0.5 | Scene color and exposure after the geometry test. |
 | Macro photo | 0.5 | A lit close-up with fine detail in focus. |
@@ -98,7 +100,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Portrait mode | 0 | A depth mask and a finished blurred-background photo. |
 | Flash | 0 | None of three synchronization attempts lit the frame. |
 | HDR | 0 | No demonstrated merge with retained highlight and shadow detail. |
-| Night mode | 0.5 | A trial selected twelve frames for Night mode. Brightness varied between captures and there is no matched Android Night photo. Off by default. |
+| Night mode | 0.5 | A52 Photo combined twelve frames after reboot. Shadows remained black. A matched Android Night photo is still missing. |
 | Panorama | 0 | No stitched sweep. |
 | Single Take | 0 | No multi-output capture from one recording. |
 | Rear 1080p with sound | 0.5 | Main, ultrawide and macro recorded with audio. Main also recovered a clip after a filename collision. A live trial saved all 72 frames after a conversion fix. Handheld stabilization and physical lip sync remain open. |
