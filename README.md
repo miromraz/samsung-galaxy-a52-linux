@@ -24,12 +24,12 @@ The default uses dm-verity to check the read-only `/usr` base. The boot loader i
 | Adreno 618 | ![Worked earlier] | Rendered pixels matched before and after one wake on review6. |
 | Repeated GPU wakes | ![Worked earlier] | review6 had no faults after three wakes. The old fault was caused by the test harness. |
 | A52 Photo | ![Partial] | On December the app combined six frames into a 16 MP HDR JPEG. The test simulated window focus. Earlier Night photos still had dark shadows. |
-| Snapshot video | ![Partial] | December recorded 1080p with microphone audio. After a timing fix the tracks ended 3 ms apart. Five frame gaps exceeded 50 ms. |
+| Snapshot photos and video | ![Partial] | Main saved a 4624 × 3468 JPEG in Photo mode and a 1920 × 1080 JPEG while recording 1080p video with sound at 29.99 fps. Touch and physical lip sync remain untested. |
 | A52 Video | ![Partial] | December saved 1080p video with sound from Main. On September, Front, Ultra-wide and Macro also recorded 1080p and Main recorded 4K. The app ran in headless sessions. |
 | Video stabilization | ![Partial] | The optional Gyro mode recorded real camera and gyro input. The phone stayed still and every frame used a center crop. Handheld correction is unverified. |
 | Interrupted recording | ![Partial] | On September, after a filename collision, the app recovered a 1080p clip on restart. A damaged or incomplete file may fail recovery. |
 | Photo from 4K video | ![Worked earlier] | On September the app saved a full-size portrait JPEG from a selected frame in temporary storage. |
-| H.264 and HEVC | ![Partial] | On review27 both encoded 1080p30. H.264 missed the 2 Mbit/s target. Hardware decoding matched software on review6. |
+| H.264 and HEVC | ![Partial] | December recorded Main in H.264 at 29.99 fps. September encoded both formats at 1080p30 with synthetic input. H.264 missed the 2 Mbit/s target. Hardware decoding matched software on review6. |
 | Wi-Fi and USB networking | ![Working] | Both connected on December after the missing USB network service was restored. Losing the Wi-Fi gateway no longer triggers a reboot. |
 | Compute DSP | ![Fault] | Repeated process creation can stall the processor. Recovery reset the phone on review26. |
 | USB host | ![Fault] | The host controller disappeared in earlier OTG tests. review8 includes a fix that still needs a device test. |
@@ -69,9 +69,9 @@ On 25 December a one-time review28 boot captured 240 front camera frames at 60.0
 
 On 25 December the [command-line recorder](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#record-a-short-rear-camera-clip) saved five-second rear-camera MP4s on review27 at 1080p and 4K. Both decoded with microphone audio. The tracks ended within 3 ms of each other. Physical lip sync is unverified.
 
-On 27 December, Snapshot saved a 1920 × 1080 JPEG during a silent main-camera recording. The decoder skipped the last of 205 frames. After the timing fix staged for December, all 118 frames of a new clip decoded. A separate hardware encoder trial reached 29.99 fps with 16 camera buffers. All 271 frames decoded. These tests used December’s files in an isolated session on review27. The hardware encoder recorded without sound.
+On 27 December, Snapshot 3f28c947 on the December system recorded Main at 1080p in 16∶9 with hardware encoding and the microphone enabled. All 219 H.264 frames decoded at 29.99 fps. The longest interval was 33.67 ms. The audio track ended 12 ms after video. An earlier build’s audio ended 218 ms early.
 
-On the December system, Snapshot recorded 1080p with microphone audio through the desktop services. The first clip’s sound ended 218 ms early. The fix uses the first video frame with microphone coverage as the timing reference for both tracks. In the corrected clip, all 208 frames decoded and the tracks ended 3 ms apart. The app ran on a virtual display with simulated keys. The longest frame gap was 67 ms. Physical lip sync and touch controls still need testing.
+For a photo during recording, use **Shift+T**. The test saved a 1920 × 1080 JPEG before recording stopped. In a separate test, switching from video preview back to Photo mode restored the larger size. Snapshot saved a 4624 × 3468 JPEG and resumed preview. Both tests used desktop services on the phone with temporary settings and simulated keys on a virtual display. Hardware encoding is now enabled for the phone’s desktop account. Physical lip sync and touch controls still need testing.
 
 The separate [A52 Video app](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#a52-video) is installed for the current user. Choose **Main**, **Front**, **Ultra-wide** or **Macro**, open the camera, then tap **Record**. You can change cameras during preview. All four offer 1080p. Main also offers 4K. Hold the phone upright and tap **Stop and save** before switching apps. The live preview and save controls ran on the handset in a headless session. Physical touch, orientation and switching apps still need testing.
 
@@ -110,7 +110,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Night mode | 0.5 | A52 Photo combined twelve frames after reboot. Shadows remained black. A matched Android Night photo is still missing. |
 | Panorama | 0 | No stitched sweep. |
 | Single Take | 0 | No automatic selection of photos and clips from one take. |
-| Rear 1080p with sound | 0.5 | On December, Snapshot and A52 Video’s Gyro mode recorded Main with audio. Ultrawide, macro and recovery passed on September. Handheld stabilization and physical lip sync remain open. |
+| Rear 1080p with sound | 0.5 | On December, Snapshot recorded Main at 29.99 fps with sound and saved a still. A52 Video’s Gyro mode also recorded with sound. Ultrawide, macro and recovery passed on September. Handheld stabilization and physical lip sync remain open. |
 | 4K30 video | 0.5 | Recording with audio and full-size frame extraction passed. Longer clips and image quality remain unverified. |
 | Super Steady | 0 | Ultrawide recording works without stabilization. Super Steady remains open. |
 | Slow motion | 0.5 | review28 captured 1,920 raw frames at 240.59 fps. A processed recording and slow playback remain open. |
