@@ -24,7 +24,7 @@ The default uses dm-verity to check the read-only `/usr` base. The boot loader i
 | Adreno 618 | ![Worked earlier] | Rendered pixels matched before and after one wake on review6. |
 | Repeated GPU wakes | ![Worked earlier] | review6 had no faults after three wakes. The old fault was caused by the test harness. |
 | A52 Photo | ![Partial] | On December the app saved 12 MP ultrawide and 5 MP macro photos. Main saved a six-frame HDR JPEG. Photo and Pro adjusted brightness. Pro also applied tone settings to live previews and 16 MP JPEGs. The app tests used a private display. Earlier Night photos still had dark shadows. Panorama is experimental. |
-| Snapshot photos and video | ![Partial] | Main zoom, rear lens changes and both selfie angles worked with keyboard shortcuts. Main saved a 1080p still while recording at 29.99 fps with sound. Touch and physical lip sync remain untested. |
+| Snapshot photos and video | ![Partial] | Main zoom, rear lens changes and both selfie angles worked with keyboard shortcuts. Main and Front each saved a 1080p still while recording at about 30 fps with sound. Touch and physical lip sync remain untested. |
 | A52 Video | ![Partial] | On December, Main saved 1080p video with sound, Single Take photos and a replay, and silent 4× Hyperlapse. On September, Front, Ultra-wide and Macro also recorded 1080p and Main recorded 4K. The app ran in headless sessions. |
 | Video stabilization | ![Partial] | The optional Gyro mode recorded real camera and gyro input. The phone stayed still and every frame used a center crop. Handheld correction is unverified. |
 | Interrupted recording | ![Partial] | On September, after a filename collision, the app recovered a 1080p clip on restart. A damaged or incomplete file may fail recovery. |
@@ -83,7 +83,9 @@ In **Snapshot** photo mode, press **L** to cycle through the rear lenses. With t
 
 On 27 December, Snapshot 3f28c947 on the December system recorded Main at 1080p in 16∶9 with hardware encoding and the microphone enabled. All 219 H.264 frames decoded at 29.99 fps. The longest interval was 33.67 ms. The audio track ended 12 ms after video. An earlier build’s audio ended 218 ms early.
 
-For a photo during recording, use **Shift+T**. The test saved a 1920 × 1080 JPEG before recording stopped. In a separate test, switching from video preview back to Photo mode restored the larger size. Snapshot saved a 4624 × 3468 JPEG and resumed preview. Both tests used desktop services on the phone with temporary settings and simulated keys on a virtual display. Hardware encoding is now enabled for the phone’s desktop account. Physical lip sync and touch controls still need testing.
+Front initially recorded at 14.16 fps. Later on 27 December, Snapshot 26b42c2e used the hardware encoder for Front on the same system. The 1080p clip with sound decoded at 30.00 fps. Switching to Photo while recording finished the clip and restored the front preview.
+
+For a photo during recording, use **Shift+T**. Main and Front each saved a 1920 × 1080 JPEG before recording stopped. In a separate test, switching from video preview back to Photo mode restored the larger size. Snapshot saved a 4624 × 3468 JPEG and resumed preview. These tests used desktop services on the phone with temporary settings and simulated keys on a virtual display. Hardware encoding is now enabled for the phone’s desktop account. Physical lip sync and touch controls still need testing.
 
 The separate [A52 Video app](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#a52-video) is installed for the current user. Choose **Main**, **Front**, **Ultra-wide** or **Macro**, open the camera, then tap **Record**. You can change cameras during preview. All four offer 1080p. Main also offers 4K. Hold the phone upright and tap **Stop and save** before switching apps. In a private desktop session on 27 December, switching to A52 Photo automatically saved a 1080p clip with sound. The microphone returned to idle. After the save, Photo could open the camera. Both apps left the camera off when focus returned. That recording preceded a [startup fix](https://github.com/miromraz/bengalos-device-packaging/commit/5aa58847df11adee6011e7ef6d6f497a28de78d0). With startup deliberately delayed, both updated apps cancelled when another window took focus. Touch, physical orientation and screen locking during capture still need testing.
 
@@ -143,7 +145,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Hardware front end (IFE) | review27 handled the viewfinder. The optional IPE preview loses metering statistics after several starts and stays off. |
 | Bayer processor and image processing engine (BPS, IPE) | The ultrawide output and all ten multi-frame processing steps matched Android byte for byte with identical inputs. Live scenes still need a comparison. |
 | Noise reduction, sharpening and tone mapping | No isolated comparison of moving detail, shadow noise or highlight clipping. |
-| Video codec | Venus encoded H.264 at 1080p from four cameras and at 4K from Main. The HEVC encoder test used synthetic input. |
+| Video codec | Venus encoded H.264 at 1080p from four cameras and at 4K from Main. Snapshot used Venus for 1080p with sound on Main and Front. The HEVC encoder test used synthetic input. |
 
 The [stock comparison](STOCK.md#cameras) covers two reported limits of Samsung’s app. The reviewed Pro mode lacked RAW export, and backlit pictures lost detail. Linux offers direct raw access. Whether it handles that backlit scene better is still unknown.
 
