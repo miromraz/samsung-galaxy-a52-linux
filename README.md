@@ -26,7 +26,7 @@ The updater now recognizes both installed systems and protects them from replace
 | 90 Hz display | ![Working] | The December desktop used 1080 × 2400 at 90 Hz. 60 Hz can be selected too, since 29 December. |
 | Adreno 618 | ![Worked earlier] | Rendered pixels matched before and after one wake on review6. |
 | Repeated GPU wakes | ![Worked earlier] | review6 had no faults after three wakes. The old fault was caused by the test harness. |
-| A52 Photo | ![Partial] | All lenses now take photos without restarting the camera. In the installed app a photo was ready 1.4 to 3.8 s after the press and a Night photo after 4.4 s. Night also saves in good light. On December the app saved 12 MP ultrawide and 5 MP macro photos. Both used their lens settings. Main saved a six-frame HDR JPEG. Photo and Pro adjusted brightness. Pro also applied tone settings to live previews and 16 MP JPEGs. The app tests used a private display. Earlier Night photos still had dark shadows. Panorama is experimental. |
+| A52 Photo | ![Partial] | All lenses now take photos without restarting the camera. In the installed app a photo was ready 1.4 to 3.8 s after the press and a Night photo after 4.4 s. Night also saves in good light. On December the app saved 12 MP ultrawide and 5 MP macro photos. Both used their lens settings. Main saved a six-frame HDR JPEG and 16 MP portraits with a blurred background. Photo and Pro adjusted brightness. Pro also applied tone settings to live previews and 16 MP JPEGs. The app tests used a private display. Earlier Night photos still had dark shadows. Panorama is experimental. |
 | Snapshot photos and video | ![Partial] | Main zoom, rear lens changes and both selfie angles worked with keyboard shortcuts. Main, Front, Ultra-wide and Macro each saved a 1080p still while recording at about 30 fps with sound. Touch and physical lip sync remain untested. |
 | A52 Video | ![Partial] | Main saves a 4624 × 2604 photo while recording 1080p or 4K, without losing video pictures. All four cameras record exactly 1920 × 1080 at 30 fps. Front, Ultra-wide and Macro saved 1080p photos during 1080p video. All clips had stereo sound. Auto and Night Hyperlapse saved silent 1080p clips on a private display. Hardware decoding now preserves all 12 gray levels in a test clip. |
 | Video stabilization | ![Partial] | Main has a Gyro mode and Ultra-wide has Super Steady, both at 1080p with sound. On 29 December the timing, the lens share, the correction inside each picture and the gyro’s zero error were set as on stock. A resting phone now gives a still picture. Nobody has moved the phone in a test, so handheld correction is unverified. |
@@ -54,7 +54,7 @@ The updater now recognizes both installed systems and protects them from replace
 
 ## Cameras
 
-**Stock camera coverage is 8.5 of 20 points (42.5%).** This counts demonstrated shooting functions. It does not measure image quality.
+**Stock camera coverage is 9 of 20 points (45%).** This counts demonstrated shooting functions. It does not measure image quality.
 
 One of ten boots on 25 December lost all five cameras when the macro sensor timed out. The [driver change](https://github.com/miromraz/bengalos-device-packaging/blob/main/a52q/kernel/probe.patch) retries a timed-out identification read once. The phone booted with both updated modules and found all five cameras. On 26 December the old and new drivers each registered all five sensors in 20 reloads. No timeout occurred, so the retry itself remains unproven on hardware.
 
@@ -62,7 +62,7 @@ One of ten boots on 25 December lost all five cameras when the macro sensor time
 | --- | --- | --- |
 | Samsung S5KGW1P | 64 MP main, optical stabilization | review27 saved a 9248 × 6936 JPEG and DNG. A 1920 × 1088 stream ran for 600 frames at 29.99 fps. |
 | Samsung S5K3L6 | 12 MP ultrawide | A52 Photo saved a 4000 × 3000 JPEG. In a separate trial all 84 measured edges were within a pixel of the reference. The 2000 × 1500 preview passed all 49 checks. At 20 fps the installed preview now reaches 40 ms exposures. Streaming both Main and Ultra-wide together still requires an experimental build. |
-| GalaxyCore GC5035, depth | 5 MP portrait depth | On 27 December both cameras streamed together at about 30 fps on review27. An experimental build paired two previews and processed all 155 metering updates. Portrait blur remains untested. |
+| GalaxyCore GC5035, depth | 5 MP portrait depth | On 27 December both cameras streamed together at about 30 fps on review27. On 29 December A52 Photo used the depth picture to blur the background of a 16 MP photo. |
 | GalaxyCore GC5035, macro | 5 MP close-ups | A52 Photo saved a 2576 × 1932 JPEG. The earlier torch test failed. Sharpness at 4 cm remains unknown. |
 | Sony IMX616 | 32 MP front | review27 saved a 6528 × 4896 JPEG and DNG. Preview ran for 4,500 frames without gaps at about 15 fps in the dark. |
 
@@ -128,7 +128,7 @@ On Main, A52 Video offers Auto and five approximate white-balance presets on the
 
 ### Stock camera checklist
 
-Each row counts once. One point requires the full function on the default setup. A partial phone result or an earlier success earns half. Failed, untested and offline-only functions score zero. **Sixteen half points, no full points.**
+Each row counts once. One point requires the full function on the default setup. A partial phone result or an earlier success earns half. Failed, untested and offline-only functions score zero. **Eighteen half points, no full points.**
 
 [Samsung’s SM-A525F specifications](https://www.samsung.com/sa_en/business/smartphones/galaxy-a/galaxy-a52-sm-a525fzkhmea/) and [FoneArena’s camera tests](https://www.fonearena.com/blog/337315/samsung-galaxy-a52-review-good-mid-range-samsung-phone.html) describe the stock modes.
 
@@ -143,7 +143,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Autofocus | 0.5 | Phase data reached 595 of 596 focus decisions in one test. Snapshot reported focus after a scan. Sharpness on a real subject needs checking. |
 | Optical stabilization | 0.5 | The controller responded to motion. The driver now wakes without power warnings. Blur reduction still needs measurement. |
 | Automatic exposure and white balance | 0.5 | The Ultra-wide preview now follows exposure requests beyond 33 ms at 20 fps. All five manual presets and the return to Auto appeared on the requested frames. Daylight color and repeatable convergence remain open. |
-| Portrait mode | 0 | The preview pair still needs a depth mask and a finished photo with background blur. |
+| Portrait mode | 0.5 | A52 Photo saves 16 MP rear photos with the background blurred by depth. The blur strength and the sharp point can be chosen. Blur in the preview, front portrait, face search and a comparison with Samsung’s app are missing. |
 | Flash | 0 | None of three synchronization attempts lit the frame. |
 | HDR | 0.5 | A52 Photo saved a six-frame HDR JPEG. Low-light HDR failed in the dark room. Check motion, shadows and highlights against Android. |
 | Night mode | 0.5 | A52 Photo combined twelve frames after reboot. Two near-black test patches produced the same median brightness. A matched Android Night photo is still missing. |
