@@ -322,7 +322,7 @@ Two other starts on review27 on 26 December had different outcomes on the camera
 | FastRPC | ![Partial] | 25 Dec | Basic calls passed earlier. Repeated process creation and recovery remain under investigation. |
 | Hardware random source | ![Worked earlier] | review6 | The kernel returned 32 bytes from the hardware source. Statistical quality was outside the check. |
 | General crypto engine | ![Unavailable] | n10 | n10 lacked a working QCE path. Storage encryption uses a separate engine. No review6 QCE result. |
-| Neural accelerator | ![Unavailable] | review32 trial image · 29 Dec | A first NPU driver loaded once and stopped at its first request. The phone’s secure firmware reported the NPU image type as unsupported. No model has run. |
+| Neural accelerator | ![Trial only] | review32 trial image · 29 Dec | In a one-time trial the driver started the NPU firmware, exchanged three messages with it, and shut it down cleanly. The firmware refused the version question and answered another one. The driver is not in the default kernel. No model has run. |
 
 ## Stage definitions
 
