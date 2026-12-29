@@ -49,7 +49,7 @@ The updater now recognizes both installed systems and protects them from replace
 | Suspend-to-idle | ![Partial] | On 26 December the camera restarted after timed wake without the previous power warnings. Automatic suspend is off. |
 | Sensors | ![Partial] | The December desktop received compass, light and gyro updates. The service closes ear detection after the last client leaves. Phosh released a pending request on a simulated hangup. Physical near/far response, rotation and continuous readings across sleep remain unverified. |
 | Ambient light | ![Partial] | The sensor streams but reads zero in the dark. Not checked under light. |
-| Fingerprint reader | ![Unavailable] | The enrollment tools are ready for a test with a finger. Unlocking remains unproven. |
+| Fingerprint reader | ![Partial] | Since 29 December Samsung's recognition program starts with the phone. GNOME Settings can register a finger and the lock screen opens on a match, both tested with a simulated finger. No real finger has been tried yet. |
 | System integrity | ![Partial] | December verifies the base system. The boot image and extensions remain unprotected. The A52 update feed returned HTTP 403. |
 
 ## Cameras

@@ -54,7 +54,7 @@ The automatic fallbacks are review27 with the same system, then September (`0.26
 | Side keys | ![Worked earlier] | Earlier / 20 Dec | Power and volume events worked. The volume keys also entered the bootloader recovery path on 20 December. |
 | Cover switch | ![Detected] | n10 | The Hall sensor appeared as a lid input. Physical cover events, automatic locking and wake remain unverified. |
 | Haptics | ![Working] | December · review33 · 29 Dec | The microphone heard all three pulses of the vibration motor, about 100 times louder than the pauses. Strength was not compared with Android. |
-| Fingerprint | ![Partial] | review16 trial | Enrollment tools passed preliminary checks. Enrollment, verification and unlock with a real finger remain open. |
+| Fingerprint | ![Partial] | December · review33 · 29 Dec | Samsung's recognition program runs in the secure world and took pictures after artificial touches. It rejected empty pictures and stored nothing. Registering in GNOME Settings, the light under the finger, a refused finger and unlocking passed on the phone's screen with a simulated finger. Samsung's program files are not published. A real finger, wrong accepts and wrong rejects remain untested. |
 
 ## Graphics and codecs
 
