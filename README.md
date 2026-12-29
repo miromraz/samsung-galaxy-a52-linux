@@ -29,7 +29,7 @@ The updater now recognizes both installed systems and protects them from replace
 | A52 Photo | ![Partial] | All lenses now take photos without restarting the camera. In the installed app a photo was ready 1.4 to 3.8 s after the press and a Night photo after 4.4 s. Night also saves in good light. On December the app saved 12 MP ultrawide and 5 MP macro photos. Both used their lens settings. Main saved a six-frame HDR JPEG. Photo and Pro adjusted brightness. Pro also applied tone settings to live previews and 16 MP JPEGs. The app tests used a private display. Earlier Night photos still had dark shadows. Panorama is experimental. |
 | Snapshot photos and video | ![Partial] | Main zoom, rear lens changes and both selfie angles worked with keyboard shortcuts. Main, Front, Ultra-wide and Macro each saved a 1080p still while recording at about 30 fps with sound. Touch and physical lip sync remain untested. |
 | A52 Video | ![Partial] | Main saves a 4624 × 2604 photo while recording 1080p or 4K, without losing video pictures. All four cameras record exactly 1920 × 1080 at 30 fps. Front, Ultra-wide and Macro saved 1080p photos during 1080p video. All clips had stereo sound. Auto and Night Hyperlapse saved silent 1080p clips on a private display. Hardware decoding now preserves all 12 gray levels in a test clip. |
-| Video stabilization | ![Partial] | The optional Gyro mode records with real gyro data. On 29 December its frame timing was corrected and the lens now takes the same share as on stock. The phone stayed still in all tests. Handheld correction is unverified. |
+| Video stabilization | ![Partial] | Main has a Gyro mode and Ultra-wide has Super Steady, both at 1080p with sound. On 29 December the timing, the lens share, the correction inside each picture and the gyro’s zero error were set as on stock. A resting phone now gives a still picture. Nobody has moved the phone in a test, so handheld correction is unverified. |
 | Interrupted recording | ![Partial] | On September, after a filename collision, the app recovered a 1080p clip on restart. A damaged or incomplete file may fail recovery. |
 | Photo from 4K video | ![Worked earlier] | On September the app saved a full-size portrait JPEG from a selected frame in temporary storage. |
 | H.264 and HEVC | ![Partial] | December recorded Main in H.264 at 29.99 fps. September encoded both formats at 1080p30 with synthetic input. H.264 missed the 2 Mbit/s target. Hardware decoding matched software on review6. |
@@ -54,7 +54,7 @@ The updater now recognizes both installed systems and protects them from replace
 
 ## Cameras
 
-**Stock camera coverage is 8 of 20 points (40%).** This counts demonstrated shooting functions. It does not measure image quality.
+**Stock camera coverage is 8.5 of 20 points (42.5%).** This counts demonstrated shooting functions. It does not measure image quality.
 
 One of ten boots on 25 December lost all five cameras when the macro sensor timed out. The [driver change](https://github.com/miromraz/bengalos-device-packaging/blob/main/a52q/kernel/probe.patch) retries a timed-out identification read once. The phone booted with both updated modules and found all five cameras. On 26 December the old and new drivers each registered all five sensors in 20 reloads. No timeout occurred, so the retry itself remains unproven on hardware.
 
@@ -116,7 +116,7 @@ For a silent 1080p time-lapse, choose **Main → 4×** for a fixed speed or **Ma
 
 For low light, choose **Main → Night TL**. It combines consecutive frames at 4× and lifts shadows when the image is dark. A stationary clip showed less frame-to-frame brightness variation. Image quality in a naturally dark scene remains unverified.
 
-On 27 December, **Main → Gyro** recorded 1080p with sound on the December default. Choose it in the resolution menu before recording. This experimental mode uses automatic white balance. The app saved a clip after **Stop and save**. The stabilizer produced 103 center crops and no motion corrections. A separate replay matched 33 corrected frames using synthetic motion. Handheld correction and physical lip sync still need testing.
+On 27 December, **Main → Gyro** recorded 1080p with sound on the December default. Choose it in the resolution menu before recording. This experimental mode uses automatic white balance. The app saved a clip after **Stop and save**. Since 29 December every picture is corrected with the gyro, and **Ultra-wide → Steady** records Super Steady. The live picture lags by 0.7 seconds in Super Steady, the saved clip does not. Handheld correction and physical lip sync still need testing.
 
 An earlier trial on 26 December exposed a save error. Conversion skipped the first 30 of 72 frames when the microphone started late. With the [recorder fix](https://github.com/miromraz/bengalos-device-packaging/commit/c9d56ecfc96db82af77ae4d66a5c59172926ce0c) installed, the resulting 1080p MP4 decoded with all 72 video frames and 113 audio packets.
 
@@ -151,7 +151,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Single Take | 0.5 | A52 Video saved a clip, color and monochrome photos and an automatic replay. Selection during real motion and comparison with Samsung’s results remain open. |
 | Rear 1080p with sound | 0.5 | On the December system, Snapshot recorded all three rear lenses at about 30 fps with sound and saved stills. A52 Video saved three photos and a 1080p clip with stereo sound on Main. It also saved a clip when Photo took focus. Livi honored rotation on a silent test clip. Gyro mode also recorded with sound. Recovery passed on September. Handheld stabilization and physical lip sync remain open. |
 | 4K30 video | 0.5 | Main saved a 2160 × 3840 JPEG during 4K video with stereo audio. All 116 video frames decoded. Longer clips and image quality remain unverified. |
-| Super Steady | 0 | Ultrawide recording works without stabilization. Super Steady remains open. |
+| Super Steady | 0.5 | A52 Video records it with **Ultra-wide → Steady**. A ten-second clip had 300 corrected pictures at 30 fps with sound while the phone lay still. A clip recorded while walking and a comparison with Samsung’s mode are missing. |
 | Slow motion | 0.5 | A52 Video saves silent 720p clips captured at 240 fps on Main and 120 fps on Front. 24 Main clips in a row kept all their pictures, the last eight while files were read. The seam between the picture halves passed in daylight. Moving subjects and Samsung’s choice of slow sections remain open. |
 | Hyperlapse | 0.5 | The installed app saved fixed, automatic and Night clips. Handheld correction, moving subjects and night image quality remain open. |
 
