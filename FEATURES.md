@@ -301,10 +301,10 @@ Two other starts on review27 on 26 December had different outcomes on the camera
 | Display controller | ![Partial] | review8 | The DPU drove the panel at 90 Hz. Refresh was measured. The visible scanout was not graded. |
 | Camera power islands | ![Working] | December · review33 · 29 Dec | Titan top, one front end, BPS and IPE switched on for a 1080p recording with noise reduction and off when it ended. Without a camera in use they are all off. |
 | Video power islands | ![Working] | December · review33 · 29 Dec | The codec and Venus domains switched on for a recording and off within seconds after it. |
-| H.264 playback in Livi | ![Partial] | December · review27 · Livi 0.6.1 · 27 Dec | Livi used the Venus decoder and correctly rotated a 1920 × 1080 test clip with the rear camera’s rotation setting. The test sampled a private display. Playback smoothness and audible sync remain open. |
+| Video playback in Livi | ![Partial] | December · review33 · Livi 0.6.1 · 29 Dec | Livi played H.264, HEVC and VP9 test clips at 2160p30 and 1080p60 with the Venus decoder. No picture was late or dropped in 10 seconds of each clip. A 4K clip with a rotation mark played the same way. The test used a private 60 Hz display session. The real screen and audible sync remain unchecked. |
 | H.264 round trip | ![Working] | December · review33 · 29 Dec | Hardware encode and decode at 1080p30. All 60 output frames matched software decoding. |
 | HEVC round trip | ![Working] | December · review33 · 29 Dec | All 60 hardware-decoded frames matched software at 1080p30. Camera recording was outside this test. |
-| HEVC high resolution | ![Trial only] | December | A separate test build completed a 30-minute 2160p30 hardware decode. The system playback stack was unchanged. |
+| 4K and 1080p60 decoding | ![Working] | December · review33 · GStreamer 1.28.10 · 29 Dec | The installed system decoded 30-second H.264, HEVC and VP9 clips at 2160p30 and 1080p60. Every picture matched a software decode. The decoder reached 40 to 42 fps at 4K and 84 to 88 fps at 1080p. An earlier test build decoded 4K HEVC for 30 minutes. |
 
 ### DSP and peripherals
 
@@ -342,7 +342,7 @@ Two other starts on review27 on 26 December had different outcomes on the camera
 - **Offline only** — Only a build, simulation or off-device check is available.
 - **Unverified** — The records do not establish whether the feature works. A dash means no relevant build was identified.
 
-Results from one device through 27 December 2026. Compiled with AI assistance from test records. [Source and recovery notes](README.md#installation-and-recovery)
+Results from one device through 29 December 2026. Compiled with AI assistance from test records. [Source and recovery notes](README.md#installation-and-recovery)
 
 [Working]: assets/status/working.svg
 [Partial]: assets/status/partial.svg
