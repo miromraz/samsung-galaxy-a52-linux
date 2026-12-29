@@ -84,7 +84,9 @@ For a still subject in good light, choose **Main HDR · 16 MP**. The December bu
 
 For a dim scene, try **Main Photo · 16 MP** or **Main Night · 16 MP**. On the test phone Photo combined five frames and Night combined twelve. Both used 250.33 ms per frame without flash. Both images were very dark. In a separate test with generated noise, the two darkest nonblack patches had the same median brightness after Night processing. An experimental change brightened even the black patch, so the app still uses the original processing. Main at 64 MP remains the default.
 
-On 25 December a one-time review28 boot captured 240 front camera frames at 60.06 fps and 1,920 raw main camera frames at 240.59 fps without gaps or errors. The main camera failed at 60 fps with processing enabled. After correcting the test’s camera switch selection, the ultrawide delivered 120 frames at 30.02 fps from its 4000 × 2256 mode. The phone returned to review27.
+On 25 December a one-time review28 boot captured 240 front camera frames at 60.06 fps and 1,920 raw main camera frames at 240.59 fps without gaps or errors. The main camera failed at 60 fps with processing enabled, which a trial on 29 December fixed. After correcting the test’s camera switch selection, the ultrawide delivered 120 frames at 30.02 fps from its 4000 × 2256 mode. The phone returned to review27.
+
+On 29 December trial camera modules on review27 let two image processors share each main camera picture. 1080p ran at 60.06 fps for 20 seconds and at 240.32 fps for five seconds without gaps. These modules are not installed by default, and neither mode records a video file yet.
 
 On 25 December the [command-line recorder](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#record-a-short-rear-camera-clip) saved five-second rear-camera MP4s on review27 at 1080p and 4K. Both decoded with microphone audio. The tracks ended within 3 ms of each other. Physical lip sync is unverified.
 
@@ -150,7 +152,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Rear 1080p with sound | 0.5 | On the December system, Snapshot recorded all three rear lenses at about 30 fps with sound and saved stills. A52 Video saved three photos and a 1080p clip with stereo sound on Main. It also saved a clip when Photo took focus. Livi honored rotation on a silent test clip. Gyro mode also recorded with sound. Recovery passed on September. Handheld stabilization and physical lip sync remain open. |
 | 4K30 video | 0.5 | Main saved a 2160 × 3840 JPEG during 4K video with stereo audio. All 116 video frames decoded. Longer clips and image quality remain unverified. |
 | Super Steady | 0 | Ultrawide recording works without stabilization. Super Steady remains open. |
-| Slow motion | 0.5 | review28 captured 1,920 raw frames at 240.59 fps. A processed recording and slow playback remain open. |
+| Slow motion | 0.5 | A trial on 29 December made 1,203 processed 1080p pictures at 240.32 fps without gaps. A recording and slow playback remain open. |
 | Hyperlapse | 0.5 | The installed app saved fixed, automatic and Night clips. Handheld correction, moving subjects and night image quality remain open. |
 
 ### Image processing
