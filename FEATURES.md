@@ -241,7 +241,7 @@ Two other starts on review27 on 26 December had different outcomes on the camera
 | Bluetooth pairing | ![Unverified] | — | No confirmed pairing and reconnection with a peripheral. |
 | Bluetooth LE advertising | ![Partial] | review13 trial · 22 Dec | On n10 the beacon stopped during sleep. With the new opt-in flag, a receiver counted 16 packets during suspend on review13. In a separate run it counted none from the unflagged set. Behavior on the default system remains unverified. |
 | Stereo Bluetooth | ![Blocked] | No headset | Music playback and reconnection need a paired sink. |
-| Hands-free Bluetooth | ![Blocked] | December · review27 · 29 Dec | A CVSD speech link to a laptop connected, but in 10 s the Bluetooth chip passed no speech to the processor. It appears to send speech over SLIMbus, as Android does. That route is only compiled so far. A headset is untested. |
+| Hands-free Bluetooth | ![Blocked] | December · review27 · 29 Dec | A CVSD speech link to a laptop connected, but in 10 s the Bluetooth chip passed no speech to the processor. It appears to send speech over SLIMbus, as Android does. In a one-time start of a trial image that bus came up, but the Bluetooth chip did not register on it. A headset is untested. |
 | NFC reader | ![Detected] | review6 | The NFC interface appeared on review6. No tag transaction or card emulation was demonstrated. |
 | USB networking | ![Working] | review27 · 27 Dec | December left the USB interface down. A local extension restored the missing service. After reboot, SSH reached the phone over the cable while Wi-Fi remained connected. USB host mode is separate. |
 | USB host | ![Fault] | Earlier / review8 | OTG could lose the xHCI controller. review8 includes a fix that disables AutoRetry in host mode. Keyboard and storage transfers with an OTG device are still untested. |
@@ -321,7 +321,7 @@ Two other starts on review27 on 26 December had different outcomes on the camera
 | FastRPC | ![Partial] | 25 Dec | Basic calls passed earlier. Repeated process creation and recovery remain under investigation. |
 | Hardware random source | ![Worked earlier] | review6 | The kernel returned 32 bytes from the hardware source. Statistical quality was outside the check. |
 | General crypto engine | ![Unavailable] | n10 | n10 lacked a working QCE path. Storage encryption uses a separate engine. No review6 QCE result. |
-| Neural accelerator | ![Unavailable] | n10 | n10 exposed no NPU device. No model execution confirmed on review6. |
+| Neural accelerator | ![Unavailable] | review32 trial image · 29 Dec | A first NPU driver loaded once and stopped at its first request. The phone’s secure firmware reported the NPU image type as unsupported. No model has run. |
 
 ## Stage definitions
 
