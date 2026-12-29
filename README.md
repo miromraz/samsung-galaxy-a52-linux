@@ -6,7 +6,7 @@ The **SM-A525F** (Galaxy A52 4G, `a52q`, Snapdragon 720G) boots BengalOS into Ph
 
 ## Hardware support · 27 December 2026
 
-The Galaxy A52 now starts [BengalOS 0.26.1225.2](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q) with Phosh, Linux `7.4.0-sm7125-a52q-review27` and libcamera `a52q13wb3clock3`. All five sensors registered on this build. Earlier on 27 December, the desktop opened with the encrypted home mounted, Wi-Fi connected and each camera delivered two frames.
+The Galaxy A52 now starts [BengalOS 0.26.1225.2](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q) with Phosh, and since 29 December Linux `7.4.0-sm7125-a52q-review32` with libcamera `36560b3`. On this build all five cameras saved or delivered a picture, a twelve-frame Night photo went through both hardware Bayer passes, and the phone slept and woke cleanly. Earlier on 27 December, the desktop opened with the encrypted home mounted, Wi-Fi connected and each camera delivered two frames.
 
 December gets one boot attempt. After the system checks the base image and starts the desktop, it grants another attempt for next time. When we withheld that step and rebooted, the phone chose September automatically. On the first normal December restart, it renewed the attempt after 47 seconds. Restarting too early can still take you back to September.
 
@@ -86,7 +86,7 @@ For a dim scene, try **Main Photo · 16 MP** or **Main Night · 16 MP**. On the 
 
 On 25 December a one-time review28 boot captured 240 front camera frames at 60.06 fps and 1,920 raw main camera frames at 240.59 fps without gaps or errors. The main camera failed at 60 fps with processing enabled, which a trial on 29 December fixed. After correcting the test’s camera switch selection, the ultrawide delivered 120 frames at 30.02 fps from its 4000 × 2256 mode. The phone returned to review27.
 
-On 29 December trial camera modules on review27 let two image processors share each main camera picture. 1080p ran at 60.06 fps for 20 seconds and at 240.32 fps for five seconds without gaps. The hardware encoder saved 1080p60 and 720p slow motion files without losing a picture. The room was dark, so picture quality is unchecked. These modules are not installed by default, and the video app has no button for the modes yet.
+On 29 December trial camera modules on review27 let two image processors share each main camera picture. 1080p ran at 60.06 fps for 20 seconds and at 240.32 fps for five seconds without gaps. The hardware encoder saved 1080p60 and 720p slow motion files without losing a picture. The room was dark, so picture quality is unchecked. The driver changes are part of the default kernel since the same day. The modes were not run again on it, and the video app has no button for them yet.
 
 On 25 December the [command-line recorder](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#record-a-short-rear-camera-clip) saved five-second rear-camera MP4s on review27 at 1080p and 4K. Both decoded with microphone audio. The tracks ended within 3 ms of each other. Physical lip sync is unverified.
 
@@ -152,7 +152,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Rear 1080p with sound | 0.5 | On the December system, Snapshot recorded all three rear lenses at about 30 fps with sound and saved stills. A52 Video saved three photos and a 1080p clip with stereo sound on Main. It also saved a clip when Photo took focus. Livi honored rotation on a silent test clip. Gyro mode also recorded with sound. Recovery passed on September. Handheld stabilization and physical lip sync remain open. |
 | 4K30 video | 0.5 | Main saved a 2160 × 3840 JPEG during 4K video with stereo audio. All 116 video frames decoded. Longer clips and image quality remain unverified. |
 | Super Steady | 0 | Ultrawide recording works without stabilization. Super Steady remains open. |
-| Slow motion | 0.5 | A trial on 29 December saved a 720p file with all 1,200 pictures captured at 240 fps, playing eight times slower. It is not installed and has no app button yet. |
+| Slow motion | 0.5 | A trial on 29 December saved a 720p file with all 1,200 pictures captured at 240 fps, playing eight times slower. The drivers are now in the default kernel, but there is no app button yet. |
 | Hyperlapse | 0.5 | The installed app saved fixed, automatic and Night clips. Handheld correction, moving subjects and night image quality remain open. |
 
 ### Image processing
@@ -161,7 +161,7 @@ Each row counts once. One point requires the full function on the default setup.
 | --- | --- |
 | Sensor readout | All five sensors returned frames with libcamera a52q13 on review27. |
 | Software ISP | review8 streamed 640 × 480 from all five sensors using GPU processing. |
-| Hardware front end (IFE) | review27 handled the viewfinder. The optional IPE preview loses metering statistics after several starts and stays off. |
+| Hardware front end (IFE) | It handles the viewfinder. Since review32 the image processing engine finishes the main preview too. An earlier version lost metering statistics after several starts. The fix passed 30 of 30 starts in a trial. |
 | Bayer processor and image processing engine (BPS, IPE) | The ultrawide output and all ten multi-frame processing steps matched Android byte for byte with identical inputs. Live scenes still need a comparison. |
 | Noise reduction, sharpening and tone mapping | No isolated comparison of moving detail, shadow noise or highlight clipping. |
 | Video codec | Venus encoded H.264 at 1080p from four cameras and at 4K from Main. Snapshot used Venus for 1080p with sound on Main, Front, Ultra-wide and Macro. The HEVC encoder test used synthetic input. |
@@ -170,7 +170,7 @@ The [stock comparison](STOCK.md#cameras) covers two reported limits of Samsung�
 
 ## Source and builds
 
-The Samsung bootloader starts U-Boot, which hands off to systemd-boot. The public kernel tree below matches the older n10 fallback. The full review27 source is still under review. Automatic recovery after a kernel panic has only run in QEMU.
+The Samsung bootloader starts U-Boot, which hands off to systemd-boot. The public kernel tree below matches the older n10 fallback. The full review32 source is still under review. Automatic recovery after a kernel panic has only run in QEMU.
 
 - [Linux n10](https://github.com/miromraz/linux/tree/3fd252ea85cc9fdb126367d64ae740c40f4e0c78) corresponds to the recorded kernel `7.3.0-rc5-sm7125-n10`. The phone ran BengalOS `0.26.0925.2` with additional kernel modules, audio, camera and sensor support.
 - The [public U-Boot review build](https://github.com/miromraz/u-boot/tree/3f7d88c0085df7bd1a81b0f8d4a8047f06d08798) cross-compiles with the [Qualcomm instructions](https://github.com/miromraz/mobile-linux/blob/main/verification/README.md#qualcomm). The phone booted n10 with a later development build. A further change that times out an idle console and retries a failed automatic boot has only run in QEMU.
@@ -182,7 +182,7 @@ On 20 December the phone entered Samsung Download Mode using the volume buttons 
 
 Installing on another phone requires a matching system image, modules and extensions, firmware from the device, a verified partition map and tested restore instructions. The historical scripts assume a custom partition layout. Never run them against an unidentified disk or flash the raw review binary.
 
-The automatic fallback is BengalOS `0.26.0925.2` on review27. The menu also offers review26 as a kernel fallback, plus review6 and n10. These choices depend on reaching the EFI menu and cannot repair a damaged boot loader or partition table.
+If a start with review32 fails, the next one uses review27 with the same system, and after that BengalOS `0.26.0925.2` on review27. The change to review27 and back was tested on 29 December. The menu also offers review26, review6 and n10. These choices depend on reaching the EFI menu and cannot repair a damaged boot loader or partition table.
 
 ## Upstream work and credits
 
