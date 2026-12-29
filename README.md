@@ -23,7 +23,7 @@ The updater now recognizes both installed systems and protects them from replace
 | Front camera restart | ![Fault] | Direct raw capture after libcamera failed in three of six trials on 12 December. The newer switching tests used libcamera throughout. |
 | Display and touch | ![Partial] | The display ran at 90 Hz. Touch and brightness passed on earlier builds. |
 | Main camera 4624 × 3468 | ![Partial] | Hardware processing produced a still. The earlier raw startup test passed only 10 of 32 times on review8. |
-| 90 Hz display | ![Working] | The December desktop used 1080 × 2400 at 90 Hz. Switching modes remains untested. |
+| 90 Hz display | ![Working] | The December desktop used 1080 × 2400 at 90 Hz. 60 Hz can be selected too, since 29 December. |
 | Adreno 618 | ![Worked earlier] | Rendered pixels matched before and after one wake on review6. |
 | Repeated GPU wakes | ![Worked earlier] | review6 had no faults after three wakes. The old fault was caused by the test harness. |
 | A52 Photo | ![Partial] | All lenses now take photos without restarting the camera. In the installed app a photo was ready 1.4 to 3.8 s after the press and a Night photo after 4.4 s. Night also saves in good light. On December the app saved 12 MP ultrawide and 5 MP macro photos. Both used their lens settings. Main saved a six-frame HDR JPEG. Photo and Pro adjusted brightness. Pro also applied tone settings to live previews and 16 MP JPEGs. The app tests used a private display. Earlier Night photos still had dark shadows. Panorama is experimental. |

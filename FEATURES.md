@@ -47,7 +47,7 @@ The automatic fallbacks are review27 with the same system, then September (`0.26
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
 | Physical panel | ![Partial] | review27 | Phosh started and the panel ran at 90 Hz. No visual inspection on this boot. |
-| 60 Hz output | ![Partial] | December · review33 · 29 Dec | With a custom mode the panel switched to 60.3 Hz and back to 90.0 Hz three times. Choosing 60 Hz in the desktop’s display settings has no effect, because the compositor always picks the panel’s preferred mode. A one-line fix is written and not built yet. |
+| 60 Hz output | ![Working] | December · review33 · 29 Dec | Choosing 60 Hz through the interface of the Settings app switched the panel to 60.3 Hz, and 90 Hz switched it back, twice each. The choice was still active after a restart. The original compositor ignored it. The test phone runs a copy with that one condition corrected. The switch by touch is untested. |
 | 90 Hz mode | ![Working] | review27 · 27 Dec | The active display mode on December was 1080 × 2400 at 90 Hz. Earlier review8 measurements ranged from 89.99 to 90.04 Hz. |
 | Backlight | ![Working] | December · review33 · 29 Dec | Brightness was set to 10% and 50%, and the driver read both back. The old level was restored. Nobody watched the panel. Persistence across a cold start remains open. |
 | Touch input | ![Worked earlier] | Earlier | The STMFTS controller delivered input. Touch accuracy after a 7.4 wake remains open. |
