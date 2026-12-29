@@ -80,7 +80,7 @@ To change the look of a Pro photo, choose **Contrast**, **Highlights**, **Shadow
 
 For a panorama, choose **Main Panorama**, tap **Open camera**, then **Start sweep**. Hold the phone upright and turn slowly in one direction. Tap **Finish** after at least two views register. The first build joined generated views. The current build correctly refused a stationary scene. A handheld sweep still needs testing.
 
-For a still subject in good light, choose **Main HDR · 16 MP**. The December build saved a 4624 × 3468 JPEG from six frames. Keep the phone steady for several seconds. If the merge fails, the app leaves no file. Try **Main Photo** instead.
+For a still subject in good light, choose **Main HDR · 16 MP**. The December build saved a 4624 × 3468 JPEG from six frames. Keep the phone steady for several seconds. If the merge fails, as it does in a dark room, the app saves the photo without HDR and says so.
 
 For a dim scene, try **Main Photo · 16 MP** or **Main Night · 16 MP**. On the test phone Photo combined five frames and Night combined twelve. Both used 250.33 ms per frame without flash. Both images were very dark. In a separate test with generated noise, the two darkest nonblack patches had the same median brightness after Night processing. An experimental change brightened even the black patch, so the app still uses the original processing. Main at 64 MP remains the default.
 
@@ -139,13 +139,13 @@ Each row counts once. One point requires the full function on the default setup.
 | Ultrawide photo | 0.5 | The 12 MP JPEG decoded after the lens processing fix. Check exposure, color and edge geometry on the current app. |
 | Macro photo | 0.5 | Macro saved a 5 MP JPEG with multi-pass processing. Check fine detail on a lit subject at about 4 cm. |
 | Front photo | 0.5 | Check edge detail, selfie orientation and daylight color. The native JPEG decoded at all 6528 columns. Snapshot saved both angles at 3264 × 2448. |
-| Live preview | 0.5 | Preview switched from Main to Front, Ultra-wide and Macro. Snapshot resumed preview after saving on each lens. Simultaneous Main and Ultra-wide previews only ran in a trial. Repeated starts with the optional hardware preview can still break capture. |
+| Live preview | 0.5 | Preview switched from Main to Front, Ultra-wide and Macro. Snapshot resumed preview after saving on each lens. Simultaneous Main and Ultra-wide previews only ran in a trial. Repeated starts passed 30 of 30 with the hardware preview. |
 | Autofocus | 0.5 | Phase data reached 595 of 596 focus decisions in one test. Snapshot reported focus after a scan. Sharpness on a real subject needs checking. |
 | Optical stabilization | 0.5 | The controller responded to motion. The driver now wakes without power warnings. Blur reduction still needs measurement. |
 | Automatic exposure and white balance | 0.5 | The Ultra-wide preview now follows exposure requests beyond 33 ms at 20 fps. All five manual presets and the return to Auto appeared on the requested frames. Daylight color and repeatable convergence remain open. |
 | Portrait mode | 0.5 | A52 Photo saves 16 MP rear photos with the background blurred by depth. The blur strength and the sharp point can be chosen. Without a touch the largest face stays sharp. Front Portrait finds the person and blurs the rest in 8 MP selfies and live in the preview. Test pictures passed on the phone, also for the live blur in the rear preview. In a dark room the rear preview stayed plain. A real face, a daylight scene and a comparison with Samsung’s app are still missing. |
 | Flash | 0 | None of three synchronization attempts lit the frame. |
-| HDR | 0.5 | A52 Photo saved a six-frame HDR JPEG. Low-light HDR failed in the dark room. Check motion, shadows and highlights against Android. |
+| HDR | 0.5 | A52 Photo saved a six-frame HDR JPEG. In a dark room the merge fails and the photo is saved without HDR. Check motion, shadows and highlights against Android. |
 | Night mode | 0.5 | A52 Photo combined twelve frames after reboot. Two near-black test patches produced the same median brightness. A matched Android Night photo is still missing. |
 | Panorama | 0 | The first build (`8338a7a4`) stitched five simulated views. No real handheld sweep yet. |
 | Single Take | 0.5 | A52 Video saved a clip, color and monochrome photos and an automatic replay. Selection during real motion and comparison with Samsung’s results remain open. |
