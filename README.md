@@ -143,7 +143,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Autofocus | 0.5 | Phase data reached 595 of 596 focus decisions in one test. Snapshot reported focus after a scan. Sharpness on a real subject needs checking. |
 | Optical stabilization | 0.5 | The controller responded to motion. The driver now wakes without power warnings. Blur reduction still needs measurement. |
 | Automatic exposure and white balance | 0.5 | The Ultra-wide preview now follows exposure requests beyond 33 ms at 20 fps. All five manual presets and the return to Auto appeared on the requested frames. Daylight color and repeatable convergence remain open. |
-| Portrait mode | 0.5 | A52 Photo saves 16 MP rear photos with the background blurred by depth. The blur strength and the sharp point can be chosen. Blur in the preview, front portrait, face search and a comparison with Samsung’s app are missing. |
+| Portrait mode | 0.5 | A52 Photo saves 16 MP rear photos with the background blurred by depth. The blur strength and the sharp point can be chosen. Without a touch the largest face stays sharp. Blur in the preview, front portrait and a comparison with Samsung’s app are missing. |
 | Flash | 0 | None of three synchronization attempts lit the frame. |
 | HDR | 0.5 | A52 Photo saved a six-frame HDR JPEG. Low-light HDR failed in the dark room. Check motion, shadows and highlights against Android. |
 | Night mode | 0.5 | A52 Photo combined twelve frames after reboot. Two near-black test patches produced the same median brightness. A matched Android Night photo is still missing. |
