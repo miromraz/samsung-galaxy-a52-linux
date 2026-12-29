@@ -4,9 +4,9 @@ The **SM-A525F** (Galaxy A52 4G, `a52q`, Snapdragon 720G) boots BengalOS into Ph
 
 **No flashable release yet.** The old partition scripts can erase your data. The A52 5G and A52s use different hardware.
 
-## Hardware support · 27 December 2026
+## Hardware support · 29 December 2026
 
-The Galaxy A52 now starts [BengalOS 0.26.1225.2](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q) with Phosh, and since 29 December Linux `7.4.0-sm7125-a52q-review32`. Later that day an updated camera library and new versions of A52 Photo and A52 Video were installed. Before that update all five cameras saved or delivered a picture, a twelve-frame Night photo went through both hardware Bayer passes, and the phone slept and woke cleanly. Earlier on 27 December, the desktop opened with the encrypted home mounted, Wi-Fi connected and each camera delivered two frames.
+The Galaxy A52 now starts [BengalOS 0.26.1225.2](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q) with Phosh, and since 29 December Linux `7.4.0-sm7125-a52q-review33`. It adds speech over Bluetooth, slow motion on the front camera and noise reduction for 1080p video. A52 Photo no longer restarts the camera for a photo on any lens. Earlier that day, on review32, all five cameras saved or delivered a picture, a twelve-frame Night photo went through both hardware Bayer passes, and the phone slept and woke cleanly. Earlier on 27 December, the desktop opened with the encrypted home mounted, Wi-Fi connected and each camera delivered two frames.
 
 December gets one boot attempt. After the system checks the base image and starts the desktop, it grants another attempt for next time. When we withheld that step and rebooted, the phone chose September automatically. On the first normal December restart, it renewed the attempt after 47 seconds. Restarting too early can still take you back to September.
 
@@ -26,7 +26,7 @@ The updater now recognizes both installed systems and protects them from replace
 | 90 Hz display | ![Working] | The December desktop used 1080 × 2400 at 90 Hz. Switching modes remains untested. |
 | Adreno 618 | ![Worked earlier] | Rendered pixels matched before and after one wake on review6. |
 | Repeated GPU wakes | ![Worked earlier] | review6 had no faults after three wakes. The old fault was caused by the test harness. |
-| A52 Photo | ![Partial] | Main now takes photos without restarting the camera. In the installed app a photo was ready 1.5 to 2.9 s after the press and a Night photo after 3.3 s. Night also saves in good light. On December the app saved 12 MP ultrawide and 5 MP macro photos. Both used their lens settings. Main saved a six-frame HDR JPEG. Photo and Pro adjusted brightness. Pro also applied tone settings to live previews and 16 MP JPEGs. The app tests used a private display. Earlier Night photos still had dark shadows. Panorama is experimental. |
+| A52 Photo | ![Partial] | All lenses now take photos without restarting the camera. In the installed app a photo was ready 1.4 to 3.8 s after the press and a Night photo after 4.4 s. Night also saves in good light. On December the app saved 12 MP ultrawide and 5 MP macro photos. Both used their lens settings. Main saved a six-frame HDR JPEG. Photo and Pro adjusted brightness. Pro also applied tone settings to live previews and 16 MP JPEGs. The app tests used a private display. Earlier Night photos still had dark shadows. Panorama is experimental. |
 | Snapshot photos and video | ![Partial] | Main zoom, rear lens changes and both selfie angles worked with keyboard shortcuts. Main, Front, Ultra-wide and Macro each saved a 1080p still while recording at about 30 fps with sound. Touch and physical lip sync remain untested. |
 | A52 Video | ![Partial] | Main saves a 4624 × 2604 photo while recording 1080p or 4K, without losing video pictures. All four cameras record exactly 1920 × 1080 at 30 fps. Front, Ultra-wide and Macro saved 1080p photos during 1080p video. All clips had stereo sound. Auto and Night Hyperlapse saved silent 1080p clips on a private display. Hardware decoding now preserves all 12 gray levels in a test clip. |
 | Video stabilization | ![Partial] | The optional Gyro mode recorded real camera and gyro input. The phone stayed still and every frame used a center crop. Handheld correction is unverified. |
@@ -86,7 +86,7 @@ For a dim scene, try **Main Photo · 16 MP** or **Main Night · 16 MP**. On the 
 
 On 25 December a one-time review28 boot captured 240 front camera frames at 60.06 fps and 1,920 raw main camera frames at 240.59 fps without gaps or errors. The main camera failed at 60 fps with processing enabled, which a trial on 29 December fixed. After correcting the test’s camera switch selection, the ultrawide delivered 120 frames at 30.02 fps from its 4000 × 2256 mode. The phone returned to review27.
 
-On 29 December trial camera modules on review27 let two image processors share each main camera picture. 1080p ran at 60.06 fps for 20 seconds and at 240.32 fps for five seconds without gaps. The hardware encoder saved 1080p60 and 720p slow motion files without losing a picture. A daylight check later that day measured a brightness step of about 1 of 255 or less between the two halves at both rates. Both modes are now in the default kernel and in A52 Video, as **1080p60** with stereo sound and **Slow 8×** without sound. On the default setup the app’s recorder saved all 300 and 1,200 pictures of two five-second clips.
+On 29 December trial camera modules on review27 let two image processors share each main camera picture. 1080p ran at 60.06 fps for 20 seconds and at 240.32 fps for five seconds without gaps. The hardware encoder saved 1080p60 and 720p slow motion files without losing a picture. A daylight check later that day measured a brightness step of about 1 of 255 or less between the two halves at both rates. Both modes are now in the default kernel and in A52 Video, as **1080p60** with stereo sound and **Slow 8×** without sound. On the default setup the app’s recorder saved all 300 and 1,200 pictures of two five-second clips. After longer use, slow-motion clips lost about a quarter of their pictures, because the video encoder asked for too few buffers. Heavy file reading could also delay the camera so much that the recording failed, and the phone then restarted when the app stopped the sleeping video encoder. All three are fixed since the same day: 24 clips in a row were complete, the last eight while files were read. The front camera now records slow motion at 120 fps. 1080p video at 30 fps gets Samsung’s hardware noise reduction on all four cameras.
 
 On 25 December the [command-line recorder](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#record-a-short-rear-camera-clip) saved five-second rear-camera MP4s on review27 at 1080p and 4K. Both decoded with microphone audio. The tracks ended within 3 ms of each other. Physical lip sync is unverified.
 
@@ -152,7 +152,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Rear 1080p with sound | 0.5 | On the December system, Snapshot recorded all three rear lenses at about 30 fps with sound and saved stills. A52 Video saved three photos and a 1080p clip with stereo sound on Main. It also saved a clip when Photo took focus. Livi honored rotation on a silent test clip. Gyro mode also recorded with sound. Recovery passed on September. Handheld stabilization and physical lip sync remain open. |
 | 4K30 video | 0.5 | Main saved a 2160 × 3840 JPEG during 4K video with stereo audio. All 116 video frames decoded. Longer clips and image quality remain unverified. |
 | Super Steady | 0 | Ultrawide recording works without stabilization. Super Steady remains open. |
-| Slow motion | 0.5 | A52 Video saves silent 720p clips captured at 240 fps that play eight times slower. A five-second clip kept all 1,200 pictures. The seam between the picture halves passed in daylight. Moving subjects and Samsung’s choice of slow sections remain open. |
+| Slow motion | 0.5 | A52 Video saves silent 720p clips captured at 240 fps on Main and 120 fps on Front. 24 Main clips in a row kept all their pictures, the last eight while files were read. The seam between the picture halves passed in daylight. Moving subjects and Samsung’s choice of slow sections remain open. |
 | Hyperlapse | 0.5 | The installed app saved fixed, automatic and Night clips. Handheld correction, moving subjects and night image quality remain open. |
 
 ### Image processing
@@ -163,14 +163,14 @@ Each row counts once. One point requires the full function on the default setup.
 | Software ISP | review8 streamed 640 × 480 from all five sensors using GPU processing. |
 | Hardware front end (IFE) | It handles the viewfinder. Since review32 the image processing engine finishes the main preview too. An earlier version lost metering statistics after several starts. The fix passed 30 of 30 starts in a trial. |
 | Bayer processor and image processing engine (BPS, IPE) | The ultrawide output and all ten multi-frame processing steps matched Android byte for byte with identical inputs. Live scenes still need a comparison. |
-| Noise reduction, sharpening and tone mapping | No isolated comparison of moving detail, shadow noise or highlight clipping. |
+| Noise reduction, sharpening and tone mapping | In 1080p video, hardware noise reduction cut color noise by about 90% on all four cameras with edges kept, on still scenes. No isolated comparison of moving detail, shadow noise or highlight clipping. |
 | Video codec | Venus encoded H.264 at 1080p from four cameras and at 4K from Main. Snapshot used Venus for 1080p with sound on Main, Front, Ultra-wide and Macro. The HEVC encoder test used synthetic input. |
 
 The [stock comparison](STOCK.md#cameras) covers two reported limits of Samsung’s app. The reviewed Pro mode lacked RAW export, and backlit pictures lost detail. Linux offers direct raw access. Whether it handles that backlit scene better is still unknown.
 
 ## Source and builds
 
-The Samsung bootloader starts U-Boot, which hands off to systemd-boot. The public kernel tree below matches the older n10 fallback. The full review32 source is still under review. Automatic recovery after a kernel panic has only run in QEMU.
+The Samsung bootloader starts U-Boot, which hands off to systemd-boot. The public kernel tree below matches the older n10 fallback. The full review33 source is still under review. Automatic recovery after a kernel panic has only run in QEMU.
 
 - [Linux n10](https://github.com/miromraz/linux/tree/3fd252ea85cc9fdb126367d64ae740c40f4e0c78) corresponds to the recorded kernel `7.3.0-rc5-sm7125-n10`. The phone ran BengalOS `0.26.0925.2` with additional kernel modules, audio, camera and sensor support.
 - The [public U-Boot review build](https://github.com/miromraz/u-boot/tree/3f7d88c0085df7bd1a81b0f8d4a8047f06d08798) cross-compiles with the [Qualcomm instructions](https://github.com/miromraz/mobile-linux/blob/main/verification/README.md#qualcomm). The phone booted n10 with a later development build. A further change that times out an idle console and retries a failed automatic boot has only run in QEMU.
@@ -182,7 +182,7 @@ On 20 December the phone entered Samsung Download Mode using the volume buttons 
 
 Installing on another phone requires a matching system image, modules and extensions, firmware from the device, a verified partition map and tested restore instructions. The historical scripts assume a custom partition layout. Never run them against an unidentified disk or flash the raw review binary.
 
-If a start with review32 fails, the next one uses review27 with the same system, and after that BengalOS `0.26.0925.2` on review27. The change to review27 and back was tested on 29 December. The menu also offers review26, review6 and n10. These choices depend on reaching the EFI menu and cannot repair a damaged boot loader or partition table.
+If a start with review33 fails, the next one uses review32 with the same system, then review27, and after that BengalOS `0.26.0925.2` on review27. The change from review33 to review32 and back was tested on 29 December. The menu also offers review26, review6 and n10. These choices depend on reaching the EFI menu and cannot repair a damaged boot loader or partition table.
 
 ## Upstream work and credits
 
