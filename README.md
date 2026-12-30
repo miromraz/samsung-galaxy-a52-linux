@@ -20,9 +20,9 @@ The updater now recognizes both installed systems and protects them from replace
 | --- | --- | --- |
 | Short frame capture | ![Working] | Each camera delivered two nonempty viewfinder frames on the December default. |
 | Camera detection at boot | ![Partial] | A macro sensor timeout once left all five cameras unavailable. On 27 December all five registered on three boots with an updated bus driver. The intermittent fault remains open. |
-| Front camera restart | ![Fault] | Direct raw capture after libcamera failed in three of six trials on 12 December. The newer switching tests used libcamera throughout. |
+| Front camera restart | ![Working] | A fault gave mostly old picture data after a restart. Since the fix, on 30 December, 12 of 12 restarts gave complete raw pictures. |
 | Display and touch | ![Partial] | The display ran at 90 Hz. Touch and brightness passed on earlier builds. |
-| Main camera 4624 × 3468 | ![Partial] | Hardware processing produced a still. The earlier raw startup test passed only 10 of 32 times on review8. |
+| Main camera 4624 × 3468 | ![Working] | A52 Photo saves these photos without a camera restart, on 30 December 1.6 to 2.9 s after the press. In one indoor scene they matched Samsung’s photo in brightness and fine detail. |
 | 90 Hz display | ![Working] | The December desktop used 1080 × 2400 at 90 Hz. 60 Hz can be selected too, since 29 December. |
 | Adreno 618 | ![Worked earlier] | Rendered pixels matched before and after one wake on review6. |
 | Repeated GPU wakes | ![Worked earlier] | review6 had no faults after three wakes. The old fault was caused by the test harness. |
@@ -152,7 +152,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Panorama | 0 | The first build (`8338a7a4`) stitched five simulated views. No real handheld sweep yet. |
 | Single Take | 0.5 | A52 Video saved a clip, color and monochrome photos and an automatic replay. Selection during real motion and comparison with Samsung’s results remain open. |
 | Rear 1080p with sound | 0.5 | On the December system, Snapshot recorded all three rear lenses at about 30 fps with sound and saved stills. A52 Video saved three photos and a 1080p clip with stereo sound on Main. It also saved a clip when Photo took focus. Livi honored rotation on a silent test clip. Gyro mode also recorded with sound. Recovery passed on September. Handheld stabilization and physical lip sync remain open. |
-| 4K30 video | 0.5 | Main, Ultra-wide and Front record 4K with sound and with hardware noise reduction. A one-minute clip on Main and a 45-second clip on Front kept every picture, also while a photo was taken. Stabilization in 4K and a comparison with Samsung’s clips are missing. |
+| 4K30 video | 0.5 | Main, Ultra-wide and Front record 4K with sound and with hardware noise reduction. A one-minute clip on Main and a 45-second clip on Front kept every picture, also while a photo was taken. Samsung’s own app has no electronic stabilization in 4K either. A comparison with its clips is missing. |
 | Super Steady | 0.5 | A52 Video records it with **Ultra-wide → Steady**. A ten-second clip had 300 corrected pictures at 30 fps with sound while the phone lay still. A clip recorded while walking and a comparison with Samsung’s mode are missing. |
 | Slow motion | 0.5 | A52 Video saves silent 720p clips captured at 240 fps on Main and 120 fps on Front. 24 Main clips in a row kept all their pictures, the last eight while files were read. The seam between the picture halves passed in daylight. Moving subjects and Samsung’s choice of slow sections remain open. |
 | Hyperlapse | 0.5 | The installed app saved fixed, automatic and Night clips. Handheld correction, moving subjects and night image quality remain open. |
