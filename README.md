@@ -54,7 +54,7 @@ The updater now recognizes both installed systems and protects them from replace
 
 ## Cameras
 
-**Stock camera coverage is 9 of 20 points (45%).** This counts demonstrated shooting functions. It does not measure image quality.
+**Stock camera coverage is 9.5 of 20 points (47.5%).** This counts demonstrated shooting functions. It does not measure image quality.
 
 One of ten boots on 25 December lost all five cameras when the macro sensor timed out. The [driver change](https://github.com/miromraz/bengalos-device-packaging/blob/main/a52q/kernel/probe.patch) retries a timed-out identification read once. The phone booted with both updated modules and found all five cameras. On 26 December the old and new drivers each registered all five sensors in 20 reloads. No timeout occurred, so the retry itself remains unproven on hardware.
 
@@ -130,21 +130,21 @@ On Main, A52 Video offers Auto and five approximate white-balance presets on the
 
 ### Stock camera checklist
 
-Each row counts once. One point requires the full function on the default setup. A partial phone result or an earlier success earns half. Failed, untested and offline-only functions score zero. **Eighteen half points, no full points.**
+Each row counts once. One point requires the full function on the default setup. A partial phone result or an earlier success earns half. Failed, untested and offline-only functions score zero. **One full point and seventeen half points.**
 
 [Samsung’s SM-A525F specifications](https://www.samsung.com/sa_en/business/smartphones/galaxy-a/galaxy-a52-sm-a525fzkhmea/) and [FoneArena’s camera tests](https://www.fonearena.com/blog/337315/samsung-galaxy-a52-review-good-mid-range-samsung-phone.html) describe the stock modes.
 
 | Stock function | Points | What’s missing on Linux |
 | --- | ---: | --- |
-| Main photo | 0.5 | Snapshot saved a 1.94× crop for a 1.95× request. Main Photo and Pro responded to ±1 EV. Pro tone adjustments changed the preview and saved 16 MP JPEGs. Check metering, focus and color against Android. |
+| Main photo | 1 | Compared with Samsung’s own photo on 30 December, the same scene indoors in daylight. Brightness was within 0.02 stops, fine detail at 101 to 106%, and the color difference under 1 unit. The app has zoom, touch focus and Pro controls. Other light and moving subjects have not been compared. |
 | 64 MP photo | 0.5 | Verify exposure and fine detail against Android in the same scene. The native JPEG decoded. |
-| Ultrawide photo | 0.5 | The 12 MP JPEG decoded after the lens processing fix. Check exposure, color and edge geometry on the current app. |
-| Macro photo | 0.5 | Macro saved a 5 MP JPEG with multi-pass processing. Check fine detail on a lit subject at about 4 cm. |
-| Front photo | 0.5 | Check edge detail, selfie orientation and daylight color. The native JPEG decoded at all 6528 columns. Snapshot saved both angles at 3264 × 2448. |
+| Ultrawide photo | 0.5 | Brightness matched Samsung’s photo within 0.05 stops on 30 December. Colors were 13% paler and the finest detail weaker. Samsung merges three pictures in that light, Linux takes one. |
+| Macro photo | 0.5 | Brightness and color matched Samsung’s photo closely on 30 December, on a distant scene. Samsung merges three pictures in that light, Linux takes one. Check fine detail on a lit subject at about 4 cm. |
+| Front photo | 0.5 | Brightness matched Samsung’s photo within 0.08 stops on 30 December. Samsung merges five pictures in that light, Linux takes one and has more grain. The native JPEG decoded at all 6528 columns. Snapshot saved both angles at 3264 × 2448. Selfie orientation needs checking. |
 | Live preview | 0.5 | A52 Photo shows 1440 × 1080 at up to 30 fps with zoom to 10×. Preview switched from Main to Front, Ultra-wide and Macro. Snapshot resumed preview after saving on each lens. Simultaneous Main and Ultra-wide previews only ran in a trial. Repeated starts passed 30 of 30 with the hardware preview. |
-| Autofocus | 0.5 | Phase data reached 595 of 596 focus decisions in one test. Snapshot reported focus after a scan. Sharpness on a real subject needs checking. |
+| Autofocus | 0.5 | Main focuses by phase detection in photos and in 1080p, 4K and 60 fps video since 30 December. In one indoor scene the lens stopped within 3% of its range from the sharpest position. The full 64 MP photo still searches by contrast. Near subjects and a touch in good light need checking. |
 | Optical stabilization | 0.5 | The controller responded to motion. The driver now wakes without power warnings. Blur reduction still needs measurement. |
-| Automatic exposure and white balance | 0.5 | The Ultra-wide preview now follows exposure requests beyond 33 ms at 20 fps. All five manual presets and the return to Auto appeared on the requested frames. Daylight color and repeatable convergence remain open. |
+| Automatic exposure and white balance | 0.5 | Photos now wait until colors and tones stand still. In one daylight scene all four cameras matched Samsung’s brightness within 0.08 stops. The Ultra-wide preview follows exposure requests beyond 33 ms at 20 fps. All five manual presets and the return to Auto appeared on the requested frames. Other light has not been compared. |
 | Portrait mode | 0.5 | A52 Photo saves 16 MP rear photos with the background blurred by depth. The blur strength and the sharp point can be chosen. Without a touch the largest face stays sharp. Front Portrait finds the person and blurs the rest in 8 MP selfies and live in the preview. Test pictures passed on the phone, also for the live blur in the rear preview. In a dark room the rear preview stayed plain. A real face, a daylight scene and a comparison with Samsung’s app are still missing. |
 | Flash | 0 | None of three synchronization attempts lit the frame. |
 | HDR | 0.5 | A52 Photo saved a six-frame HDR JPEG. In a dark room the merge fails and the photo is saved without HDR. Check motion, shadows and highlights against Android. |
