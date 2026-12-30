@@ -67,6 +67,7 @@ The automatic fallbacks are review27 with the same system, then September (`0.26
 | Venus synthetic encoding | ![Working] | December · review33 · 29 Dec | GStreamer encoded all 600 frames in each of eight synthetic 1080p30 clips using H.264 or HEVC. |
 | Encoder rate control | ![Partial] | December · review33 · 29 Dec | Seven of eight clips settled within 15% of target after five seconds. H.264 at a constant 2 Mbit/s still delivers 1.55 Mbit/s. In an earlier test a client limit of 49 on the quantizer raised that clip to 1.83 Mbit/s. |
 | Venus H.264 and HEVC output comparison | ![Working] | December · review33 · 29 Dec | All 60 decoded frames per codec matched software output for H.264 and HEVC. |
+| Hardware JPEG encoder | ![Working] | December · review33 with a driver update · [c228e9f](https://github.com/miromraz/bengalos-device-packaging/commit/c228e9f) · 30 Dec | The chip’s own JPEG block compresses 4624 × 3468 in 36 ms and 9248 × 6936 in 132 ms. Quality and file size match the software encoder within 0.1 dB. A52 Photo uses it, which shortens the save step of a 16 MP photo from 240 to 85 ms. Qualcomm’s proposed driver needed five fixes on this phone. Photos with zoom or another shape still use software. |
 | Video across sleep | ![Worked earlier] | n9 | With a session open, 1,800 frame checks matched across 20 seconds of suspend-to-idle. |
 
 ## Cameras
