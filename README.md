@@ -54,7 +54,7 @@ The updater now recognizes both installed systems and protects them from replace
 
 ## Cameras
 
-**Stock camera coverage is 10.5 of 20 points (53%).** This counts demonstrated shooting functions. It does not measure image quality.
+**Stock camera coverage is 11.5 of 20 points (58%).** This counts demonstrated shooting functions. It does not measure image quality.
 
 One of ten boots on 25 December lost all five cameras when the macro sensor timed out. The [driver change](https://github.com/miromraz/bengalos-device-packaging/blob/main/a52q/kernel/probe.patch) retries a timed-out identification read once. The phone booted with both updated modules and found all five cameras. On 26 December the old and new drivers each registered all five sensors in 20 reloads. No timeout occurred, so the retry itself remains unproven on hardware.
 
@@ -130,7 +130,7 @@ On Main, A52 Video offers Auto and five approximate white-balance presets on the
 
 ### Stock camera checklist
 
-Each row counts once. One point requires the full function on the default setup. A partial phone result or an earlier success earns half. Failed, untested and offline-only functions score zero. **Two full points and seventeen half points.**
+Each row counts once. One point requires the full function on the default setup. A partial phone result or an earlier success earns half. Failed, untested and offline-only functions score zero. **Four full points and fifteen half points.**
 
 [Samsung’s SM-A525F specifications](https://www.samsung.com/sa_en/business/smartphones/galaxy-a/galaxy-a52-sm-a525fzkhmea/) and [FoneArena’s camera tests](https://www.fonearena.com/blog/337315/samsung-galaxy-a52-review-good-mid-range-samsung-phone.html) describe the stock modes.
 
@@ -140,7 +140,7 @@ Each row counts once. One point requires the full function on the default setup.
 | 64 MP photo | 0.5 | Verify exposure and fine detail against Android in the same scene. Since 30 December the app takes it in 2.6 to 4 s without closing the viewfinder. In less light it enlarges a normal photo, following the light limits read from Samsung’s software. |
 | Ultrawide photo | 1 | Three pictures are merged in room light, as on Samsung. Compared with Samsung’s own photo on 30 December, indoors: color within 1%, fine detail at 90 to 100%, noise a fifth lower. The very finest detail is at 78 to 84%, because Linux also straightens the lens distortion. Other light has not been compared. |
 | Macro photo | 0.5 | Three pictures are merged in room light, as on Samsung. Brightness, color, noise and detail matched Samsung’s photo closely on 30 December, on a distant scene. Check fine detail on a lit subject at about 4 cm. |
-| Front photo | 0.5 | Five pictures are merged in room light, as on Samsung. On 30 December detail matched Samsung’s photo and noise was a quarter lower. The picture was 6% bluer, which a test traced to the light of the phone’s own screen. The native JPEG decoded at all 6528 columns. Snapshot saved both angles at 3264 × 2448. |
+| Front photo | 1 | Five pictures are merged in room light, as on Samsung. Compared with Samsung’s own photos on 30 and 31 December, indoors in daylight: detail level, brightness within 0.08 stops, red and blue within 1% when the phone’s screen was dark. The screen’s own light had made earlier photos up to 6% bluer. Other light and a real face have not been compared. |
 | Live preview | 0.5 | A52 Photo shows 1440 × 1080 at up to 30 fps with zoom to 10×. Preview switched from Main to Front, Ultra-wide and Macro. Snapshot resumed preview after saving on each lens. Simultaneous Main and Ultra-wide previews only ran in a trial. Repeated starts passed 30 of 30 with the hardware preview. |
 | Autofocus | 0.5 | Main focuses by phase detection in photos and in 1080p, 4K and 60 fps video since 30 December. In one indoor scene the lens stopped within 3% of its range from the sharpest position. Near subjects and a touch in good light need checking. |
 | Optical stabilization | 0.5 | The controller responded to motion. The driver now wakes without power warnings. Blur reduction still needs measurement. |
@@ -151,8 +151,8 @@ Each row counts once. One point requires the full function on the default setup.
 | Night mode | 0.5 | Main, Ultra-wide and Front combine twelve frames. In a dim room that lowered the noise on all three. Two near-black test patches produced the same median brightness. A matched Android Night photo is still missing. |
 | Panorama | 0 | The first build (`8338a7a4`) stitched five simulated views. No real handheld sweep yet. |
 | Single Take | 0.5 | A52 Video saved a clip, color and monochrome photos and an automatic replay. Selection during real motion and comparison with Samsung’s results remain open. |
-| Rear 1080p with sound | 0.5 | On the December system, Snapshot recorded all three rear lenses at about 30 fps with sound and saved stills. A52 Video saved three photos and a 1080p clip with stereo sound on Main. It also saved a clip when Photo took focus. Livi honored rotation on a silent test clip. Gyro mode also recorded with sound. Recovery passed on September. Handheld stabilization and physical lip sync remain open. |
-| 4K30 video | 0.5 | Main, Ultra-wide and Front record 4K with sound and with hardware noise reduction. A one-minute clip on Main and a 45-second clip on Front kept every picture, also while a photo was taken. Since 31 December recordings go on until you stop them. A 100-second clip kept every picture. Samsung’s own app has no electronic stabilization in 4K either. A comparison with its clips is missing. |
+| Rear 1080p with sound | 0.5 | On the December system, Snapshot recorded all three rear lenses at about 30 fps with sound and saved stills. A52 Video saved three photos and a 1080p clip with stereo sound on Main. It also saved a clip when Photo took focus. Livi honored rotation on a silent test clip. Gyro mode also recorded with sound. Recovery passed on September. On 31 December clips on Main and Front matched Samsung’s in brightness within 0.09 stops and in color within 3%. Handheld stabilization and physical lip sync remain open. |
+| 4K30 video | 1 | Main, Ultra-wide and Front record 4K with sound and with hardware noise reduction. A one-minute clip on Main and a 45-second clip on Front kept every picture, also while a photo was taken. Since 31 December recordings go on until you stop them. A 100-second clip kept every picture. On 31 December a clip on Main was compared with one from Samsung’s camera software in the same room: 0.15 stops brighter, colors within 2%, less than half the noise at the same bit rate. Lip sync has not been measured. |
 | Super Steady | 0.5 | A52 Video records it with **Ultra-wide → Steady**. A ten-second clip had 300 corrected pictures at 30 fps with sound while the phone lay still. A clip recorded while walking and a comparison with Samsung’s mode are missing. |
 | Slow motion | 0.5 | A52 Video saves silent 720p clips captured at 240 fps on Main and 120 fps on Front. Super Slow motion makes three extra pictures for each real one since 31 December. 24 Main clips in a row kept all their pictures, the last eight while files were read. The seam between the picture halves passed in daylight. Moving subjects and Samsung’s choice of slow sections remain open. |
 | Hyperlapse | 0.5 | The installed app saved fixed, automatic and Night clips. Handheld correction, moving subjects and night image quality remain open. |
