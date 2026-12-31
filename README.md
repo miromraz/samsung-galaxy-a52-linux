@@ -172,7 +172,7 @@ The [stock comparison](STOCK.md#cameras) covers two reported limits of Samsungâ€
 
 ## Source and builds
 
-The Samsung bootloader starts U-Boot, which hands off to systemd-boot. The public kernel tree below matches the older n10 fallback. The full review33 source is still under review. Automatic recovery after a kernel panic has only run in QEMU.
+The Samsung bootloader starts U-Boot, which hands off to systemd-boot. The public kernel tree below matches the older n10 fallback. The full review33 source is still under review. After a deliberate kernel crash on 31 December the phone restarted by itself into the same system within a minute.
 
 - [Linux n10](https://github.com/miromraz/linux/tree/3fd252ea85cc9fdb126367d64ae740c40f4e0c78) corresponds to the recorded kernel `7.3.0-rc5-sm7125-n10`. The phone ran BengalOS `0.26.0925.2` with additional kernel modules, audio, camera and sensor support.
 - The [public U-Boot review build](https://github.com/miromraz/u-boot/tree/3f7d88c0085df7bd1a81b0f8d4a8047f06d08798) cross-compiles with the [Qualcomm instructions](https://github.com/miromraz/mobile-linux/blob/main/verification/README.md#qualcomm). The phone booted n10 with a later development build. A further change that times out an idle console and retries a failed automatic boot has only run in QEMU.
