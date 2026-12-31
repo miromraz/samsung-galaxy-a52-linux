@@ -74,11 +74,11 @@ Choose **Ultra-wide · 12 MP** to fit more into the frame or **Macro · 5 MP** f
 
 Zoom with two fingers or the buttons from **0.5×** to **10×**. **0.5×** switches to Ultra-wide. Touch the picture to focus and meter there, touch the same place again for automatic. Portrait, 64 MP and 32 MP have no zoom.
 
-For a brighter or darker picture, choose **Main Photo · 16 MP** and adjust **Brightness**. The same setting appears in **Main Pro · 16 MP** when **Shutter** is **Auto**. Both modes share the setting. Choose **0 EV** to return to normal metering.
+For a brighter or darker picture, choose **Main Photo · 16 MP** and adjust **Brightness**. It goes from −2 to +2 EV in steps of 0.1. The same setting appears in **Main Pro · 16 MP** while **Shutter** or **ISO** is on **Auto**. Both modes share the setting. Choose **0 EV** to return to normal metering.
 
-For manual settings, choose **Main Pro · 16 MP**. Set shutter speed and ISO together. You can leave focus and white balance on Auto. Changing exposure, focus or white balance restarts the preview. Focus distances are approximate.
+For manual settings, choose **Main Pro · 16 MP**. Set shutter speed (1/6000 to 10 s), ISO (50 to 3200), focus and white balance (2300 to 10000 K). Whatever stays on **Auto** is chosen by the camera, as in Samsung’s app. Changing exposure, focus or white balance restarts the preview. Focus distances are approximate.
 
-To change the look of a Pro photo, choose **Contrast**, **Highlights**, **Shadows**, **Saturation** or **Tint** and move the slider while the preview is open. Zero is neutral. **Reset** clears all five adjustments and returns to 1/50 s and ISO 200.
+To change the look of a Pro photo, choose **Contrast**, **Highlights**, **Shadows**, **Saturation** or **Tint** and move the slider while the preview is open. Zero is neutral. **Reset** clears all five adjustments and returns everything to automatic.
 
 For a panorama, choose **Main Panorama**, tap **Open camera**, then **Start sweep**. Hold the phone upright and turn slowly in one direction. Tap **Finish** after at least two views register. The first build joined generated views. The current build correctly refused a stationary scene. A handheld sweep still needs testing.
 
