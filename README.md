@@ -54,6 +54,8 @@ The updater now recognizes both installed systems and protects them from replace
 
 ## Cameras
 
+The camera apps on the phone use [parfocal](https://github.com/miromraz/parfocal), our own camera service for phones on mainline Linux.
+
 **Stock camera coverage is 15.5 of 20 points (78%).** This counts demonstrated shooting functions. It does not measure image quality.
 
 One of ten boots on 25 December lost all five cameras when the macro sensor timed out. The [driver change](https://github.com/miromraz/bengalos-device-packaging/blob/main/a52q/kernel/probe.patch) retries a timed-out identification read once. The phone booted with both updated modules and found all five cameras. On 26 December the old and new drivers each registered all five sensors in 20 reloads. No timeout occurred, so the retry itself remains unproven on hardware.
