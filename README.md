@@ -68,7 +68,7 @@ One of ten boots on 25 December lost all five cameras when the macro sensor time
 
 On 27 December, the test phone saved [full-resolution JPEGs](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#jpeg-photos) from Main and Front after a normal reboot. Both files decoded. Each shot used a single full-size sensor frame. The updated image processor driver and separate camera library are installed on the test phone. Snapshot still lacks this mode. For editing, [a52-dng](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q#full-resolution-raw-photos) saves metered raw files.
 
-For a single shot, open **A52 Photo**, choose a mode and tap **Open camera**. Tap **Take photo** and keep still until the file is saved. Photos turn with the phone. The menu button sets the picture shape, a timer and grid lines. Tap **View photo** to open the saved JPEG in Loupe. The destination is **Pictures → A52 Photo**. The [phone tests](FEATURES.md#cameras) used temporary storage and automated button presses.
+For a single shot, open **A52 Photo** or press the power key twice. Choose a mode, tap **Take photo** and keep still until the file is saved. Photos turn with the phone. The menu button sets the picture shape, a timer and grid lines. Tap **View photo** to open the saved JPEG in Loupe. The destination is **Pictures → A52 Photo**. The [phone tests](FEATURES.md#cameras) used temporary storage and automated button presses.
 
 Choose **Ultra-wide · 12 MP** to fit more into the frame or **Macro · 5 MP** for close-ups in good light. You can switch lenses while the preview is open. An older camera runtime can skip ultrawide processing. The [updated command](https://github.com/miromraz/bengalos-device-packaging/commit/677634b906efe0197b78a267978c1624160d4c30) refuses to save if that happens. On 27 December, Macro saved a 2576 × 1932 JPEG with the new camera library. Close-up sharpness still needs testing.
 
@@ -80,7 +80,7 @@ For manual settings, choose **Main Pro · 16 MP**. Set shutter speed (1/6000 to 
 
 To change the look of a Pro photo, choose **Contrast**, **Highlights**, **Shadows**, **Saturation** or **Tint** and move the slider while the preview is open. Zero is neutral. **Reset** clears all five adjustments and returns everything to automatic.
 
-For a panorama, choose **Main Panorama**, tap **Open camera**, then **Start sweep**. Turn slowly in one direction: left, right, up or down. A strip shows the panorama so far, and a frame shows where the next picture goes. It turns yellow when the phone leaves the way. Tap **Finish**, or go on until it stops at 330°. The stitching engine comes from Samsung’s app and is not included here. It joined drawn scenes on the phone in all four directions. A sweep by hand still needs testing.
+For a panorama, choose **Main Panorama** and tap **Start sweep**. Turn slowly in one direction: left, right, up or down. A strip shows the panorama so far, and a frame shows where the next picture goes. It turns yellow when the phone leaves the way. Tap **Finish**, or go on until it stops at 330°. The stitching engine comes from Samsung’s app and is not included here. It joined drawn scenes on the phone in all four directions. A sweep by hand still needs testing.
 
 For a still subject with bright parts, choose **HDR**. Main, Ultra-wide, Front and Macro each have it. Keep the phone steady for several seconds. If the merge fails, as it does in a dark room, the app saves the photo without HDR and says so.
 
