@@ -4,15 +4,15 @@ The **SM-A525F** (Galaxy A52 4G, `a52q`, Snapdragon 720G) boots BengalOS into Ph
 
 **No flashable release yet.** The old partition scripts can erase your data. The A52 5G and A52s use different hardware.
 
-## Hardware support 路 29 December 2026
+## Hardware support 路 1 January 2027
 
-The Galaxy A52 now starts [BengalOS 0.26.1225.2](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q) with Phosh, and since 29 December Linux `7.4.0-sm7125-a52q-review33`. It adds speech over Bluetooth, slow motion on the front camera and noise reduction for 1080p video. A52 Photo no longer restarts the camera for a photo on any lens. Earlier that day, on review32, all five cameras saved or delivered a picture, a twelve-frame Night photo went through both hardware Bayer passes, and the phone slept and woke cleanly. Earlier on 27 December, the desktop opened with the encrypted home mounted, Wi-Fi connected and each camera delivered two frames.
+Since 1 January 2027 the Galaxy A52 starts [BengalOS 0.27.0101.2](https://github.com/miromraz/bengalos-device-packaging/tree/main/a52q) with Phosh and Linux `7.4.0-sm7125-a52q-review34`. 22 states of the phone, five video modes and six kinds of photos were as on the December system, which stays installed as the fallback. Tests below that name December or an earlier kernel were not repeated. The December system had Linux review33 since 29 December. That kernel added speech over Bluetooth, slow motion on the front camera and noise reduction for 1080p video. A52 Photo no longer restarts the camera for a photo on any lens. Earlier that day, on review32, all five cameras saved or delivered a picture, a twelve-frame Night photo went through both hardware Bayer passes, and the phone slept and woke cleanly. Earlier on 27 December, the desktop opened with the encrypted home mounted, Wi-Fi connected and each camera delivered two frames.
 
-December gets one boot attempt. After the system checks the base image and starts the desktop, it grants another attempt for next time. When we withheld that step and rebooted, the phone chose September automatically. On the first normal December restart, it renewed the attempt after 47 seconds. Restarting too early can still take you back to September.
+January gets one boot attempt. Once the desktop is up, it grants another attempt for next time. When we withheld that step and restarted, the phone chose December by itself, with September behind it. December then stays the default until January is chosen again. A restart you ask for keeps the attempt once the desktop was there.
 
-The default uses dm-verity to check the read-only `/usr` base. The boot loader is signed, but the combined kernel and startup image is unsigned. The writable root and extensions remain outside this check. September boots without dm-verity.
+The default uses dm-verity to check the read-only `/usr` base, and the kernel refuses a base without our signature. Its driver modules are inside that check. The boot loader is signed, but the combined kernel and startup image is unsigned. The writable root and extensions remain outside this check. September boots without dm-verity.
 
-The updater now recognizes both installed systems and protects them from replacement. **Automatic updates are unavailable.** The A52 server returned HTTP 403 for the release manifest on 27 December.
+The updater recognizes December and September and protects them from replacement. January runs from unused space behind September and has no slot of its own. **Automatic updates are unavailable.** The A52 server returned HTTP 403 for the release manifest on 27 December.
 
 [All hardware tests](FEATURES.md) 路 [Five cameras](#cameras) 路 [SM7125](FEATURES.md#processor-and-buses) 路 [Stock Android](STOCK.md) 路 [Status key](FEATURES.md#stage-definitions)
 
@@ -50,7 +50,7 @@ The updater now recognizes both installed systems and protects them from replace
 | Sensors | ![Partial] | The December desktop received compass, light and gyro updates. The service closes ear detection after the last client leaves. Phosh released a pending request on a simulated hangup. Physical near/far response, rotation and continuous readings across sleep remain unverified. |
 | Ambient light | ![Partial] | The sensor streams but reads zero in the dark. Not checked under light. |
 | Fingerprint reader | ![Partial] | Since 29 December Samsung's recognition program starts with the phone. GNOME Settings can register a finger and the lock screen opens on a match, both tested with a simulated finger. No real finger has been tried yet. |
-| System integrity | ![Partial] | December verifies the base system. The boot image and extensions remain unprotected. The A52 update feed returned HTTP 403. |
+| System integrity | ![Partial] | The kernel verifies the base system and its modules. The boot image and extensions remain unprotected. The A52 update feed returned HTTP 403. |
 
 ## Cameras
 
@@ -174,7 +174,7 @@ The [stock comparison](STOCK.md#cameras) covers two reported limits of Samsung鈥
 
 ## Source and builds
 
-The Samsung bootloader starts U-Boot, which hands off to systemd-boot. The public kernel tree below matches the older n10 fallback. The full review33 source is still under review. After a deliberate kernel crash on 31 December the phone restarted by itself into the same system within a minute.
+The Samsung bootloader starts U-Boot, which hands off to systemd-boot. The public kernel tree below matches the older n10 fallback. The full review34 source is still under review. After a deliberate kernel crash on 31 December the phone restarted by itself into the same system within a minute.
 
 - [Linux n10](https://github.com/miromraz/linux/tree/3fd252ea85cc9fdb126367d64ae740c40f4e0c78) corresponds to the recorded kernel `7.3.0-rc5-sm7125-n10`. The phone ran BengalOS `0.26.0925.2` with additional kernel modules, audio, camera and sensor support.
 - The [public U-Boot review build](https://github.com/miromraz/u-boot/tree/3f7d88c0085df7bd1a81b0f8d4a8047f06d08798) cross-compiles with the [Qualcomm instructions](https://github.com/miromraz/mobile-linux/blob/main/verification/README.md#qualcomm). The phone booted n10 with a later development build. A further change that times out an idle console and retries a failed automatic boot has only run in QEMU.
@@ -186,7 +186,7 @@ On 20 December the phone entered Samsung Download Mode using the volume buttons 
 
 Installing on another phone requires a matching system image, modules and extensions, firmware from the device, a verified partition map and tested restore instructions. The historical scripts assume a custom partition layout. Never run them against an unidentified disk or flash the raw review binary.
 
-If a start with review33 fails, the next one uses review32 with the same system, then review27, and after that BengalOS `0.26.0925.2` on review27. The change from review33 to review32 and back was tested on 29 December. The menu also offers review26, review6 and n10. These choices depend on reaching the EFI menu and cannot repair a damaged boot loader or partition table.
+If a start with January fails, the next one uses December `0.26.1225.2` on review33, then the same system on review32 and review27, and after that BengalOS `0.26.0925.2` on review27. The change from January to December and back was tested on 1 January 2027, the one from review33 to review32 on 29 December. The menu also offers review26, review6 and n10. These choices depend on reaching the EFI menu and cannot repair a damaged boot loader or partition table.
 
 ## Upstream work and credits
 
