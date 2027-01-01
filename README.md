@@ -72,11 +72,11 @@ For a single shot, open **A52 Photo**, choose a mode and tap **Open camera**. Ta
 
 Choose **Ultra-wide · 12 MP** to fit more into the frame or **Macro · 5 MP** for close-ups in good light. You can switch lenses while the preview is open. An older camera runtime can skip ultrawide processing. The [updated command](https://github.com/miromraz/bengalos-device-packaging/commit/677634b906efe0197b78a267978c1624160d4c30) refuses to save if that happens. On 27 December, Macro saved a 2576 × 1932 JPEG with the new camera library. Close-up sharpness still needs testing.
 
-Zoom with two fingers or the buttons from **0.5×** to **10×**. **0.5×** switches to Ultra-wide. Touch the picture to focus and meter there, touch the same place again for automatic. It also returns to automatic by itself when the scene changes, after three seconds at the earliest, and after a photo. Portrait, 64 MP and 32 MP have no zoom.
+Zoom with two fingers or the buttons from **0.5×** to **10×**. **0.5×** switches to Ultra-wide. Touch the picture to focus and meter there, touch the same place again for automatic. It also returns to automatic by itself when the scene changes, after three seconds at the earliest, and after a photo. Hold your finger on a place to lock focus, exposure and white balance there. The padlock, or another touch, ends it. Portrait, 64 MP and 32 MP have no zoom.
 
 For a brighter or darker picture, choose **Main Photo · 16 MP** and adjust **Brightness**. It goes from −2 to +2 EV in steps of 0.1. The same setting appears in **Main Pro · 16 MP** while **Shutter** or **ISO** is on **Auto**. Both modes share the setting. Choose **0 EV** to return to normal metering.
 
-For manual settings, choose **Main Pro · 16 MP**. Set shutter speed (1/6000 to 10 s), ISO (50 to 3200), focus and white balance (2300 to 10000 K). Whatever stays on **Auto** is chosen by the camera, as in Samsung’s app. **Metering in Pro** in the menu says what it goes by: **Centre**, **Matrix** or **Spot**. Changing exposure, focus or white balance restarts the preview. Focus distances are approximate.
+For manual settings, choose **Main Pro · 16 MP**. Set shutter speed (1/6000 to 10 s), ISO (50 to 3200), focus and white balance (2300 to 10000 K). Whatever stays on **Auto** is chosen by the camera, as in Samsung’s app. **Metering in Pro** in the menu says what it goes by: **Centre**, **Matrix** or **Spot**. Changing exposure or white balance restarts the preview. Focus distances are approximate.
 
 To change the look of a Pro photo, choose **Contrast**, **Highlights**, **Shadows**, **Saturation** or **Tint** and move the slider while the preview is open. Zero is neutral. **Reset** clears all five adjustments and returns everything to automatic.
 
