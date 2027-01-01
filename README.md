@@ -21,7 +21,7 @@ The updater recognizes December and September and protects them from replacement
 | Short frame capture | ![Working] | Each camera delivered two nonempty viewfinder frames on the December default. |
 | Camera detection at boot | ![Working] | Nine starts of the phone found all five cameras, and 64 of 64 camera starts from cold gave pictures (1 January 2027). |
 | Front camera restart | ![Working] | A fault gave mostly old picture data after a restart. Since the fix, on 30 December, 12 of 12 restarts gave complete raw pictures. |
-| Display and touch | ![Partial] | The display ran at 90 Hz. The touchscreen was used by hand on 31 December. Brightness was set and read back on 29 December. |
+| Display and touch | ![Partial] | The display ran at 90 Hz. Since 1 January the kernel no longer drops a finished picture now and then. The touchscreen was used by hand on 31 December. Brightness was set and read back on 29 December. |
 | Main camera 4624 × 3468 | ![Working] | A52 Photo saves these photos without a camera restart, on 30 December 1.6 to 2.9 s after the press. In one indoor scene they matched Samsung’s photo in brightness and fine detail. |
 | 90 Hz display | ![Working] | The December desktop used 1080 × 2400 at 90 Hz. 60 Hz can be selected too, since 29 December. |
 | Adreno 618 | ![Working] | On 29 December OpenGL ES and Vulkan drew the expected pixels on the current kernel. |

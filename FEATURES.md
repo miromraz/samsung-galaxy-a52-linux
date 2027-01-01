@@ -46,7 +46,7 @@ The automatic fallback is December (`0.26.1225.2` on review33), behind it review
 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
-| Physical panel | ![Working] | December · review33 · 31 Dec | The panel runs at 90 Hz. The phone was used by hand, with both camera apps on the screen. Colors have not been measured. |
+| Physical panel | ![Working] | January · review34 · 1 Jan 2027 | The panel runs at 90 Hz. It switched off and on five times in a row without an error. The phone was used by hand on 31 December, with both camera apps on the screen. Colors have not been measured. |
 | 60 Hz output | ![Working] | December · review33 · 29 Dec | Choosing 60 Hz through the interface of the Settings app switched the panel to 60.3 Hz, and 90 Hz switched it back, twice each. The choice was still active after a restart. The original compositor ignored it. The test phone runs a copy with that one condition corrected. The switch by touch is untested. |
 | 90 Hz mode | ![Working] | review27 · 27 Dec | The active display mode on December was 1080 × 2400 at 90 Hz. Earlier review8 measurements ranged from 89.99 to 90.04 Hz. |
 | Backlight | ![Working] | December · review33 · 29 Dec | Brightness was set to 10% and 50%, and the driver read both back. The old level was restored. Nobody watched the panel. Persistence across a cold start remains open. |
@@ -322,7 +322,7 @@ Two other starts on review27 on 26 December had different outcomes on the camera
 | GPU frequency table | ![Working] | December · review33 · 29 Dec | The driver lists 180, 267, 355, 430, 565, 650 and 750 MHz. Under load the GPU spent 89% of the time at 750 MHz. It was back at 180 MHz and suspended 0.75 seconds after the load ended. Live voltage requests remain unmeasured. |
 | GPU management unit | ![Working] | December · review33 · 31 Dec | It switched the graphics chip off and on 1000 times and changed its clock without a fault, also after a sleep. |
 | GPU power domains | ![Working] | December · review33 · 29 Dec | Both graphics domains switched off within seconds after a clean start and on again for use. This is no power measurement. |
-| Display controller | ![Working] | December · review33 · 29 Dec | It drives the panel at 90 and 60 Hz. Refresh was measured. Pictures read back while a cube turned changed as expected. |
+| Display controller | ![Working] | January · review34, second edition · 1 Jan 2027 · [0d31085](https://github.com/miromraz/bengalos-device-packaging/commit/0d31085) | It drives the panel at 90 and 60 Hz. About twice a minute of use the kernel refused a finished picture, which then appeared only with the next change on the screen. After the fix none was refused in 21 minutes with about 500 simulated touches, photos and ten clips. The mainline kernel has the same fault. |
 | Camera power islands | ![Working] | December · review33 · 29 Dec | Titan top, one front end, BPS and IPE switched on for a 1080p recording with noise reduction and off when it ended. Without a camera in use they are all off. |
 | Video power islands | ![Working] | December · review33 · 29 Dec | The codec and Venus domains switched on for a recording and off within seconds after it. |
 | Video playback in Livi | ![Working] | December · review33 · 29 Dec · Livi 0.6.1 | Livi 0.6.1 played H.264, HEVC and VP9 at 1080p60 and 4K30 through Venus. In ten seconds per clip no frame was late or dropped, including a rotated 4K HEVC clip. The test used a private 60 Hz session. Playback on the panel and audible sync remain unchecked. |
