@@ -76,7 +76,7 @@ Zoom with two fingers or the buttons from **0.5×** to **10×**. **0.5×** switc
 
 For a brighter or darker picture, choose **Main Photo · 16 MP** and adjust **Brightness**. It goes from −2 to +2 EV in steps of 0.1. The same setting appears in **Main Pro · 16 MP** while **Shutter** or **ISO** is on **Auto**. Both modes share the setting. Choose **0 EV** to return to normal metering.
 
-For manual settings, choose **Main Pro · 16 MP**. Set shutter speed (1/6000 to 10 s), ISO (50 to 3200), focus and white balance (2300 to 10000 K). Whatever stays on **Auto** is chosen by the camera, as in Samsung’s app. **Metering in Pro** in the menu says what it goes by: **Centre**, **Matrix** or **Spot**. Changing exposure or white balance restarts the preview. Focus distances are approximate.
+For manual settings, choose **Main Pro · 16 MP**. Set shutter speed (1/6000 to 10 s), ISO (50 to 3200), focus and white balance (2300 to 10000 K). Whatever stays on **Auto** is chosen by the camera, as in Samsung’s app. **Metering in Pro** in the menu says what it goes by: **Centre**, **Matrix** or **Spot**. A long press locks focus and exposure there too, and the circle with the sun can then be pulled to another place for the exposure. Changing shutter, ISO or white balance restarts the preview. Focus distances are approximate.
 
 To change the look of a Pro photo, choose **Contrast**, **Highlights**, **Shadows**, **Saturation** or **Tint** and move the slider while the preview is open. Zero is neutral. **Reset** clears all five adjustments and returns everything to automatic.
 
