@@ -46,7 +46,7 @@ The updater now recognizes both installed systems and protects them from replace
 | Answer and hang-up recovery | ![Partial] | With a dummy call and an interrupted hang-up, the [dialler](https://github.com/miromraz/bengalos-device-packaging/commit/ef0ef1979392738b15401cba62ba49a527e58740) waited for the [replacement audio service](https://github.com/miromraz/bengalos-device-packaging/commit/a8dea1a651d990f9e1497ee0dada243c37da270a) to find the sound card. It then closed both voice paths and restored the desktop microphone. Carrier calls remain untested. |
 | GPS | ![Partial] | On 29 December an app on the regular desktop got its first position indoors 35 seconds after Location was switched on. With Location off, apps are refused. Location is off by default. The GPS service stops about five seconds after the last reader leaves. Use while walking and outdoor accuracy remain unverified. |
 | Fast charging | ![Worked earlier] | An earlier USB PD test peaked at 15.7 W. Samsung rates the phone for up to 25 W. |
-| Suspend-to-idle | ![Working] | On 1 January 2027 all 29 timed sleeps ended without an error, and the motion sensor kept recording through one. Automatic suspend is off. |
+| Suspend-to-idle | ![Working] | On 1 January 2027, 53 of 55 timed sleeps ended without an error, and an alarm about to ring prevented two. The motion sensor kept recording through one. Automatic suspend is off. |
 | Sensors | ![Partial] | The December desktop received compass, light and gyro updates. The service closes ear detection after the last client leaves. Phosh released a pending request on a simulated hangup. Physical near/far response, rotation and continuous readings across sleep remain unverified. |
 | Ambient light | ![Partial] | The sensor streams but reads zero in the dark. Not checked under light. |
 | Fingerprint reader | ![Partial] | Since 29 December Samsung's recognition program starts with the phone. GNOME Settings can register a finger and the lock screen opens on a match, both tested with a simulated finger. No real finger has been tried yet. |
@@ -162,7 +162,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Stage | Linux result |
 | --- | --- |
 | Sensor readout | All five sensors returned frames with libcamera a52q13 on review27. |
-| Software ISP | review8 streamed 640 × 480 from all five sensors using GPU processing. |
+| Software ISP | On 1 January 2027 all five cameras streamed 640 × 480 through the GPU on review33. |
 | Hardware front end (IFE) | It handles the viewfinder. Since review32 the image processing engine finishes the main preview too. An earlier version lost metering statistics after several starts. The fix passed 30 of 30 starts in a trial. |
 | Bayer processor and image processing engine (BPS, IPE) | The ultrawide output and all ten multi-frame processing steps matched Android byte for byte with identical inputs. Live scenes still need a comparison. |
 | Noise reduction, sharpening and tone mapping | In video, hardware noise reduction cut color noise by about 90% with edges kept, on still scenes: at 1080p on all four cameras, at 4K on Main, Ultra-wide and Front, and at 1080p60 on Main and Front. No isolated comparison of moving detail, shadow noise or highlight clipping. |
