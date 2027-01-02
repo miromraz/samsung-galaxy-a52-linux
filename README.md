@@ -56,7 +56,7 @@ The updater recognizes December and September and protects them from replacement
 
 The camera apps on the phone use [parfocal](https://github.com/miromraz/parfocal), our own camera service for phones on mainline Linux.
 
-**Stock camera coverage is 15.5 of 20 points (78%).** This counts demonstrated shooting functions. It does not measure image quality.
+**Stock camera coverage is 16 of 20 points (80%).** This counts demonstrated shooting functions. It does not measure image quality.
 
 One of ten boots on 25 December lost all five cameras when the macro sensor timed out. The [driver change](https://github.com/miromraz/bengalos-device-packaging/blob/main/a52q/kernel/probe.patch) retries a timed-out identification read once. The phone booted with both updated modules and found all five cameras. On 26 December the old and new drivers each registered all five sensors in 20 reloads. No timeout occurred, so the retry itself remains unproven on hardware.
 
@@ -132,7 +132,7 @@ On Main, A52 Video offers Auto and five approximate white-balance presets on the
 
 ### Stock camera checklist
 
-Each row counts once. One point requires the full function on the default setup. A partial phone result or an earlier success earns half. Failed, untested and offline-only functions score zero. **Eleven full points and nine half points.**
+Each row counts once. One point requires the full function on the default setup. A partial phone result or an earlier success earns half. Failed, untested and offline-only functions score zero. **Twelve full points and eight half points.**
 
 [Samsung’s SM-A525F specifications](https://www.samsung.com/sa_en/business/smartphones/galaxy-a/galaxy-a52-sm-a525fzkhmea/) and [FoneArena’s camera tests](https://www.fonearena.com/blog/337315/samsung-galaxy-a52-review-good-mid-range-samsung-phone.html) describe the stock modes.
 
@@ -148,7 +148,7 @@ Each row counts once. One point requires the full function on the default setup.
 | Optical stabilization | 1 | The controller responded to motion. The driver now wakes without power warnings. Blur reduction still needs measurement. |
 | Automatic exposure and white balance | 0.5 | Photos now wait until colors and tones stand still. In one daylight scene all four cameras matched Samsung’s brightness within 0.08 stops. The Ultra-wide preview follows exposure requests beyond 33 ms at 20 fps. All five manual presets and the return to Auto appeared on the requested frames. In a dark room the rear cameras use the same shutter time and gain as Samsung’s software. Front in the dark and other light have not been compared. |
 | Portrait mode | 0.5 | A52 Photo saves 16 MP rear photos with the background blurred by depth. The blur strength and the sharp point can be chosen. Without a touch the largest face stays sharp. Front Portrait finds the person and blurs the rest in 8 MP selfies and live in the preview. Test pictures passed on the phone, also for the live blur in the rear preview. In a dark room the rear preview stayed plain. A real face, a daylight scene and a comparison with Samsung’s app are still missing. |
-| Flash | 0.5 | On 31 December A52 Photo took its first flash photos in a dark room. The mean brightness of a Main photo rose from 5 to 135 of 255, without dark bands. Off, Auto and On work for Main and 64 MP, and in Pro with automatic shutter. Selfies use the white screen, which made them three to four times brighter. Samsung’s camera on Android gave nearly the same color and brightness in the same room. A person in the picture is missing. |
+| Flash | 1 | On 31 December A52 Photo took its first flash photos in a dark room. The mean brightness of a Main photo rose from 5 to 135 of 255, without dark bands. Off, Auto and On work for Main, 64 MP and Pro, there also with shutter and ISO set by hand since 2 January. Selfies use the white screen, which made them three to four times brighter. Samsung’s camera on Android gave nearly the same color and brightness in the same room. A person in the picture is missing. |
 | HDR | 0.5 | Every camera has it since 30 December. In a dim room it cut the clipped area to less than half on Main, Ultra-wide and Macro. In a dark room the merge fails and the photo is saved without HDR. Front HDR photos came out 15% darker than normal ones. Check motion, shadows and highlights against Android. |
 | Night mode | 1 | Main, Ultra-wide and Front combine twelve frames. In a dim room that lowered the noise on all three. Two near-black test patches produced the same median brightness. A matched Android Night photo is still missing. |
 | Panorama | 0.5 | Samsung’s own stitching engine joined drawn scenes on the phone in all four directions. No sweep by hand with the real camera yet. |
